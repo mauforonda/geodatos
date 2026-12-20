@@ -1,0 +1,176 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geodatosbolivia_presidencia_geobolivia_geonode_cobertura_deforestacion_2017",
+  "title": "Cobertura de Áreas Deforestadas 2017",
+  "description": "Este mapa muestra la identificación de las Áreas Deforestadas en territorio nacional el año 2017. El análisis se realizó con el apoyo de imágenes satelitales. Elaborado por la Dirección Forestal del Ministerio de Medio Ambientes y Aguas.",
+  "sources": [
+    {
+      "title": "GeoBolivia en Presidencia",
+      "path": "https://geobolivia.presidencia.gob.bo/geoserver/ows"
+    }
+  ],
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_cobertura_deforestacion_2017/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8755330,
+      "hash": "sha256:87b2b0321ef01074566fe08f538324f1004fced34469b209427aad0939605f76",
+      "schema": {
+        "fields": [
+          {
+            "name": "fid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 137129
+            }
+          },
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 137129
+            }
+          },
+          {
+            "name": "dep",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "TARIJA",
+            "categories": [
+              "SANTA CRUZ",
+              "BENI",
+              "COCHABAMBA",
+              "LA PAZ",
+              "TARIJA",
+              "PANDO",
+              "CHUQUISACA",
+              "POTOSI"
+            ]
+          },
+          {
+            "name": "prov",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Arce"
+          },
+          {
+            "name": "mun",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Padcaya"
+          },
+          {
+            "name": "sup_ha",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 7.37054e-06,
+              "maximum": 988.688
+            }
+          },
+          {
+            "name": "ges",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2017,
+              "maximum": 2017
+            }
+          },
+          {
+            "name": "tip_bos",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Bosque Seco Interandino",
+            "categories": [
+              "Bosque Amazónico",
+              "Bosque Chaqueño",
+              "Bosque Chiquitano",
+              "Bosque de Llanuras Inundables",
+              "Bosque de Yungas",
+              "Bosque Seco Interandino",
+              "Bosque del Pantanal",
+              "Bosque Tucumano-Boliviano",
+              "Bosque Andino"
+            ]
+          },
+          {
+            "name": "ar_pr",
+            "type": "string",
+            "example": "Tariquía",
+            "categories": [
+              "Kaa-iya del Gran Chaco",
+              "Isiboro Securé",
+              "San Matias",
+              "Noel Kempff Mercado",
+              "Carrasco",
+              "Amboró",
+              "Estación Biológica del Beni",
+              "Otuquis",
+              "Madidi",
+              "Manuripi",
+              "Iñao",
+              "Pilón Lajas",
+              "Tariquía",
+              "Apolobamba",
+              "Tunari",
+              "Aguarague",
+              "Cotapata",
+              "Serranía del Aguarague",
+              "El Palmar",
+              "Cordillera de Sama"
+            ]
+          },
+          {
+            "name": "res_for",
+            "type": "string",
+            "example": "RIO EL NUEVE",
+            "categories": [
+              "EL CHORE",
+              "GUARAYOS",
+              "ITURRALDE",
+              "CHAPARE",
+              "ITENEZ",
+              "RESERVA RIOS BLANCO Y NEGRO",
+              "BAJO PARAGUA",
+              "RIO GRANDE MASICURI",
+              "COVENDO",
+              "CUENCA DEL RIO BOOPI",
+              "EVA EVA MOSETENES",
+              "QUINERAS DEL ATEN",
+              "SERRANIAS DE BELLA VISTA",
+              "RIO EL NUEVE"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 4927."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
