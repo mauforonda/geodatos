@@ -1,0 +1,183 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geodatosbolivia_presidencia_geobolivia_geonode_cobertura_quemas_incendios_2022",
+  "title": "cobertura_quemas_incendios_2022",
+  "sources": [
+    {
+      "title": "GeoBolivia en Presidencia",
+      "path": "https://geobolivia.presidencia.gob.bo/geoserver/ows"
+    }
+  ],
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_cobertura_quemas_incendios_2022/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 161359414,
+      "hash": "sha256:db6d4611bf6e7b2eafc5659965705a697d9218d4085d94bce910e747ac836c8f",
+      "schema": {
+        "fields": [
+          {
+            "name": "fid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 108857
+            }
+          },
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 108857
+            }
+          },
+          {
+            "name": "dep",
+            "type": "string",
+            "example": "POTOSI",
+            "categories": [
+              "BENI",
+              "SANTA CRUZ",
+              "LA PAZ",
+              "COCHABAMBA",
+              "PANDO",
+              "CHUQUISACA",
+              "TARIJA",
+              "POTOSI",
+              "ORURO"
+            ]
+          },
+          {
+            "name": "prov",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Daniel Campos"
+          },
+          {
+            "name": "mun",
+            "type": "string",
+            "example": "Llica"
+          },
+          {
+            "name": "sup_ha",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 3.408e-08,
+              "maximum": 146252.0
+            }
+          },
+          {
+            "name": "clas",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Quema",
+            "categories": [
+              "Incendio",
+              "Quema"
+            ]
+          },
+          {
+            "name": "ges",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2022,
+              "maximum": 2022
+            }
+          },
+          {
+            "name": "tip_bos",
+            "type": "string",
+            "example": "Bosque Seco Interandino",
+            "categories": [
+              "Bosque de Llanuras Inundables",
+              "Bosque Chiquitano",
+              "Bosque Amazónico",
+              "Bosque del Pantanal",
+              "Bosque Chaqueño",
+              "Bosque Seco Interandino",
+              "Bosque de Yungas",
+              "Bosque Tucumano-Boliviano",
+              "Bosque Andino"
+            ]
+          },
+          {
+            "name": "sub_tip",
+            "type": "integer"
+          },
+          {
+            "name": "ar_pr",
+            "type": "string",
+            "example": "Tariquía",
+            "categories": [
+              "Noel Kempff Mercado",
+              "Otuquis",
+              "Isiboro Securé",
+              "San Matias",
+              "Amboró",
+              "Madidi",
+              "Apolobamba",
+              "Tunari",
+              "Carrasco",
+              "Iñao",
+              "Estación Biológica del Beni",
+              "Pilón Lajas",
+              "Tariquía",
+              "Manuripi",
+              "Cotapata",
+              "Aguarague",
+              "Cordillera de Sama",
+              "Serranía del Aguarague",
+              "Kaa-iya del Gran Chaco",
+              "El Cardon"
+            ]
+          },
+          {
+            "name": "res_for",
+            "type": "string",
+            "example": "RIO EL NUEVE",
+            "categories": [
+              "GUARAYOS",
+              "CHAPARE",
+              "ITURRALDE",
+              "EL CHORE",
+              "ITENEZ",
+              "BAJO PARAGUA",
+              "CUENCA DEL RIO BOOPI",
+              "RESERVA RIOS BLANCO Y NEGRO",
+              "COVENDO",
+              "RIO GRANDE MASICURI",
+              "EVA EVA MOSETENES",
+              "QUINERAS DEL ATEN",
+              "SERRANIAS DE BELLA VISTA",
+              "RIO EL NUEVE"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 11822."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
