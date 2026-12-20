@@ -1,0 +1,119 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geodatosbolivia_presidencia_geobolivia_geonode_cobertura_defo_refo_2022_2024_pol",
+  "title": "cobertura_defo_refo_2022_2024_pol",
+  "sources": [
+    {
+      "title": "GeoBolivia en Presidencia",
+      "path": "https://geobolivia.presidencia.gob.bo/geoserver/ows"
+    }
+  ],
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_cobertura_defo_refo_2022_2024_pol/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1594290,
+      "hash": "sha256:ea02651c7a2162b0c3c1e668e0662df16dc8c123d6b9ef79cb5ed18ebcf8d09d",
+      "schema": {
+        "fields": [
+          {
+            "name": "fid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 5352
+            }
+          },
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "ori",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "VRHR",
+            "categories": [
+              "VRHR",
+              "FONABOSQUE",
+              "MUNICIPIO",
+              "PLANE",
+              "SERNAP",
+              "ABT",
+              "GOBERNACION"
+            ]
+          },
+          {
+            "name": "clas",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "FORESTACION",
+            "categories": [
+              "FORESTACION",
+              "REFORESTACION",
+              "FORESTACION_DEFOR"
+            ]
+          },
+          {
+            "name": "ges",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2022,
+              "maximum": 2024
+            }
+          },
+          {
+            "name": "sup_ha",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 1.00053e-06,
+              "maximum": 282.816
+            }
+          },
+          {
+            "name": "dep",
+            "type": "integer"
+          },
+          {
+            "name": "prov",
+            "type": "integer"
+          },
+          {
+            "name": "mun",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ATOCHA"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 8."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
