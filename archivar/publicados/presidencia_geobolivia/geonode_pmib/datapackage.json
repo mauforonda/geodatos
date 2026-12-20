@@ -1,0 +1,180 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geodatosbolivia_presidencia_geobolivia_geonode_pmib",
+  "title": "pmib",
+  "sources": [
+    {
+      "title": "GeoBolivia en Presidencia",
+      "path": "https://geobolivia.presidencia.gob.bo/geoserver/ows"
+    }
+  ],
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_pmib/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 703701,
+      "hash": "sha256:0218b5608641c55987ad8e018d31f0d7dac062f38476a55a12c8d9d69e0cb163",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "pmib.42"
+          },
+          {
+            "name": "fid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 43
+            }
+          },
+          {
+            "name": "res_adm",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "RU-ABT-ERS-PMIB-124-2024"
+          },
+          {
+            "name": "ges",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2018,
+              "maximum": 2024
+            }
+          },
+          {
+            "name": "raz_soc",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "COMUNIDAD DE CAPUCOL - PARCELA 053"
+          },
+          {
+            "name": "tip_usu",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "PROPIEDAD PRIVADA",
+            "categories": [
+              "COMUNIDAD INDIGENA O PUEBLO INDIGENA",
+              "COMUNIDAD CAMPESINA",
+              "COMUNIDAD INDÍGENA O PUEBLO INDÍGENA",
+              "PROPIEDAD PRIVADA",
+              "COMUNIDAD INDIGENA",
+              "COMUNIDAD INDÍGENA",
+              "PROPIETARIO (S) PRIVADO"
+            ]
+          },
+          {
+            "name": "dep",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "TARIJA",
+            "categories": [
+              "SANTA CRUZ",
+              "BENI",
+              "PANDO",
+              "CHUQUISACA",
+              "TARIJA",
+              "SANTA_CRUZ"
+            ]
+          },
+          {
+            "name": "mun",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ENTRE RIOS (O´CONNOR)"
+          },
+          {
+            "name": "sup_pre",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 473.3246,
+              "maximum": 947440.832
+            }
+          },
+          {
+            "name": "sup_pgmf",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 309.0544,
+              "maximum": 101167.58
+            }
+          },
+          {
+            "name": "sup_aap",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 4542.944
+            }
+          },
+          {
+            "name": "sup_apr",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.0,
+              "maximum": 86541.808
+            }
+          },
+          {
+            "name": "sup_pro",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.0,
+              "maximum": 10001.1291
+            }
+          },
+          {
+            "name": "sup_otr",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 7905.88
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
