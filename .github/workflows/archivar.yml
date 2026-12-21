@@ -31,7 +31,7 @@ jobs:
       - name: Restaurar cache de tiles OSM
         uses: actions/cache@v4
         with:
-          path: archivar/.tile-cache
+          path: pipeline/.tile-cache
           key: osm-tiles-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             osm-tiles-${{ runner.os }}-
@@ -61,10 +61,7 @@ jobs:
 
           sync_and_push() {
             commit_label="${1:-state}"
-            git add evaluar/datasets.csv archivar/paquetes.csv archivar/runs.csv archivar/manuales.csv archivar/publicados
-            for f in archivar/normalizar_omitidos.csv archivar/catalog.json; do
-              if [ -e "$f" ]; then git add "$f"; fi
-            done
+            git add pipeline/inventario.csv pipeline/logs/archivar.csv catalog
             if git diff --quiet && git diff --staged --quiet; then
               return 1
             fi
@@ -80,7 +77,7 @@ jobs:
             sync_branch
             set +e
             logfile=$(mktemp)
-            ./archivar/actualizar.py --max-datasets 1 --max-minutes 300 --max-minutes-por-dataset 25 --max-bytes-estimados 1000000000 --max-errores-archivar 3 --map-mode composed 2>&1 | tee "$logfile"
+            python -m pipeline.archivar --max-datasets 1 --max-minutes 300 --max-minutes-por-dataset 25 --max-bytes-estimados 1000000000 --max-errores-archivar 3 --map-mode composed 2>&1 | tee "$logfile"
             status=${PIPESTATUS[0]}
             set -e
             output=$(cat "$logfile")

@@ -5,9 +5,10 @@ on:
     branches:
     - master
     paths:
-    - descubrir/**
-    - archivar/**
-    - publicar/**
+    - catalog/**
+    - pipeline/inventario.csv
+    - pipeline/fuentes.json
+    - web/**
     - .github/workflows/publicar.yml
   schedule:
   - cron: "35 0 * * *"
@@ -31,11 +32,14 @@ jobs:
       with:
         python-version: "3.12"
 
+    - name: instalar duckdb
+      run: pip install duckdb
+
     - name: build
-      run: python publicar/construir.py
+      run: python web/construir.py
 
     - name: publicar
       uses: peaceiris/actions-gh-pages@v3
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./publicar/dist
+        publish_dir: ./web/dist
