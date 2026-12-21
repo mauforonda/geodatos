@@ -4,7 +4,6 @@ import * as maplibregl from "https://unpkg.com/maplibre-gl@6.0.0/dist/maplibre-g
 const DISCOVER_PATH = "./data/descubrir.json";
 const ARCHIVE_PATH = "./data/archivar.json";
 const ARCHIVE_PROXY_BASE = "https://geodatos-archive-proxy.josemauricioforonda.workers.dev/geodata";
-const RAW_GITHUB_BASE = "https://raw.githubusercontent.com/mauforonda/geodatos/master";
 const PAGE_SIZE = 60;
 const GEOJSON_MAP_LIMIT = 5 * 1024 * 1024;
 const VIEW_STORAGE_KEY = "geodatosbolivia_vista";
@@ -143,12 +142,9 @@ function slug(text) {
     .toLowerCase();
 }
 
-function archivePreviewUrl({ archiveItem, geoserver, nombre, current, hasMap }) {
+function archivePreviewUrl({ archiveItem, hasMap }) {
   if (!hasMap || !archiveItem) return null;
-  const path = current
-    ? `archivar/publicados/${slug(geoserver)}/${slug(nombre)}/map.png`
-    : `archivar/geobolivia_2021/publicados/${slug(nombre)}/map.png`;
-  return `${RAW_GITHUB_BASE}/${path}`;
+  return archiveDownloadUrl(archiveItem, "cover.png");
 }
 
 function buildWmsLink(ows, nombre, format) {
@@ -257,7 +253,7 @@ function decodeArchive(payload) {
       fechaArchivado,
       archiveItem,
       epsg,
-      previewUrl: archivePreviewUrl({ archiveItem, geoserver: source.geoserver, nombre, current, hasMap }),
+      previewUrl: archivePreviewUrl({ archiveItem, hasMap }),
       geoparquetUrl,
       geojsonUrl,
       geojsonBytes,
@@ -1497,14 +1493,15 @@ function renderArchiveCard(item) {
       },
       { once: true },
     );
-    thumb.addEventListener(
-      "error",
-      () => {
-        thumb.classList.add("is-hidden");
-        fallback.classList.remove("is-hidden");
-      },
-      { once: true },
-    );
+    thumb.addEventListener("error", () => {
+      if (!thumb.dataset.fallbackTried && item.archiveItem) {
+        thumb.dataset.fallbackTried = "1";
+        thumb.src = archiveDownloadUrl(item.archiveItem, "map.png");
+        return;
+      }
+      thumb.classList.add("is-hidden");
+      fallback.classList.remove("is-hidden");
+    });
     imageObserver.observe(thumb);
   } else {
     fallback.textContent = "";
