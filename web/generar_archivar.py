@@ -5,6 +5,7 @@ import csv
 import json
 import re
 from pathlib import Path
+from urllib.parse import quote
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -113,6 +114,8 @@ def compactar_valor_sample(value):
 def compactar_paquete(paquete: dict, indice_fuente: int, sample: list[list]) -> list:
     archive_item = (paquete.get("archive_item") or "").strip()
     geojson_url = (paquete.get("geojson_url") or "").strip()
+    if not geojson_url and archive_item and paquete.get("geoserver") == "geobolivia.2021":
+        geojson_url = f"https://archive.org/download/{quote(archive_item)}/{quote(paquete['nombre'])}.geojson"
     geoparquet_url = (paquete.get("geoparquet_url") or "").strip()
     geojson_bytes = paquete.get("bytes_geojson") or paquete.get("size_bytes") or ""
     geoparquet_bytes = paquete.get("bytes_geoparquet") or ""

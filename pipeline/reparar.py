@@ -96,7 +96,11 @@ def main() -> int:
     urllib3.disable_warnings()
     directorio = load_directorio()
 
-    targets = [entry for entry in directorio if entry.get("wms") is False or entry.get("wfs") is False]
+    targets = [
+        entry
+        for entry in directorio
+        if (entry.get("ows") or "").strip() and (entry.get("wms") is False or entry.get("wfs") is False)
+    ]
     if not targets:
         print("reparar: no hay interfaces marcadas como false")
         return 0

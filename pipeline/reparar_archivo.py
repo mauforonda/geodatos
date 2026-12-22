@@ -294,10 +294,17 @@ def reparar_uno_archivo(
             if dry_run:
                 return f"dry_run({','.join(sorted(tareas))})", []
 
+            if datapackage is not None:
+                dp_tmp = tmp / "datapackage.json"
+                escribir_json(dp_tmp, datapackage)
+                archivos_subir["datapackage.json"] = dp_tmp
+
+            if archivos_subir:
+                subir_archivos(item, archivos_subir)
+
             rutas["base"].mkdir(parents=True, exist_ok=True)
             if datapackage is not None:
                 escribir_json(rutas["datapackage"], datapackage)
-                archivos_subir["datapackage.json"] = rutas["datapackage"]
                 guardados.append(rutas["datapackage"])
             if coleccion is not None:
                 escribir_json(rutas["collection"], coleccion)
@@ -305,9 +312,6 @@ def reparar_uno_archivo(
             if sample_data is not None:
                 escribir_json(rutas["sample"], sample_data)
                 guardados.append(rutas["sample"])
-
-            if archivos_subir:
-                subir_archivos(item, archivos_subir)
 
             # Actualizar inventario.csv
             inv = leer_inventario()
@@ -422,22 +426,24 @@ def reparar_uno_geobolivia(
             if dry_run:
                 return f"dry_run_gb2021(norm={normalizado},pm={bool(pmtiles)})", []
 
-            rutas = rutas_publicacion(GEOBOLIVIA_GEOSERVER, nombre)
-            rutas["base"].mkdir(parents=True, exist_ok=True)
-            escribir_json(rutas["datapackage"], datapackage)
-            if coleccion is not None:
-                escribir_json(rutas["collection"], coleccion)
-            escribir_json(rutas["sample"], sample_data)
-
+            dp_tmp = tmp / "datapackage.json"
+            escribir_json(dp_tmp, datapackage)
             archivos_subir: dict[str, Path] = {
                 ARCHIVO_GEOPARQUET: geoparquet_path,
-                "datapackage.json": rutas["datapackage"],
+                "datapackage.json": dp_tmp,
             }
             if pmtiles:
                 archivos_subir[ARCHIVO_PMTILES] = pmtiles_path
             if genero_cover:
                 archivos_subir["cover.png"] = cover_path
             subir_archivos(item, archivos_subir)
+
+            rutas = rutas_publicacion(GEOBOLIVIA_GEOSERVER, nombre)
+            rutas["base"].mkdir(parents=True, exist_ok=True)
+            escribir_json(rutas["datapackage"], datapackage)
+            if coleccion is not None:
+                escribir_json(rutas["collection"], coleccion)
+            escribir_json(rutas["sample"], sample_data)
 
             fuente_path = asegurar_fuente_geobolivia()
             bbox = perfil.get("bbox") or [None, None, None, None]

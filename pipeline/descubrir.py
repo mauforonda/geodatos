@@ -17,6 +17,7 @@ from .metadatos import enriquecer_capas, leer_metadatos
 from pipeline.inventario import (
     FUENTES_JSON,
     INVENTARIO_CSV,
+    guardar_fuentes,
     guardar_inventario,
     leer_inventario,
 )
@@ -389,11 +390,12 @@ def manejar_log(sesion_log: list):
         correspondiente en el log.
         """
 
-        gs = pd.DataFrame(geoservers)
+        actualizados = [dict(g) for g in geoservers]
+        por_nombre = {g["nombre"]: g for g in actualizados}
         for roto in servicios_rotos:
-            gs.loc[gs.nombre == roto["geoserver"], roto["servicio"]] = False
-        with open(DIRECTORIO, "w") as f:
-            json.dump(gs.to_dict(orient="records"), f, ensure_ascii=False, indent=2)
+            if roto["geoserver"] in por_nombre:
+                por_nombre[roto["geoserver"]][roto["servicio"]] = False
+        guardar_fuentes(actualizados, DIRECTORIO)
         rotos_log = pd.DataFrame(
             [
                 dict(
@@ -574,8 +576,8 @@ def manejar_capas(capas: dict, metadatos: pd.DataFrame | None = None):
             # preservando fecha_encontrado y todas las columnas de evaluación/archivado.
             for col in disponibles_iguales.columns:
                 if col not in columnas_indice and col not in {"fecha_encontrado", "fecha_removido"}:
-                    historial_iguales.loc[:, col] = disponibles_iguales[col]
-            historial_iguales.loc[:, "fecha_removido"] = ""
+                    historial_iguales[col] = disponibles_iguales[col].values
+            historial_iguales["fecha_removido"] = ""
 
             return historial_iguales
 
