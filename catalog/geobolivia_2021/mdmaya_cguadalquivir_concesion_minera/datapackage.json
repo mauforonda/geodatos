@@ -1,0 +1,78 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdmaya.CGuadalquivir_Concesion_Minera",
+  "title": "Plan Director de la Cuenca Río Guadalquivir - Concesiones Mineras, Bolivia",
+  "description": "Muestra las Coberturas de Concesiones Mineras de SERGEOTECMIN. Dato del Viceministerio de Recursos Hídricos y Riego a mayo 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdmaya.CGuadalquivir_Concesion_Minera/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5095,
+      "hash": "sha256:80d29598a942df308cd5a70c7501c048a0ea9e69732efdae9bbc3f6db5756a3b",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CGuadalquivir_Concesion_Minera.2"
+          },
+          {
+            "name": "OBJECTID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 14
+            }
+          },
+          {
+            "name": "MsLink_ODB",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 11048,
+              "maximum": 30038
+            }
+          },
+          {
+            "name": "Shape_Le_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2000,
+              "maximum": 12000
+            }
+          },
+          {
+            "name": "Shape_Area",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 250000,
+              "maximum": 5000000
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

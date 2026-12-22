@@ -1,0 +1,84 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_AGETIC.DNS_CI_30",
+  "title": "Puntos de conectividad y accesibilidad a internet, Bolivia a diciembre 2017",
+  "description": "Localización de puntos de conectividad y accesibilidad a internet, en el territorio nacional, dato actualizado a diciembre del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_AGETIC.DNS_CI_30/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3519,
+      "hash": "sha256:5af55fefa633dc0957e12821fb7e04a8bae98d9565a583b6c983f691a754ecba",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 3291,
+              "maximum": 32987
+            }
+          },
+          {
+            "name": "IPV4_ASN",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 6568,
+              "maximum": 28210
+            }
+          },
+          {
+            "name": "IPV6_ASN",
+            "type": "number",
+            "constraints": {
+              "minimum": 6939.0,
+              "maximum": 27839.0
+            }
+          },
+          {
+            "name": "DEPTO.",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "COCHABAMBA",
+            "categories": [
+              "LA PAZ",
+              "COCHABAMBA",
+              "BENI",
+              "CHUQUISACA",
+              "ORURO",
+              "SANTA CRUZ",
+              "TARIJA"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
