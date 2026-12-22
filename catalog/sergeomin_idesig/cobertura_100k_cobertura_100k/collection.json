@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "COBERTURA_100K",
   "description": "COBERTURA_100K",
@@ -128,8 +129,55 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_sergeomin_idesig_cobertura_100k_cobertura_100k/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 129034,
+      "file:checksum": "12201a73865fff0e06ea67a080e3219a54e1c183a7ef87def6dbbd6e41d1e960de8c"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 8,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.5496823,
+    -16.2838406,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "estado",
+      "tipo": "string",
+      "categorias": [
+        "Sin cobertura",
+        "Con cobertura",
+        "En producción",
+        "Con Cobertura"
+      ]
+    },
+    {
+      "nombre": "proyecto",
+      "tipo": "string",
+      "categorias": [
+        "SIN COBERTURA",
+        "CARTA GEOLOGICA DE BOLIVIA",
+        "CARTA GEOLOGICA NACIONAL",
+        "EN ELABORACION",
+        "GEOBOL"
+      ]
+    },
+    {
+      "nombre": "superficie",
+      "tipo": "number",
+      "minimo": 0.0152469211076,
+      "maximo": 0.438882300768
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -148,6 +196,14 @@
       "href": "https://idesig.sergeomin.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_sergeomin_idesig_cobertura_100k_cobertura_100k/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }

@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "GEOLÓGICO_ESTRUCTURAL",
   "description": "GEOLÓGICO_ESTRUCTURAL",
@@ -132,8 +133,43 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_sergeomin_idesig_cobertura_250k_geol_gico_estructural/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 95177,
+      "file:checksum": "1220e935501a3d10c332aa66a45b67d075e549402c5d4024e93653e5c4d10877426c"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 8,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.5496823,
+    -16.2838406,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "Estado",
+      "tipo": "string",
+      "categorias": [
+        "Con cobertura",
+        "Sin cobertura",
+        "En producción"
+      ]
+    },
+    {
+      "nombre": "Shape_Area",
+      "tipo": "number",
+      "minimo": 75.1728114022,
+      "maximo": 26226.1819074
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -152,6 +188,14 @@
       "href": "https://idesig.sergeomin.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_sergeomin_idesig_cobertura_250k_geol_gico_estructural/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
