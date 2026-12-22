@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "ucr_Grado_de_aridez",
   "description": "ucr_Grado_de_aridez",
@@ -124,8 +125,76 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_umsa_iiag_hidrografia_grado_de_aridez/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 135626,
+      "file:checksum": "122041b4db41d7216ae5650fd7a9b8a3369241eb75d071cf64c24f6844ed5b13868e"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 8,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.5399496,
+    -16.2872356,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "GRADO_ARID",
+      "tipo": "string",
+      "categorias": [
+        "Arido",
+        "Hiperhumedo",
+        "Humedo",
+        "Semiarido",
+        "Subhumedo humedo",
+        "Subhumedo seco"
+      ]
+    },
+    {
+      "nombre": "LLUVIOSO",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 4.0
+    },
+    {
+      "nombre": "ESTIAJE",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 10.0
+    },
+    {
+      "nombre": "COUNT",
+      "tipo": "number",
+      "minimo": 3.0,
+      "maximo": 101.0
+    },
+    {
+      "nombre": "DISP_AGUA",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 12.0
+    },
+    {
+      "nombre": "SHAPE_Leng",
+      "tipo": "number",
+      "minimo": 0.189382297594,
+      "maximo": 67.3104806968
+    },
+    {
+      "nombre": "SHAPE_Area",
+      "tipo": "number",
+      "minimo": 9.328370319e-06,
+      "maximo": 39.9762449195
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -144,6 +213,14 @@
       "href": "http://gtggeoportal.umsa.bo:8087/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_umsa_iiag_hidrografia_grado_de_aridez/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
