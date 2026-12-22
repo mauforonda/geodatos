@@ -1,0 +1,91 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.miradoreswgs84",
+  "title": "Mapa de Miradores del Municipio de La Paz",
+  "description": "Elaborado por Oficialía Mayor de Planificación para el Desarrollo (OMPD) del Gobierno Autónomo Municipal de La Paz, en el año 2013.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.miradoreswgs84/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6313,
+      "hash": "sha256:366c4210589491886003c39d7a8098eabe98253dbf418dac730a64c8192079a3",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "miradoreswgs84.6"
+          },
+          {
+            "name": "objectid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 2,
+              "maximum": 37
+            }
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Mirador Faro Murillo"
+          },
+          {
+            "name": "gdbsnomb",
+            "type": "string",
+            "example": "Mirador Faro Murillo"
+          },
+          {
+            "name": "gdbscodc",
+            "type": "string",
+            "example": "Sin registro catastral"
+          },
+          {
+            "name": "gdbszona",
+            "type": "string",
+            "example": "Faro Murillo"
+          },
+          {
+            "name": "gdbsubic",
+            "type": "string",
+            "example": "Av. Panoramica-Final 9 de Abril"
+          },
+          {
+            "name": "encontrado",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "NO",
+            "categories": [
+              "SI",
+              "NO"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPoint."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

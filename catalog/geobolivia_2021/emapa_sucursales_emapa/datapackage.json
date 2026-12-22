@@ -1,0 +1,97 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_emapa.sucursales_emapa",
+  "title": "Localización de Sucursales y Supermercados EMAPA, 2017",
+  "description": "El mapa muestra las sucursales y supermercados  de la Empresa de Apoyo a la Producción de Alimentos  (EMAPA) actualizado a marzo del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_emapa.sucursales_emapa/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6179,
+      "hash": "sha256:70b7617791f2636927c81e6df7272dd4fed439064afb7db747a07a3b60bb7c2f",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "sucursales_emapa.33"
+          },
+          {
+            "name": "REGIONAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "POTOSI",
+            "categories": [
+              "BENI",
+              "EL ALTO",
+              "LA PAZ",
+              "COCHABAMBA",
+              "ORURO",
+              "TARIJA",
+              "CHUQUISACA",
+              "POTOSI",
+              "SANTA CRUZ"
+            ]
+          },
+          {
+            "name": "PUNTO_DE_V",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "SUCURSAL 77"
+          },
+          {
+            "name": "F3",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "AVENIDA TUMUSLA N° 11 ZONA SAN ROQUE"
+          },
+          {
+            "name": "X",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -68.20977,
+              "maximum": -63.205881
+            }
+          },
+          {
+            "name": "Y",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -22.003679,
+              "maximum": -10.815912
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

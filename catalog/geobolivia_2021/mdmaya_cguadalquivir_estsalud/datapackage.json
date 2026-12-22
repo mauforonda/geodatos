@@ -1,0 +1,114 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdmaya.CGuadalquivir_EstSalud",
+  "title": "Plan Director de la Cuenca Río Guadalquivir - Salud, Bolivia",
+  "description": "Muestra la ubicación de Centros de Salud ubicados en el área del Plan Director de la Cuenca del Río Guadalquivir. Diferencia entre postas de primer nivel, centros de segundo nivel y hospitales de tercer nivel. Dato del Viceministerio de Recursos Hídricos y Riego a mayo 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdmaya.CGuadalquivir_EstSalud/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5616,
+      "hash": "sha256:a1e369f8c72795361d95888e26596dfe797453c5c6aeb744fbe371f004d66270",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CGuadalquivir_EstSalud.25"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 42
+            }
+          },
+          {
+            "name": "TIPO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "4",
+            "categories": [
+              "3",
+              "4",
+              "6",
+              "1",
+              "2"
+            ]
+          },
+          {
+            "name": "TIPO_DESCR",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Centro de primer nivel",
+            "categories": [
+              "Centro de primer nivel",
+              "Centro de segundo nivel",
+              "Hospital de tercer nivel"
+            ]
+          },
+          {
+            "name": "NOMBRE_EST",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "P.S. REJARA"
+          },
+          {
+            "name": "LAT",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.000428,
+              "maximum": -21.342
+            }
+          },
+          {
+            "name": "LONG",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -64.981583,
+              "maximum": -64.439
+            }
+          },
+          {
+            "name": "CODIGO_SNI",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "600056"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
