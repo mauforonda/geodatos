@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "zonasTributarias",
   "description": "Layer-Group type layer: Urbanismo:zonasTributarias",
@@ -100,8 +101,54 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_colcapirhua_geoportal_urbanismo_zonastributarias/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 187059,
+      "file:checksum": "12204ce57e27f05acc71fa2ecd7637c45645e62a93960b11651122ce958c553c305c"
     }
   },
+  "pmtiles:min_zoom": 12,
+  "pmtiles:max_zoom": 14,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -66.2317112,
+    -17.3872475,
+    13
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "distrito",
+      "tipo": "string",
+      "categorias": [
+        "A",
+        "B",
+        "E",
+        "D",
+        "C"
+      ]
+    },
+    {
+      "nombre": "dist_planu",
+      "tipo": "string",
+      "categorias": [
+        "A",
+        "E",
+        "29 N",
+        "30 N",
+        "30 S",
+        "31 N",
+        "29 S",
+        "31 S",
+        "29-N"
+      ]
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -120,6 +167,14 @@
       "href": "https://geoserver.geotec-srl.com/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_colcapirhua_geoportal_urbanismo_zonastributarias/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
