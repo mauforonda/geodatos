@@ -1,0 +1,143 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "senamhi.2doOrden_hidro",
+  "title": "Estaciones hidrológicas 2do orden 2014",
+  "description": "Localización de estaciones hidrológicas de 2do orden - SENAMHI",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/senamhi.2doOrden_hidro/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4225,
+      "hash": "sha256:e60fcaf0cdbf506068903a71d69a87cd15761d13c674536948e159341b857f93",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "2doOrden_hidro.11"
+          },
+          {
+            "name": "estacion",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Rurrenabaque - Beni"
+          },
+          {
+            "name": "departamen",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Beni",
+            "categories": [
+              "Beni",
+              "Pando",
+              "Cochabamba"
+            ]
+          },
+          {
+            "name": "provincia",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Gral. J. Ballivian"
+          },
+          {
+            "name": "municio",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Rurrenabaque"
+          },
+          {
+            "name": "latitud",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -16.8381,
+              "maximum": -10.0564
+            }
+          },
+          {
+            "name": "longitud",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -67.5333,
+              "maximum": -64.7919
+            }
+          },
+          {
+            "name": "altitud",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 99,
+              "maximum": 720
+            }
+          },
+          {
+            "name": "tipo",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Hidrológica de 2do Orden",
+            "categories": [
+              "Hidrológica de 2do Orden"
+            ]
+          },
+          {
+            "name": "operador",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Proyecto HYBAM - IRD",
+            "categories": [
+              "Proyecto HYBAM - IRD",
+              "ENDE",
+              "SENAMHI"
+            ]
+          },
+          {
+            "name": "estado",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Funcionando",
+            "categories": [
+              "Funcionando"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

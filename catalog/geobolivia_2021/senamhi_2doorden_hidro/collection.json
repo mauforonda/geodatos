@@ -1,0 +1,223 @@
+{
+  "type": "Collection",
+  "id": "senamhi.2doOrden_hidro",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Estaciones hidrológicas 2do orden 2014",
+  "description": "Localización de estaciones hidrológicas de 2do orden - SENAMHI",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -67.5333,
+          -16.8381,
+          -64.7919,
+          -10.0564
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/senamhi.2doOrden_hidro"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 12,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "estacion",
+      "type": "string"
+    },
+    {
+      "name": "departamen",
+      "type": "string"
+    },
+    {
+      "name": "provincia",
+      "type": "string"
+    },
+    {
+      "name": "municio",
+      "type": "string"
+    },
+    {
+      "name": "latitud",
+      "type": "double"
+    },
+    {
+      "name": "longitud",
+      "type": "double"
+    },
+    {
+      "name": "altitud",
+      "type": "int32"
+    },
+    {
+      "name": "tipo",
+      "type": "string"
+    },
+    {
+      "name": "operador",
+      "type": "string"
+    },
+    {
+      "name": "estado",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "Point"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/senamhi.2doOrden_hidro/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 4225,
+      "file:checksum": "1220e60fcaf0cdbf506068903a71d69a87cd15761d13c674536948e159341b857f93"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/senamhi.2doOrden_hidro/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 21051,
+      "file:checksum": "1220d4b74d3d67eed49b8940710807ad096cd6b1668cec19460200ae3593c5ac2c57"
+    }
+  },
+  "pmtiles:min_zoom": 7,
+  "pmtiles:max_zoom": 9,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -66.1626,
+    -13.44725,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "departamen",
+      "tipo": "string",
+      "categorias": [
+        "Beni",
+        "Pando",
+        "Cochabamba"
+      ]
+    },
+    {
+      "nombre": "provincia",
+      "tipo": "string",
+      "categorias": [
+        "Vaca Diez",
+        "Gral. Federico Roman",
+        "Gral. J. Ballivian",
+        "Carrasco",
+        "Madre de Dios",
+        "Mamore",
+        "Marban"
+      ]
+    },
+    {
+      "nombre": "municio",
+      "tipo": "string",
+      "categorias": [
+        "Guayaramerin",
+        "Nueva Esperanza",
+        "Loreto",
+        "Puerto Siles",
+        "Puerto Villarroel",
+        "Riberalta",
+        "Rurrenabaque",
+        "Santa Rosa",
+        "Sena"
+      ]
+    },
+    {
+      "nombre": "operador",
+      "tipo": "string",
+      "categorias": [
+        "Proyecto HYBAM - IRD",
+        "ENDE",
+        "SENAMHI"
+      ]
+    },
+    {
+      "nombre": "altitud",
+      "tipo": "number",
+      "minimo": 99.0,
+      "maximo": 720.0
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/senamhi.2doOrden_hidro/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}
