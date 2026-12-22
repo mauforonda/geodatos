@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "pmib",
   "description": "pmib",
@@ -136,8 +137,89 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_pmib/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 49075,
+      "file:checksum": "122032cf73962427a1615296c5970d69ff90302208b1f814faea88c15665897e9bd0"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 8,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.7605958,
+    -16.2616518,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "tip_usu",
+      "tipo": "string",
+      "categorias": [
+        "COMUNIDAD INDIGENA O PUEBLO INDIGENA",
+        "COMUNIDAD CAMPESINA",
+        "COMUNIDAD INDÍGENA O PUEBLO INDÍGENA",
+        "PROPIEDAD PRIVADA",
+        "COMUNIDAD INDIGENA",
+        "COMUNIDAD INDÍGENA",
+        "PROPIETARIO (S) PRIVADO"
+      ]
+    },
+    {
+      "nombre": "dep",
+      "tipo": "string",
+      "categorias": [
+        "SANTA CRUZ",
+        "BENI",
+        "PANDO",
+        "CHUQUISACA",
+        "TARIJA",
+        "SANTA_CRUZ"
+      ]
+    },
+    {
+      "nombre": "ges",
+      "tipo": "number",
+      "minimo": 2018.0,
+      "maximo": 2024.0
+    },
+    {
+      "nombre": "sup_otr",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 7905.88
+    },
+    {
+      "nombre": "sup_apr",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 86541.808
+    },
+    {
+      "nombre": "sup_aap",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 4542.944
+    },
+    {
+      "nombre": "sup_pgmf",
+      "tipo": "number",
+      "minimo": 309.0544,
+      "maximo": 101167.58
+    },
+    {
+      "nombre": "sup_pre",
+      "tipo": "number",
+      "minimo": 473.3246,
+      "maximo": 947440.832
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -156,6 +238,14 @@
       "href": "https://geobolivia.presidencia.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_pmib/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
