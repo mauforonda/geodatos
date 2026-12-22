@@ -1,0 +1,122 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ird.SAT",
+  "title": "Puntos de Monitoreo SAT (Sistema de Alerta Temprana) y repetidoras",
+  "description": "Distribucion de los puntos de minitoreo del Sistema de Alerta Temprana y sus estaciones repetidoras dentro del municipio de La Paz",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ird.SAT/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4909,
+      "hash": "sha256:6091f91017abb1f4f68aff6f4df29f94cab1881094902cd39de23e0e17d712cd",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "SAT.40"
+          },
+          {
+            "name": "x",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 590026,
+              "maximum": 604116
+            }
+          },
+          {
+            "name": "y",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 8170065,
+              "maximum": 8183723
+            }
+          },
+          {
+            "name": "z",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 4317
+            }
+          },
+          {
+            "name": "codigo",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Alpacoma"
+          },
+          {
+            "name": "Cuenca",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "Achumani",
+              "Choqueyapu",
+              "Huanajahuira",
+              "Jillusaya",
+              "orkijahuira",
+              "",
+              "Irpavi",
+              "Rio La Paz"
+            ]
+          },
+          {
+            "name": "conexion",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "Radio Enlace",
+              "Fibra Optica",
+              ""
+            ]
+          },
+          {
+            "name": "Instrument",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Repetidora",
+            "categories": [
+              "Punto de monitoreo",
+              "Repetidora"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
