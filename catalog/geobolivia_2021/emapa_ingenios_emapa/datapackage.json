@@ -1,0 +1,118 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_emapa.ingenios_emapa",
+  "title": "Localización de Ingenios EMAPA, 2017",
+  "description": "Localización de  ingenios con los que coordina y trabaja la Empresa de Apoyo a la Producción de Alimentos (EMAPA) en el territorio nacional. Elaborado por EMAPA y actualizado a marzo del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_emapa.ingenios_emapa/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3980,
+      "hash": "sha256:1cd08d2b7e26c88025d6ef5299c058336570937573cfa931d98e31adf07da926",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "ingenios_emapa.10"
+          },
+          {
+            "name": "X",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -64.872039,
+              "maximum": -63.246932
+            }
+          },
+          {
+            "name": "Y",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -17.405214,
+              "maximum": -14.824447
+            }
+          },
+          {
+            "name": "NOM_DEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Beni",
+            "categories": [
+              "Santa Cruz",
+              "Beni"
+            ]
+          },
+          {
+            "name": "NOM_MUN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Trinidad",
+            "categories": [
+              "Yapacani",
+              "Montero",
+              "Trinidad",
+              "San Juan",
+              "El chore",
+              "Norte de Yapacani",
+              "Santa Fe"
+            ]
+          },
+          {
+            "name": "NOM_INFR",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "DON HELDON"
+          },
+          {
+            "name": "alt_msnm",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 157,
+              "maximum": 311
+            }
+          },
+          {
+            "name": "tipo_grano",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Arroz",
+            "categories": [
+              "Arroz"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

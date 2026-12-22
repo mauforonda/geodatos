@@ -1,0 +1,105 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mddpyep.FUNDEMPRESA2017",
+  "title": "Oficinas de Fundempresa a Nivel Nacional Bolivia, 2017",
+  "description": "Muestra todas las oficinas geo localizadas en el territorio nacional. Fundempresa es una fundación sin fines de lucro que apoya al desarrollo empresarial y opera el Registro de Comercio de Bolivia, brindando un servicio eficiente a los empresarios y al Estado, orientada a la mejora continua. Dato actualizado hasta julio del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mddpyep.FUNDEMPRESA2017/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4794,
+      "hash": "sha256:67de84e9cb5547a020c253509e051d4a9bcb3a03290554423abdaffdca6fb993",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "FUNDEMPRESA2017.16"
+          },
+          {
+            "name": "N",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "DEPART",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ORURO",
+            "categories": [
+              "LA PAZ",
+              "SANTA CRUZ",
+              "BENI",
+              "COCHABAMBA",
+              "TARIJA",
+              "CHUQUISACA",
+              "ORURO",
+              "PANDO",
+              "POTOSI"
+            ]
+          },
+          {
+            "name": "OFICINA",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Oruro – Atención al Público"
+          },
+          {
+            "name": "DIRECCION",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Calle Potosí esquina Mier No 1495"
+          },
+          {
+            "name": "LONG",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -68.77113,
+              "maximum": -63.13385
+            }
+          },
+          {
+            "name": "LATI",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.01473,
+              "maximum": -11.00024
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
