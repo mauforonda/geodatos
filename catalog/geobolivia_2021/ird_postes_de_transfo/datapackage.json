@@ -1,0 +1,125 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ird.Postes_de_transfo",
+  "title": "Postes de transformación eléctrica",
+  "description": "Infraestructuras destinadas a aumentar o bajar la tensión eléctrica para su traslado y su distribución.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ird.Postes_de_transfo/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4445,
+      "hash": "sha256:58d0fcada8096258de0425dbc1a882baf463f51e83de06b35240e623e0fee278",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Postes_de_transfo.23"
+          },
+          {
+            "name": "TIPO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "SUBESTACION",
+            "categories": [
+              "SUBESTACION"
+            ]
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "S/E CHAGUAYA"
+          },
+          {
+            "name": "ANO",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 2005
+            }
+          },
+          {
+            "name": "VALOR",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "69/24.9",
+            "categories": [
+              "69/6.9",
+              "115/12.7-7.3",
+              "",
+              "69/24.9",
+              "230/115",
+              "115/115",
+              "115/69",
+              "115/69-69/6.9"
+            ]
+          },
+          {
+            "name": "LONG",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "0",
+              "628042"
+            ]
+          },
+          {
+            "name": "LAT",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "0",
+              "8190137"
+            ]
+          },
+          {
+            "name": "ALTURA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "2610"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

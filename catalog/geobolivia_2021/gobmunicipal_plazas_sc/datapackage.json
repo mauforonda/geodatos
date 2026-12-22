@@ -1,0 +1,48 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.plazas_sc",
+  "title": "Parques, plazas y áreas verdes del Municipio Santa Cruz de la Sierra 2017",
+  "description": "Localiza los parques, plazas y áreas verdes que se encuentra en la ciudad del Municipio de Santa Cruz de la Sierra, son lugares de recreación y esparcimiento para toda la ciudadanía, información obtenida de la pagina web del Concejo Municipal de Santa Cruz de la Sierra, actualizados a julio del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.plazas_sc/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3840,
+      "hash": "sha256:1847214cfc85a7038f9deecbcc3cdb7083f2528abd285b2464756d950e9b74eb",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "plazas_sc.29"
+          },
+          {
+            "name": "Nombre",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Parque Urbano 30 De Agosto"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
