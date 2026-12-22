@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "ER_2023_UDESTROgeo",
   "description": "ER_2023_UDESTROgeo",
@@ -15,10 +16,10 @@
     "spatial": {
       "bbox": [
         [
-          208119.16568283,
-          8032878.00000073,
-          446671.14400205,
-          8180332.23886489
+          -65.7339671767133,
+          -17.790885771997733,
+          -63.50315817254883,
+          -16.441707811225434
         ]
       ]
     },
@@ -165,7 +166,7 @@
     {
       "name": "geometry",
       "type": "binary",
-      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon, Polygon. Atención: la fuente declara EPSG:4326 pero las coordenadas no son longitud y latitud, y no conocemos el sistema real."
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon, Polygon. La fuente declaraba EPSG:4326 pero sus coordenadas estaban en EPSG:32720 (sistema inferido por la ubicación de las geometrías en Bolivia); se reproyectaron."
     }
   ],
   "summaries": {
@@ -183,8 +184,8 @@
         "data"
       ],
       "proj:code": "EPSG:4326",
-      "file:size": 5004364,
-      "file:checksum": "1220293c44156786de5fbd84045de0cb03e051115d456d833b5e4f7f4cc7d44c2509"
+      "file:size": 5315445,
+      "file:checksum": "122020eef8358e8f718fcabd51e3dd2de0fa0179c01b75999d5d392e5c545a3ab0d5"
     },
     "datapackage": {
       "href": "./datapackage.json",
@@ -193,8 +194,97 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_mingobierno_sigvds_sig_prueba1_er_2023_udestrogeo/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1344102,
+      "file:checksum": "1220f6cae693fb7ec54a575c25db5fcff67d6351762b77e52f0466b0d9bfb18aecf6"
     }
   },
+  "pmtiles:min_zoom": 8,
+  "pmtiles:max_zoom": 11,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -64.6186183,
+    -17.1162967,
+    9
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "departamen",
+      "tipo": "string",
+      "categorias": [
+        "COCHABAMBA",
+        "SANTA CRUZ"
+      ]
+    },
+    {
+      "nombre": "provincia",
+      "tipo": "string",
+      "categorias": [
+        "CARRASCO",
+        "CHAPARE",
+        "TIRAQUE",
+        "ICHILO",
+        "SARA"
+      ]
+    },
+    {
+      "nombre": "exp",
+      "tipo": "string",
+      "categorias": [
+        "CB",
+        "PT",
+        "CH",
+        "SC",
+        "OR",
+        "LP",
+        "TJ",
+        "BN",
+        "PA"
+      ]
+    },
+    {
+      "nombre": "tipo_ctrl",
+      "tipo": "string",
+      "categorias": [
+        "RENOVADO",
+        "REMENSURA",
+        "SEGUIMIENTO"
+      ]
+    },
+    {
+      "nombre": "zona",
+      "tipo": "string",
+      "categorias": [
+        "AUTORIZADA",
+        "NO_AUTORIZADA"
+      ]
+    },
+    {
+      "nombre": "almacigo",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 14.0
+    },
+    {
+      "nombre": "edad_mes",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 11.0
+    },
+    {
+      "nombre": "edad_anio",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 23.0
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -213,6 +303,14 @@
       "href": "https://sig-vds.mingobierno.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_mingobierno_sigvds_sig_prueba1_er_2023_udestrogeo/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
