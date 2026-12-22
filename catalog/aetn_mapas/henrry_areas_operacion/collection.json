@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "AREAS_OPERACION",
   "description": "ÁREAS OPERACIÓN",
@@ -120,8 +121,62 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_aetn_mapas_henrry_areas_operacion/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1421930,
+      "file:checksum": "12207ed93ec2066a5f7f5e6ad8d6dbf3de38ac1eedd66961cad1b8754d1214ed666f"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 9,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.65915,
+    -16.6948999,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "codigo",
+      "tipo": "string",
+      "categorias": [
+        "SIN",
+        "AIS"
+      ]
+    },
+    {
+      "nombre": "tipo_servi",
+      "tipo": "string",
+      "categorias": [
+        "DistribuciÃ³n",
+        "DistribuciÃ³n Ais"
+      ]
+    },
+    {
+      "nombre": "st_area_sh",
+      "tipo": "number",
+      "minimo": 1.473181912e-06,
+      "maximo": 0.72813045854
+    },
+    {
+      "nombre": "sup_km2",
+      "tipo": "number",
+      "minimo": 0.01735368,
+      "maximo": 8682.45761686
+    },
+    {
+      "nombre": "st_length_",
+      "tipo": "number",
+      "minimo": 0.00520872263299,
+      "maximo": 147.430622976
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -140,6 +195,14 @@
       "href": "https://mapas.aetn.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_aetn_mapas_henrry_areas_operacion/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
