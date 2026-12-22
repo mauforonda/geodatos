@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "carp_habitantes_ciudad",
   "description": "No abstract provided",
@@ -112,8 +113,44 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_carp_habitantes_ciudad/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 27175,
+      "file:checksum": "122074a8b96a7cdf53c17a9f35fd94bf9d9a2b71bf95843090e19fc1eeb2c9e8d57c"
     }
   },
+  "pmtiles:min_zoom": 7,
+  "pmtiles:max_zoom": 9,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -60.63235,
+    -18.9246402,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "fclass",
+      "tipo": "string",
+      "categorias": [
+        "hamlet",
+        "village",
+        "city",
+        "town"
+      ]
+    },
+    {
+      "nombre": "population",
+      "tipo": "number",
+      "minimo": 11.0,
+      "maximo": 18701.0
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -132,6 +169,14 @@
       "href": "https://geobolivia.presidencia.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_carp_habitantes_ciudad/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
