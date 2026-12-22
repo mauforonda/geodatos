@@ -1,0 +1,105 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_snhn.aforos_SNHN",
+  "title": "Sitios de Aforos, Bolivia",
+  "description": "La cobertura contiene las localizaciones de mediciones de caudal, que realizó el Servicio Nacional de Hidrografía Naval (SNHN). en las tres cuencas Hidrográficas del Estado Plurinacional de Bolivia.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_snhn.aforos_SNHN/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5552,
+      "hash": "sha256:d88a5bf67a06e90237f7b839961503b6b12ba23f89c919155cec2a98212999d6",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "aforos_SNHN.24"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 45
+            }
+          },
+          {
+            "name": "FECHA",
+            "type": "datetime",
+            "constraints": {
+              "required": true,
+              "minimum": "1997-01-09T00:00:00+00:00",
+              "maximum": "2011-04-03T00:00:00+00:00"
+            }
+          },
+          {
+            "name": "FUENTE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "COMISION SILALA DICIEMBRE 2005",
+            "categories": [
+              "TRABAJO DE MONITOREO DRAGADO DE EMERGENCIA CANAL TAMENGO",
+              "COMISION SILALA DICIEMBRE 2005",
+              "COMISION BINACIONAL RIO MAURE,RIO MAURI PERU-BOLIVIA 2005",
+              "COMISION BINACIONAL RIO MAURE,RIO MAURI PERU-BOLIVIA 2004",
+              "FICHA AMBIENTAL LAGUNA CACERES,RIO JORDAN, CANAL TUYUYU Y TAMENGO REQ. SEARPI",
+              "ARCHIVOS TECNICOS DEL SNHN"
+            ]
+          },
+          {
+            "name": "METODO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Molinete",
+            "categories": [
+              "Molinete",
+              "Flotador"
+            ]
+          },
+          {
+            "name": "CAUDAL_M3S",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.0,
+              "maximum": 97.5
+            }
+          },
+          {
+            "name": "LUGAR",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "CANAL FRONTERA CON CHILE - SILALA"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

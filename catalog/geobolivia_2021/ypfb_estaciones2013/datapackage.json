@@ -1,0 +1,63 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "ypfb.Estaciones2013",
+  "title": "Estaciones",
+  "description": "Distribución geográfica de los distintos tipos de estaciones administrados por YPFB Transporte 2013.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/ypfb.Estaciones2013/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5497,
+      "hash": "sha256:82d2ab0b5fa32fa191ad8c35807ce8b51ce3d96e5da84fb04ead24f56fe2d956",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Estaciones2013.42"
+          },
+          {
+            "name": "SiteName",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Puquios"
+          },
+          {
+            "name": "SiteType",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Regulator Station",
+            "categories": [
+              "Compressor Station",
+              "Regulator Station",
+              "Pump Station",
+              "Meter Station",
+              "Office"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

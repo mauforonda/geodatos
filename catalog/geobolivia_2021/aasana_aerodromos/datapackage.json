@@ -1,0 +1,162 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "aasana.aerodromos",
+  "title": "Aerodromos 2013",
+  "description": "Pistas y aeropuertos administrados por AASANA en territorio nacional",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/aasana.aerodromos/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6091,
+      "hash": "sha256:aa066a0882a4f43d04c9ed0f7c700f590214a1be25c8b06f155b16248fb70039",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "aerodromos.36"
+          },
+          {
+            "name": "Nro",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 37
+            }
+          },
+          {
+            "name": "Ciudad",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Uyuni"
+          },
+          {
+            "name": "Nombre_Aer",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "JOYA ANDINA"
+          },
+          {
+            "name": "Latitud",
+            "type": "integer"
+          },
+          {
+            "name": "Longitud",
+            "type": "integer"
+          },
+          {
+            "name": "Elevacion_",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "3 665"
+          },
+          {
+            "name": "Nro_pistas",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 2
+            }
+          },
+          {
+            "name": "Designador",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "13/31",
+            "categories": [
+              "01/19",
+              "16/34",
+              "18/36",
+              "14/32",
+              "15/33",
+              "17/35",
+              "03/21",
+              "05/23",
+              "06/24",
+              "13/31",
+              "02/20",
+              "10/28",
+              "14/32 y 04/22"
+            ]
+          },
+          {
+            "name": "Caracters",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "4 000 x 45 M"
+          },
+          {
+            "name": "Disponibil",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "APERTURA 2013",
+            "categories": [
+              "1970 - 2012",
+              "1970 -2012",
+              "1990 - 2012",
+              "1961 - 2003",
+              "1970  -2012",
+              "1970 - 2010",
+              "1975 - 2012",
+              "1978 - 2012",
+              "1978 -2012",
+              "1980 - 2012",
+              "1982 - 2012",
+              "1986 -2012",
+              "1992 - 2012",
+              "1993 - 2003",
+              "1995 -2012",
+              "2001 -2012",
+              "APERTURA 2013",
+              "SIN INFORMACION MET."
+            ]
+          },
+          {
+            "name": "Tipo_aerod",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Nacional",
+            "categories": [
+              "Nacional",
+              "Internacional"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

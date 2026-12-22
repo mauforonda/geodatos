@@ -1,0 +1,105 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdeyfp.IMPUESTOS2017",
+  "title": "Oficinas de Impuestos Nacionales Bolivia, 2017",
+  "description": "Muestra todas las oficinas geo localizadas en el territorio nacional, con direcciones donde el púbico puede realizar las consultas y los trámites respectivos. La misión institucional es recaudar los recursos provenientes de los impuestos nacionales que el Estado Plurinacional requiere para consolidar el Modelo Económico Social Comunitario Productivo para el Vivir Bien. Información elaborada hasta julio del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdeyfp.IMPUESTOS2017/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7289,
+      "hash": "sha256:e45fd79c04823824c9231d51bf066ef85a7cbb6db8b0b6fc3a04875dec0405e6",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "IMPUESTOS2017.31"
+          },
+          {
+            "name": "N",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 47
+            }
+          },
+          {
+            "name": "DEPARTAM",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "POTOSI",
+            "categories": [
+              "SANTA CRUZ",
+              "LA PAZ",
+              "BENI",
+              "COCHABAMBA",
+              "POTOSI",
+              "TARIJA",
+              "CHUQUISACA",
+              "ORURO",
+              "PANDO"
+            ]
+          },
+          {
+            "name": "OFICINA",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Agencia Tributaria Uyuni"
+          },
+          {
+            "name": "DIRECCION",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Calle Sucre s/n Av. Potosi y calle Colón"
+          },
+          {
+            "name": "LONG",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -69.08494,
+              "maximum": -57.79804
+            }
+          },
+          {
+            "name": "LATIT",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.73556,
+              "maximum": -10.8141
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
