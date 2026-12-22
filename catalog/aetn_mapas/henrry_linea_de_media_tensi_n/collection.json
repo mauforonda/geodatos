@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "LINEAS_MT",
   "description": "Las líneas de media tensión en Bolivia que son parte del sistema Interconectado Nacional (SIN) y los Sistemas Aislados, que operan principalmente a un nivel de voltaje de 24.9 kV / 14.4 kV (trifásico en estrella de 4 hilos), aunque también existen tramos o redes tradicionales que emplean otros niveles como 10 kV o 24.9 kV según la región y la distribuidora, los mismos forman parte de la red de distribución primaria, transportando energía desde las subestaciones de transformación hasta los centros de transformación que alimentan las redes de baja tensión.",
@@ -136,8 +137,61 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_aetn_mapas_henrry_linea_de_media_tensi_n/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 7705333,
+      "file:checksum": "12207e18d7b6cb17c30f96bce475ee09da605a039f058f281d89a311988c29fa7ad1"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 10,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.65335,
+    -16.69365,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "tipo_condu",
+      "tipo": "string",
+      "categorias": [
+        "",
+        "24900",
+        "2/0",
+        "14400",
+        "0",
+        "CU-4",
+        "2",
+        "1/0",
+        "2/4 (Fase/Neutro) ACSR"
+      ]
+    },
+    {
+      "nombre": "nota",
+      "tipo": "string",
+      "categorias": [
+        "",
+        "SIN",
+        "Aislado",
+        "CRE R.L.",
+        "PARTICULAR",
+        "GOBERNACION"
+      ]
+    },
+    {
+      "nombre": "distancia_",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 29.60806681
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -156,6 +210,14 @@
       "href": "https://mapas.aetn.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_aetn_mapas_henrry_linea_de_media_tensi_n/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
