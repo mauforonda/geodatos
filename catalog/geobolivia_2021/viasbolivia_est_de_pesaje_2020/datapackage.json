@@ -1,0 +1,112 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ViasBolivia.EST_DE_PESAJE_2020",
+  "title": "Mapa de ubicación de pesaje julio 2020, Bolivia.",
+  "description": "muestra las ubicaciones de pesaje que se encuentran actualmente en funcionamiento en Bolivia al mes Julio-2020. Muestra también el sistema de cobro en cada estación. Información obtenida de Vías Bolivia.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ViasBolivia.EST_DE_PESAJE_2020/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3644,
+      "hash": "sha256:b569ba0b49923de8b6536490e7416697ac89cf1bbc52686bb475604e07706da4",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "EST_DE_PESAJE_2020.11"
+          },
+          {
+            "name": "Label",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Colchani"
+          },
+          {
+            "name": "Notes",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosi",
+            "categories": [
+              "Potosi",
+              "Santa Cruz",
+              "Chuquisaca",
+              "Cochabamba",
+              "La Paz",
+              "Beni",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "Type",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Control",
+            "categories": [
+              "Punitivo",
+              "Control",
+              "No Operando"
+            ]
+          },
+          {
+            "name": "Easting",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 206155,
+              "maximum": 735013
+            }
+          },
+          {
+            "name": "Northing",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 7562284,
+              "maximum": 8401543
+            }
+          },
+          {
+            "name": "SIST__DE_C",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Control",
+            "categories": [
+              "SNCPD",
+              "Control",
+              "-"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
