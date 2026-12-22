@@ -1,0 +1,49 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdpdd.SismosRegistrados",
+  "title": "Grados de Intensidad Sismica (En Escala de Richter)",
+  "description": "Unidad de Ordenamiento Territorial - Mapa de Riesgo y Vulnerabilidad 2002",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdpdd.SismosRegistrados/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3258,
+      "hash": "sha256:65a3e13d643462f53181b5bb0d614e1dec4e402751a6eab39988d5424cb07d51",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "SismosRegistrados.14"
+          },
+          {
+            "name": "VALUE",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 4.3,
+              "maximum": 8.3
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdg.PuntosDeAtencionMigratoria",
+  "title": "Puntos de Atencion Migratoria",
+  "description": "Publicado por la Direccion General de Migracion",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdg.PuntosDeAtencionMigratoria/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4958,
+      "hash": "sha256:79bf22cc37c86e3dcdea9e4f4b1c0a552d0dfa18bc0a5cbf1cc00869eea44432",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "PuntosDeAtencionMigratoria.20"
+          },
+          {
+            "name": "Departamen",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "La Paz",
+              "Potosí",
+              "Santa Cruz",
+              "Tarija",
+              "Beni",
+              "Oruro",
+              "Cochabamba",
+              "Chuquisaca",
+              "Pando"
+            ]
+          },
+          {
+            "name": "Distrito",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Avaroa"
+          },
+          {
+            "name": "Direccion",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Estación Avaroa a 313 Km de la Ciudad de Potosi"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

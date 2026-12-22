@@ -1,0 +1,126 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "GobMunicipal.metropoli_mineria_lpz",
+  "title": "Actividad Minera de la Región Metropolitana de La Paz, Bolivia 2017",
+  "description": "Localiza los 26 centros mineros en la Región Metropolitana del Departamento de La Paz,  información obtenida del Atlas de la Región Metropolitana del Departamento de La Paz.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/GobMunicipal.metropoli_mineria_lpz/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4562,
+      "hash": "sha256:e0d04d90fa2ccd7a57e8caf923addb4b2704860032c7982adc445e8440d64508",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "metropoli_mineria_lpz.2"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 28
+            }
+          },
+          {
+            "name": "NOM_DEPOS",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CHACOMA"
+          },
+          {
+            "name": "MINERA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Cu"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "La Paz",
+            "categories": [
+              "La Paz"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Ingavi",
+            "categories": [
+              "Murillo",
+              "Los Andes",
+              "Ingavi",
+              "Nor Yungas"
+            ]
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Viacha",
+            "categories": [
+              "Nuestra Señora de La Paz",
+              "Palca",
+              "El Alto",
+              "Pucarani",
+              "Viacha",
+              "Coroico",
+              "Laja",
+              "Mecapaca"
+            ]
+          },
+          {
+            "name": "MINERAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Cobre",
+            "categories": [
+              "Estaño",
+              "Wolfram",
+              "Oro - Estaño",
+              "Cobre",
+              "Antimonio",
+              "Plomo y Plata"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

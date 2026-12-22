@@ -1,0 +1,117 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ird.POZOS_T",
+  "title": "Pozos de agua Subterránea - Tilata",
+  "description": "Localización de pozos de agua subterránea.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ird.POZOS_T/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4353,
+      "hash": "sha256:29829870f780d2d122b8aa2914c1212267b9071ae1a29c25a5b44a34600ed2eb",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "POZOS_T.30"
+          },
+          {
+            "name": "N�MERO",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 12,
+              "maximum": 41
+            }
+          },
+          {
+            "name": "TIPO_DE_FU",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Subterr�nea",
+            "categories": [
+              "Subterr�nea"
+            ]
+          },
+          {
+            "name": "NOMBRE_DE_",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "b15"
+          },
+          {
+            "name": "LONGITUD",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 578463,
+              "maximum": 586174
+            }
+          },
+          {
+            "name": "LATITUD",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 8163101,
+              "maximum": 8172428
+            }
+          },
+          {
+            "name": "LONGITUD19",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "19578463"
+          },
+          {
+            "name": "PesoVulne",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "Nivelvulni",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 3,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
