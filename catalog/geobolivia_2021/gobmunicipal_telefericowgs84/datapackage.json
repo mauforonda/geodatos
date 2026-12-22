@@ -1,0 +1,72 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.telefericowgs84",
+  "title": "Mapa de Recorrido de los Telefericos de la Ciudad de La Paz",
+  "description": "Muestra información espacial de las rutas de recorrido de las líneas del teleférico (Rojo, Verde y Amarillo, Celeste) en la ciudad de La Paz en el Municipio de La Paz.\nElaborado por Oficialía Mayor de Planificación para el Desarrollo (OMPD) del Gobierno Autónomo Municipal de La Paz, en el año",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.telefericowgs84/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3062,
+      "hash": "sha256:3b5d125111ca20a17669943f898975d8565a06d42487138da4e2371e2187fb14",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "example": "telefericowgs84.4"
+          },
+          {
+            "name": "objectid",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 9
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "example": "Linea amarilla Antenas - Bs Aires"
+          },
+          {
+            "name": "descr",
+            "type": "integer"
+          },
+          {
+            "name": "linea",
+            "type": "string",
+            "example": "Amarilla",
+            "categories": [
+              "Amarilla",
+              "Verde",
+              "Nueva",
+              "Roja"
+            ]
+          },
+          {
+            "name": "shape_leng",
+            "type": "number",
+            "constraints": {
+              "minimum": 655.915466934,
+              "maximum": 2926.22952714
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

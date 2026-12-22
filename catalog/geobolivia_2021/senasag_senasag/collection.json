@@ -1,0 +1,163 @@
+{
+  "type": "Collection",
+  "id": "senasag.senasag",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Establecimientos de SENASAG",
+  "description": "Puestos de control del Servicio Nacional de Sanidad Agropecuaria e Inocuidad Alimentaria (SENASAG) Distrital La Paz 2012.",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -69.03589,
+          -17.33537,
+          -67.251558,
+          -13.76905
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/senasag.senasag"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 11,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "F1",
+      "type": "int32"
+    },
+    {
+      "name": "OFICINA_LO",
+      "type": "string"
+    },
+    {
+      "name": "F3",
+      "type": "string"
+    },
+    {
+      "name": "LATITUD",
+      "type": "double"
+    },
+    {
+      "name": "LONGITUD",
+      "type": "double"
+    },
+    {
+      "name": "TIPO",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "Point"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/senasag.senasag/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 3108,
+      "file:checksum": "1220d04c82a6ddd315da66cc6f305ebb816dbdd1702df78bba161d71f2c98272984f"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/senasag.senasag/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 18454,
+      "file:checksum": "1220db6089334967a628347c6e2355c13ddf93e89f6b48e6bf58e8d5d0f51dc88651"
+    }
+  },
+  "pmtiles:min_zoom": 8,
+  "pmtiles:max_zoom": 10,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -68.1437239,
+    -15.55221,
+    9
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "TIPO",
+      "tipo": "string",
+      "categorias": [
+        "puesto control",
+        "oficina local"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/senasag.senasag/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}

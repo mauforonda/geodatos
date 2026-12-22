@@ -1,0 +1,44 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mddep.10K_Oruro_2018",
+  "title": "Circuito 10K Carrera Pedestre \"Presidente EVO\" Ciudad de Oruro 2018",
+  "description": "Localiza el  recorrido 10K de la Carrera Pedestre \"Presidente EVO\", que se desarrollará este 3 de febrero en la Ciudad de Oruro, dato obtenido del Ministerio de Deportes, enero 2018.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mddep.10K_Oruro_2018/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3496,
+      "hash": "sha256:06bbd25faa60c616078ea7114bec489b0318fd316d4e594745811fa484dd41f3",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 1
+            }
+          },
+          {
+            "name": "RUTA",
+            "type": "string",
+            "example": "10k"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
