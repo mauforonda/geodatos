@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "Índice de presión por ganadería",
   "description": "Índice de presión por ganadería",
@@ -100,8 +101,40 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_raisg_ama_siti_prio_ipa_ganaderia/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5674990,
+      "file:checksum": "12205e42ff1b0aeb95f5f8893709795329d528b8fad30c63ced497a9cef507a9e623"
     }
   },
+  "pmtiles:min_zoom": 4,
+  "pmtiles:max_zoom": 8,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -61.658724,
+    -5.3509075,
+    6
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "pasture",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 0.98883229
+    },
+    {
+      "nombre": "comid",
+      "tipo": "number",
+      "minimo": 9001473.44452634,
+      "maximo": 9100980.08186699
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -120,6 +153,14 @@
       "href": "https://ama.raisg.org:8443/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_raisg_ama_siti_prio_ipa_ganaderia/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
