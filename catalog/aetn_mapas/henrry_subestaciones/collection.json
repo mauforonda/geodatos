@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "SUBESTACIONES",
   "description": "SUBESTACIONES",
@@ -132,8 +133,82 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_aetn_mapas_henrry_subestaciones/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 32302,
+      "file:checksum": "1220a539ef6058f868b5317ddf0695f140c1e1a56782814f11586aeab32cfdd57c8b"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 8,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.44555,
+    -16.73915,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "tecnologia",
+      "tipo": "string",
+      "categorias": [
+        "",
+        "HidroelÃ©ctrica",
+        "Termoelectrica",
+        "TermoelÃ©ctrica"
+      ]
+    },
+    {
+      "nombre": "potencia_1",
+      "tipo": "string",
+      "categorias": [
+        "",
+        "10",
+        "34.5",
+        "35",
+        "40.8",
+        "45/60 MVA",
+        "58.7",
+        "N/C"
+      ]
+    },
+    {
+      "nombre": "tipo_sub",
+      "tipo": "string",
+      "categorias": [
+        "",
+        "3",
+        "1",
+        "Trafo (3f)",
+        "115",
+        "2",
+        "Autotrafo(3f",
+        "Trafo (1f)-3"
+      ]
+    },
+    {
+      "nombre": "estado_sub",
+      "tipo": "string",
+      "categorias": [
+        "",
+        "1",
+        "6",
+        "Proyecto"
+      ]
+    },
+    {
+      "nombre": "cant_trans",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 9.0
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -152,6 +227,14 @@
       "href": "https://mapas.aetn.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_aetn_mapas_henrry_subestaciones/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
