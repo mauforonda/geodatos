@@ -1,0 +1,75 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.metropoli_Terminal_lpz",
+  "title": "Terminales Terrestres y Aérea de la Región Metropolitana de La Paz, Bolivia 2017",
+  "description": "Localiza las 5 terminales que se encuentran en la Región Metropolitana del Departamento de La Paz, los tipos son; aeroportuaria y terrestre. Esta información fue obtenida del Atlas de la Región Metropolitana del Departamento de La Paz, presentado en agosto del 2017",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.metropoli_Terminal_lpz/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2539,
+      "hash": "sha256:61f58ed066cc35986448a864dfc2decef87a43573c2885c5fc7eb5501628cc4c",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "example": "metropoli_Terminal_lpz.1"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          {
+            "name": "Municipio",
+            "type": "string",
+            "example": "El Alto",
+            "categories": [
+              "El Alto",
+              "La Paz"
+            ]
+          },
+          {
+            "name": "Nom_Hito",
+            "type": "string",
+            "example": "Aeropuerto Internacional"
+          },
+          {
+            "name": "transporte",
+            "type": "string",
+            "example": "t",
+            "categories": [
+              "t"
+            ]
+          },
+          {
+            "name": "Tipo",
+            "type": "string",
+            "example": "Aeroportuaria",
+            "categories": [
+              "Terrestre",
+              "Aeroportuaria"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
