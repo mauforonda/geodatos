@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "Teleferico proyectado y en operacion 2026",
   "description": "Teleferico proyectado y en operacion 2026, fuente Ministerio de Obras Publicas, Servicios y Vivienda, HR 8547, CITE: EYC MT-GDP-DPI-SYZ-0096-CAR/226",
@@ -100,8 +101,58 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_lapaz_sit_alt_sit_teleferico_trazos2026/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 49737,
+      "file:checksum": "12204b4c708f1abfeca6748d5cd5fa721f7c7649068122f8da8986a1b60251999f1f"
     }
   },
+  "pmtiles:min_zoom": 12,
+  "pmtiles:max_zoom": 14,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -68.1275415,
+    -16.5185962,
+    13
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "LAYER",
+      "tipo": "string",
+      "categorias": [
+        "teleferico propuesta de rutas",
+        "teleferico lineas en operacion"
+      ]
+    },
+    {
+      "nombre": "LINETYPE",
+      "tipo": "string",
+      "categorias": [
+        "Continuous",
+        "TRAZO_Y_PUNTO",
+        "ByLayer",
+        "PHANTOM2"
+      ]
+    },
+    {
+      "nombre": "LINEWEIGHT",
+      "tipo": "number",
+      "minimo": -3.0,
+      "maximo": 50.0
+    },
+    {
+      "nombre": "COLOR",
+      "tipo": "number",
+      "minimo": 1.0,
+      "maximo": 254.0
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -120,6 +171,14 @@
       "href": "http://sitservicios.lapaz.bo/ows38.jsp",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_lapaz_sit_alt_sit_teleferico_trazos2026/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
