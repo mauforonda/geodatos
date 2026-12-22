@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "VwRuatCatastro",
   "description": "VwRuatCatastro",
@@ -156,8 +157,117 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_lapaz_sit_alt_catastro_ruatcatastro/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1906123,
+      "file:checksum": "1220c030cb91e3faf9ce33235d87b4b45845fad4468b57a08d4bb7989c6491d5d0d8"
     }
   },
+  "pmtiles:min_zoom": 11,
+  "pmtiles:max_zoom": 14,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -68.0939764,
+    -16.4475434,
+    12
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "MaterialVia",
+      "tipo": "string",
+      "categorias": [
+        "ASFALTO",
+        "PIEDRA",
+        "TIERRA",
+        "CEMENTO",
+        "NO CORRESPONDE",
+        "LOSETA",
+        "ADOQUIN",
+        "RIPIO"
+      ]
+    },
+    {
+      "nombre": "InclinacionVia",
+      "tipo": "string",
+      "categorias": [
+        "PLANO",
+        "INCLINADO",
+        "NO CORRESPONDE",
+        "MUY INCLINADO"
+      ]
+    },
+    {
+      "nombre": "ClaseInmueble",
+      "tipo": "string",
+      "categorias": [
+        "VU",
+        "TE",
+        "PH",
+        "PA"
+      ]
+    },
+    {
+      "nombre": "Color",
+      "tipo": "string",
+      "categorias": [
+        "AZUL",
+        "VERDE",
+        "ROJO",
+        "AMARILLO",
+        "NARANJA"
+      ]
+    },
+    {
+      "nombre": "macrodistrito",
+      "tipo": "string",
+      "categorias": [
+        "V - SUR",
+        "II - MAXIMILIANO PAR",
+        "III - PERIFERICA",
+        "I - COTAHUMA",
+        "IV - SAN ANTONIO",
+        "VII - CENTRO",
+        "VI - MALLASA",
+        "VIII - HAMPATURI",
+        "IX - ZONGO"
+      ]
+    },
+    {
+      "nombre": "TipoVia",
+      "tipo": "string",
+      "categorias": [
+        "CALLE",
+        "AVENIDA",
+        "PASAJE",
+        "CALLEJON",
+        "PASAJE PEATONAL",
+        "OTRAS VIAS (PLAZAS, PARQUES)",
+        "PASAJE VEHICULAR",
+        "AUTOPISTA",
+        "NO TIPIFICADO"
+      ]
+    },
+    {
+      "nombre": "PredioMunicipal",
+      "tipo": "string",
+      "categorias": [
+        "N",
+        "S"
+      ]
+    },
+    {
+      "nombre": "ZonaTributaria",
+      "tipo": "number",
+      "minimo": 11.0,
+      "maximo": 41.0
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -176,6 +286,14 @@
       "href": "http://sitservicios.lapaz.bo/ows38.jsp",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_lapaz_sit_alt_catastro_ruatcatastro/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
