@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "cobertura_deforestacion_2019",
   "description": "cobertura_deforestacion_2019",
@@ -120,8 +121,63 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_cobertura_deforestacion_2019/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 7600129,
+      "file:checksum": "122068403071ceffde5c940b965d81eb2228e6399fc2ed066e258e6a85a8cfb50c20"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 10,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.5088477,
+    -16.2749328,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "dep",
+      "tipo": "string",
+      "categorias": [
+        "SANTA CRUZ",
+        "BENI",
+        "COCHABAMBA",
+        "LA PAZ",
+        "CHUQUISACA",
+        "TARIJA",
+        "PANDO",
+        "POTOSI"
+      ]
+    },
+    {
+      "nombre": "tip_bos",
+      "tipo": "string",
+      "categorias": [
+        "Bosque Amazónico",
+        "Bosque Chiquitano",
+        "Bosque Chaqueño",
+        "Bosque de Llanuras Inundables",
+        "Bosque Seco Interandino",
+        "Bosque de Yungas",
+        "Bosque Tucumano-Boliviano",
+        "Bosque del Pantanal",
+        "Bosque Andino"
+      ]
+    },
+    {
+      "nombre": "sup_ha",
+      "tipo": "number",
+      "minimo": 1.44464e-05,
+      "maximo": 1056.19
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -140,6 +196,14 @@
       "href": "https://geobolivia.presidencia.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_cobertura_deforestacion_2019/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }

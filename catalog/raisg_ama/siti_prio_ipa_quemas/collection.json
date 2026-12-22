@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "Índice de presión por quemas e incendios",
   "description": "Índice de presión por quemas e incendios",
@@ -100,8 +101,40 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_raisg_ama_siti_prio_ipa_quemas/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5724400,
+      "file:checksum": "122015bcdb43f6affd3fc8395e547a6b47621ba1184176e14df01363360bc18c3323"
     }
   },
+  "pmtiles:min_zoom": 4,
+  "pmtiles:max_zoom": 8,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -61.658724,
+    -5.3509075,
+    6
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "comid",
+      "tipo": "number",
+      "minimo": 9001473.44452634,
+      "maximo": 9100980.08186699
+    },
+    {
+      "nombre": "burned_are",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 0.91612293
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -120,6 +153,14 @@
       "href": "https://ama.raisg.org:8443/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_raisg_ama_siti_prio_ipa_quemas/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
