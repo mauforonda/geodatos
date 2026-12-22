@@ -452,9 +452,15 @@ def ordenar(base: pd.DataFrame) -> pd.DataFrame:
         pd.to_numeric(base["errores_evaluar"], errors="coerce").fillna(0)
         + pd.to_numeric(base["errores_archivar"], errors="coerce").fillna(0)
     )
-    base["bytes_estimados_orden"] = pd.to_numeric(base["bytes_estimados"], errors="coerce").fillna(float("inf"))
-    base["bbox_area_orden"] = pd.to_numeric(base["bbox_area"], errors="coerce").fillna(-1.0)
-    base["n_features_orden"] = pd.to_numeric(base["n_features"], errors="coerce").fillna(-1.0)
+    base["bytes_estimados_orden"] = (
+        pd.to_numeric(base["bytes_estimados"], errors="coerce").astype("float64").fillna(float("inf"))
+    )
+    base["bbox_area_orden"] = (
+        pd.to_numeric(base["bbox_area"], errors="coerce").astype("float64").fillna(-1.0)
+    )
+    base["n_features_orden"] = (
+        pd.to_numeric(base["n_features"], errors="coerce").astype("float64").fillna(-1.0)
+    )
 
     base = base.sort_values(
         by=[

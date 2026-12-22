@@ -198,10 +198,18 @@ def normalizar_tipos(df: pd.DataFrame) -> pd.DataFrame:
     for col in INT_OBLIGATORIO_COLUMNAS:
         df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0).astype(int)
     for col in INT_OPCIONAL_COLUMNAS:
-        serie = pd.to_numeric(df[col], errors="coerce").replace([float("inf"), float("-inf")], pd.NA)
+        serie = (
+            pd.to_numeric(df[col], errors="coerce")
+            .astype("float64")
+            .replace([float("inf"), float("-inf")], pd.NA)
+        )
         df[col] = serie.round().astype("Int64")
     for col in FLOAT_COLUMNAS:
-        df[col] = pd.to_numeric(df[col], errors="coerce").replace([float("inf"), float("-inf")], pd.NA)
+        df[col] = (
+            pd.to_numeric(df[col], errors="coerce")
+            .astype("float64")
+            .replace([float("inf"), float("-inf")], pd.NA)
+        )
     for col in TEXTO_COLUMNAS:
         df[col] = df[col].fillna("").astype(str)
     df["estado"] = calcular_estado(df)
@@ -232,9 +240,21 @@ def ordenar_candidatos(df: pd.DataFrame) -> pd.DataFrame:
         pd.to_numeric(base.get("errores_evaluar", 0), errors="coerce").fillna(0)
         + pd.to_numeric(base.get("errores_archivar", 0), errors="coerce").fillna(0)
     )
-    base["_bytes"] = pd.to_numeric(base.get("bytes_estimados", pd.NA), errors="coerce").fillna(float("inf"))
-    base["_bbox"] = pd.to_numeric(base.get("bbox_area", pd.NA), errors="coerce").fillna(-1.0)
-    base["_nfeat"] = pd.to_numeric(base.get("n_features", pd.NA), errors="coerce").fillna(-1.0)
+    base["_bytes"] = (
+        pd.to_numeric(base.get("bytes_estimados", pd.NA), errors="coerce")
+        .astype("float64")
+        .fillna(float("inf"))
+    )
+    base["_bbox"] = (
+        pd.to_numeric(base.get("bbox_area", pd.NA), errors="coerce")
+        .astype("float64")
+        .fillna(-1.0)
+    )
+    base["_nfeat"] = (
+        pd.to_numeric(base.get("n_features", pd.NA), errors="coerce")
+        .astype("float64")
+        .fillna(-1.0)
+    )
     base["_fallas"] = pd.to_numeric(base.get("fallas_wfs_90d", 0), errors="coerce").fillna(0)
 
     base = base.sort_values(

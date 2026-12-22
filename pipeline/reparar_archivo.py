@@ -185,7 +185,7 @@ def detectar_pendientes_archivo(inv: pd.DataFrame, items_filtro: set[str]) -> li
     arch = inv[inv["archivado"] & inv["archive_item"].str.strip().ne("")].copy()
     if items_filtro:
         arch = arch[arch["archive_item"].isin(items_filtro)]
-    arch["_bytes"] = pd.to_numeric(arch["bytes_geoparquet"], errors="coerce").fillna(0)
+    arch["_bytes"] = pd.to_numeric(arch["bytes_geoparquet"], errors="coerce").astype("float64").fillna(0.0)
     arch = arch.sort_values(["_bytes", "geoserver", "nombre"], kind="mergesort")
 
     pendientes = []

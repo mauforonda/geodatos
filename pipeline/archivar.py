@@ -1400,9 +1400,15 @@ def ordenar_datasets(datasets: pd.DataFrame) -> pd.DataFrame:
         pd.to_numeric(ordenado["errores_evaluar"], errors="coerce").fillna(0)
         + pd.to_numeric(ordenado["errores_archivar"], errors="coerce").fillna(0)
     )
-    ordenado["bytes_estimados_orden"] = pd.to_numeric(ordenado["bytes_estimados"], errors="coerce").fillna(float("inf"))
-    ordenado["bbox_area_orden"] = pd.to_numeric(ordenado["bbox_area"], errors="coerce").fillna(-1.0)
-    ordenado["n_features_orden"] = pd.to_numeric(ordenado["n_features"], errors="coerce").fillna(-1.0)
+    ordenado["bytes_estimados_orden"] = (
+        pd.to_numeric(ordenado["bytes_estimados"], errors="coerce").astype("float64").fillna(float("inf"))
+    )
+    ordenado["bbox_area_orden"] = (
+        pd.to_numeric(ordenado["bbox_area"], errors="coerce").astype("float64").fillna(-1.0)
+    )
+    ordenado["n_features_orden"] = (
+        pd.to_numeric(ordenado["n_features"], errors="coerce").astype("float64").fillna(-1.0)
+    )
 
     ordenado = ordenado.sort_values(
         by=[

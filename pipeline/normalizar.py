@@ -340,7 +340,7 @@ def main() -> int:
         pendientes = pendientes[pendientes["archive_item"].isin(args.item)]
     # Primero los livianos: cada corrida avanza sobre la mayor cantidad de datasets
     pendientes = pendientes.assign(
-        _bytes=pendientes["bytes_geoparquet"].replace("", 0).astype(float)
+        _bytes=pd.to_numeric(pendientes["bytes_geoparquet"], errors="coerce").astype("float64").fillna(0.0)
     ).sort_values("_bytes", kind="mergesort")
     if pendientes.empty:
         print("No quedan geoparquets por normalizar.")
