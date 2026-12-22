@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "ER_2023_UDESYgeo",
   "description": "ER_2023_UDESYgeo",
@@ -15,10 +16,10 @@
     "spatial": {
       "bbox": [
         [
-          540195.624,
-          8181841.5166,
-          756459.6718,
-          8498252.4955
+          -68.62531272528675,
+          -16.434861721801973,
+          -66.60236082566391,
+          -13.583784970355659
         ]
       ]
     },
@@ -205,7 +206,7 @@
     {
       "name": "geometry",
       "type": "binary",
-      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Atención: la fuente declara EPSG:4326 pero las coordenadas no son longitud y latitud, y no conocemos el sistema real."
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. La fuente declaraba EPSG:4326 pero sus coordenadas estaban en EPSG:32719 (sistema inferido por la ubicación de las geometrías en Bolivia); se reproyectaron."
     }
   ],
   "summaries": {
@@ -222,8 +223,8 @@
         "data"
       ],
       "proj:code": "EPSG:4326",
-      "file:size": 948188,
-      "file:checksum": "122063819747815814066cf67cd3595ba1dd308a140d2a39e92fc0ccdea508c1cddd"
+      "file:size": 1200608,
+      "file:checksum": "122093579ad4756c306ce5d8db522bf96394cdfd83d557568a6fa2386a3235b1cbef"
     },
     "datapackage": {
       "href": "./datapackage.json",
@@ -232,8 +233,110 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_mingobierno_sigvds_sig_prueba1_er_2023_udesygeo/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 204788,
+      "file:checksum": "122030bbb3e6aa8fa26bd8dd675b962ebf3ac84b4df9f6b72ec1fa4027cb03be02a7"
     }
   },
+  "pmtiles:min_zoom": 8,
+  "pmtiles:max_zoom": 10,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -67.6138367,
+    -15.0093233,
+    9
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "departamen",
+      "tipo": "string",
+      "categorias": [
+        "LA PAZ",
+        "COCHABAMBA",
+        "BENI"
+      ]
+    },
+    {
+      "nombre": "provincia",
+      "tipo": "string",
+      "categorias": [
+        "SUD YUNGAS",
+        "AYOPAYA",
+        "CARANAVI",
+        "INQUISIVI",
+        "LARECAJA",
+        "ABEL ITURRALDE",
+        "MURILLO",
+        "MUÑECAS",
+        "GENERAL JOSE BALLIVIAN"
+      ]
+    },
+    {
+      "nombre": "sist_cultv",
+      "tipo": "string",
+      "categorias": [
+        "ASOCIADO",
+        "MONOCULTIVO"
+      ]
+    },
+    {
+      "nombre": "tipo_men",
+      "tipo": "string",
+      "categorias": [
+        "ILEGAL",
+        "EXCEDENTARIA"
+      ]
+    },
+    {
+      "nombre": "estado_cul",
+      "tipo": "string",
+      "categorias": [
+        "REGULAR",
+        "MALO",
+        "BUENO",
+        "NINGUNA"
+      ]
+    },
+    {
+      "nombre": "gt_ftc",
+      "tipo": "string",
+      "categorias": [
+        "GT3",
+        "GT6",
+        "GT5",
+        "GT2",
+        "GT1",
+        "GT4"
+      ]
+    },
+    {
+      "nombre": "tipo_zona",
+      "tipo": "string",
+      "categorias": [
+        "ZONA NO AUTORIZADA",
+        "BAJO REGISTRO Y CATASTRO",
+        "BAJO REGISTRO CATASTRO (Según Acuerdo 2008)",
+        "AUTORIZADA BAJO REGISTRO Y CATASTRO",
+        "ZONA NO AUTORIZADO",
+        "BAJO REGISTRO CATASTRO"
+      ]
+    },
+    {
+      "nombre": "ejecucion",
+      "tipo": "string",
+      "categorias": [
+        "ERRADICADO",
+        "RACIONALIZADO"
+      ]
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -252,6 +355,14 @@
       "href": "https://sig-vds.mingobierno.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_mingobierno_sigvds_sig_prueba1_er_2023_udesygeo/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
