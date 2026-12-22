@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "Recurrencia municipal de granizadas desde 2002 a 2026",
   "description": "Información geográfica municipal de la recurrencia de granizadas en Bolivia durante el periodo 2002–2026, proporcionada por el Viceministerio de Defensa Civil, que identifica el nivel de recurrencia (0: no declarado, 1: bajo, 2: medio, 3: alto y 4: muy alto), así como los registros de familias y viviendas afectadas o damnificadas, hectáreas afectadas o perdidas y ganado afectado o muerto por este evento adverso.",
@@ -176,8 +177,105 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_recurrencia_municipal_granizadas_2002_a_2026/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 2023515,
+      "file:checksum": "1220cab5435674c1e04e18f2c45291ab22f1fb3820ca617bcf293ee1c7c3e9f0adf6"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 10,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.5496824,
+    -16.2838406,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "departamen",
+      "tipo": "string",
+      "categorias": [
+        "LA PAZ",
+        "SANTA CRUZ",
+        "COCHABAMBA",
+        "POTOSI",
+        "ORURO",
+        "CHUQUISACA",
+        "BENI",
+        "PANDO",
+        "TARIJA"
+      ]
+    },
+    {
+      "nombre": "zona",
+      "tipo": "string",
+      "categorias": [
+        "19",
+        "20",
+        "19_20",
+        "20_21",
+        "21",
+        "19-20"
+      ]
+    },
+    {
+      "nombre": "tioc_aioc",
+      "tipo": "string",
+      "categorias": [
+        "actuallizado",
+        "Conversion (AIOC 2021-EAIOC)",
+        "Conversión (AIOC 2017-EAIOC)",
+        "Conversión (AIOC 2018-EAIOC)",
+        "Conversión (AIOC 2019-EAIOC)",
+        "Conversión (AIOC 2022-EAIOC)",
+        "Creacion TIOC",
+        "Creacion TIOC TIM-1",
+        "Creación (TIOC 2018 - EAIOC)"
+      ]
+    },
+    {
+      "nombre": "categoria",
+      "tipo": "string",
+      "categorias": [
+        "No declaro",
+        "Alto",
+        "Medio",
+        "Muy alto",
+        "Bajo"
+      ]
+    },
+    {
+      "nombre": "prom",
+      "tipo": "number",
+      "minimo": 1.0,
+      "maximo": 4.0
+    },
+    {
+      "nombre": "cat_gr",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 4.0
+    },
+    {
+      "nombre": "max",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 4.0
+    },
+    {
+      "nombre": "cat_rie_gr",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 19.0
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -196,6 +294,14 @@
       "href": "https://geobolivia.presidencia.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_recurrencia_municipal_granizadas_2002_a_2026/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }

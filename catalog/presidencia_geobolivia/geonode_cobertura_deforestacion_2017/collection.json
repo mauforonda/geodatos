@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "Cobertura de Áreas Deforestadas 2017",
   "description": "Este mapa muestra la identificación de las Áreas Deforestadas en territorio nacional el año 2017. El análisis se realizó con el apoyo de imágenes satelitales. Elaborado por la Dirección Forestal del Ministerio de Medio Ambientes y Aguas.",
@@ -120,8 +121,63 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_cobertura_deforestacion_2017/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 5647270,
+      "file:checksum": "1220c9c8facd9fcb8b5fd4fda7655d311985215653871fba746622df2d790394e28e"
     }
   },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 10,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.5562555,
+    -16.2812458,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "dep",
+      "tipo": "string",
+      "categorias": [
+        "SANTA CRUZ",
+        "BENI",
+        "COCHABAMBA",
+        "LA PAZ",
+        "TARIJA",
+        "PANDO",
+        "CHUQUISACA",
+        "POTOSI"
+      ]
+    },
+    {
+      "nombre": "tip_bos",
+      "tipo": "string",
+      "categorias": [
+        "Bosque Amazónico",
+        "Bosque Chaqueño",
+        "Bosque Chiquitano",
+        "Bosque de Llanuras Inundables",
+        "Bosque de Yungas",
+        "Bosque Seco Interandino",
+        "Bosque del Pantanal",
+        "Bosque Tucumano-Boliviano",
+        "Bosque Andino"
+      ]
+    },
+    {
+      "nombre": "sup_ha",
+      "tipo": "number",
+      "minimo": 7.37054e-06,
+      "maximo": 988.688
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -140,6 +196,14 @@
       "href": "https://geobolivia.presidencia.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_cobertura_deforestacion_2017/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
