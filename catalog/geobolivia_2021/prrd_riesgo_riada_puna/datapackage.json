@@ -1,0 +1,57 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Riesgo_riada_Puna",
+  "title": "Mapa de Riesgo por Riada - Municipio Puna",
+  "description": "Cartografía de riesgo climático en el ámbito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Riesgo_riada_Puna/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9791,
+      "hash": "sha256:f77ff71e5b580ececdc84506c70265ba7d63d5d7a13ebc91bef1dbb55ea24e15",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "example": "Riesgo_riada_Puna.1"
+          },
+          {
+            "name": "Id_1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "Riadas",
+            "type": "string",
+            "example": "Desborde de rio",
+            "categories": [
+              "Desborde de rio"
+            ]
+          },
+          {
+            "name": "RIES_RIADA",
+            "type": "string",
+            "example": "Baja"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

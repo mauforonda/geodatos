@@ -1,0 +1,132 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdenerg.Gen_sin_20180416",
+  "title": "Centrales Generadoras al Sistema Interconectado Nacional, Bolivia 2018",
+  "description": "Muestra las centrales generadoras que inyectan al Sistema Interconectado Nacional (SIN), como ser: Centrales Hidroeléctricas (HE), Termoeléctricas (TG), Biomasa (BM), Diesel Oil (DO), Eólica (EO), Solar fotovoltaica (SL),  de acuerdo a reporte y codificación del Comité Nacional de Despacho de Carga CNDC.dato actualizado al 16 de abril 2018.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdenerg.Gen_sin_20180416/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6082,
+      "hash": "sha256:4c725527fb701a0cf783bde8f74258744f1b409bdc28c7428483e3010bbf8f4f",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 51
+            }
+          },
+          {
+            "name": "codigo",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "PUH"
+          },
+          {
+            "name": "Sistema",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "SUR",
+            "categories": [
+              "NORTE",
+              "CENTRAL",
+              "ORIENTAL",
+              "SUR",
+              "ORURO",
+              "TARIJA",
+              "TRINIDAD",
+              "SUCRE"
+            ]
+          },
+          {
+            "name": "Empresa",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ENDE GUARACACHI S.A.",
+            "categories": [
+              "COBEE",
+              "ENDE GUARACACHI S.A.",
+              "ENDE GENERACÍON",
+              "ENDE CORANI S.A.",
+              "ENDE ANDINA",
+              "VHE",
+              "GBE",
+              "HB",
+              "CECBB",
+              "SDB",
+              "SYNERGIA"
+            ]
+          },
+          {
+            "name": "Cental",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Punutuma"
+          },
+          {
+            "name": "Tipo",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "HE",
+            "categories": [
+              "HE",
+              "TG",
+              "DO",
+              "BM",
+              "SL",
+              "EO"
+            ]
+          },
+          {
+            "name": "No_Unid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 21
+            }
+          },
+          {
+            "name": "Pn",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.544,
+              "maximum": 392.704
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

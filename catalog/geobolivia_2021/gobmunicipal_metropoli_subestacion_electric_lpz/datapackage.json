@@ -1,0 +1,103 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.metropoli_subestacion_electric_lpz",
+  "title": "Subestaciones Eléctricas de la Región Metropolitana de La Paz, Bolivia 2017",
+  "description": "Muestra la distribución espacial de sub-estaciones eléctricas en la Región Metropolitana del Departamento de La Paz, dato obtenido del Atlas de la Región Metropolitana presentado en agosto 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.metropoli_subestacion_electric_lpz/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6064,
+      "hash": "sha256:25f8d74e9c848f083a27a4036cb22706045494aaf0127440b2d8b39888431a42",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "metropoli_subestacion_electric_lpz.5"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 53
+            }
+          },
+          {
+            "name": "empresa",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ENDE Transmisión S.A.",
+            "categories": [
+              "Electricidad de La Paz S.A. (ELECTROPAZ)",
+              "ENDE Transmisión S.A.",
+              "Compañia Boliviana de Energía Eléctrica (COBEE)",
+              "Compañia Boliviana de Energía Eléctrica (COBBE)",
+              "Hidroeléctrica Boliviana S.A. (HB)",
+              "Empresa Nacional de Electricidad (ENDE)",
+              "Empresa de Luz y Fuerza Eléctrica de Oruro S.A. (ELFEO)"
+            ]
+          },
+          {
+            "name": "subestacio",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Mazocruz"
+          },
+          {
+            "name": "codigo",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "MAZ"
+          },
+          {
+            "name": "tecnologia",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "Hidroeléctrica"
+            ]
+          },
+          {
+            "name": "nivel_volt",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "115/230"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
