@@ -1,0 +1,162 @@
+{
+  "type": "Collection",
+  "id": "mdhye.EstacionesPlantas",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Estaciones de bombeo y compresion",
+  "description": "Mapa de estaciones de bombeo y compresión de Bolivia",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -63.673917,
+          -22.013494,
+          -63.335227,
+          -20.973529
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/mdhye.EstacionesPlantas"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 6,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "ID_1",
+      "type": "int32"
+    },
+    {
+      "name": "TIPO",
+      "type": "string"
+    },
+    {
+      "name": "LOCALIDAD",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "Point"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/mdhye.EstacionesPlantas/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 2164,
+      "file:checksum": "1220cb6e552a4e10f244f695cb5ce9cc77e5702a2e2a5bee75bb17d4c98e65f6264e"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/mdhye.EstacionesPlantas/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 18222,
+      "file:checksum": "12205c39dd2be7358540bced718cfd92cd7a6e5bfdd02b924798e70ae5981ffe5142"
+    }
+  },
+  "pmtiles:min_zoom": 10,
+  "pmtiles:max_zoom": 12,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.504572,
+    -21.4935115,
+    11
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "TIPO",
+      "tipo": "string",
+      "categorias": [
+        "Estación de bombeo",
+        "Estación de compresión"
+      ]
+    },
+    {
+      "nombre": "LOCALIDAD",
+      "tipo": "string",
+      "categorias": [
+        "San Antonio",
+        "Piriti",
+        "San Sntonio",
+        "Taiguati",
+        "Yacuiba"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/mdhye.EstacionesPlantas/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}
