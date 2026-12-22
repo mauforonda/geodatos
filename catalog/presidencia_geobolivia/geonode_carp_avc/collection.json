@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "carp_avc",
   "description": "carp_avc",
@@ -108,8 +109,63 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_carp_avc/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 852617,
+      "file:checksum": "12202774dac54ba0b078016fb828df30739e0b48234d855e97490518b1d8d4e2d3f3"
     }
   },
+  "pmtiles:min_zoom": 7,
+  "pmtiles:max_zoom": 10,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -60.5542997,
+    -19.1293008,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "categoria",
+      "tipo": "string",
+      "categorias": [
+        "Alta",
+        "Alta (ecosistema acuÃ¡tico)",
+        "Baja",
+        "Ecosistemas perturbados",
+        "Media"
+      ]
+    },
+    {
+      "nombre": "gridcode",
+      "tipo": "number",
+      "minimo": 1.0,
+      "maximo": 7.0
+    },
+    {
+      "nombre": "area_ha",
+      "tipo": "number",
+      "minimo": 84685.0822947,
+      "maximo": 44923558.5867
+    },
+    {
+      "nombre": "shape_leng",
+      "tipo": "number",
+      "minimo": 5313142.63265,
+      "maximo": 562063946.027
+    },
+    {
+      "nombre": "shape_area",
+      "tipo": "number",
+      "minimo": 846850822.947,
+      "maximo": 449235585867.0
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -128,6 +184,14 @@
       "href": "https://geobolivia.presidencia.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_presidencia_geobolivia_geonode_carp_avc/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
