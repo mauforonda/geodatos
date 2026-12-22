@@ -1,0 +1,107 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ViasBolivia.EST_DE_CONTROL_O_TRANS_2020",
+  "title": "Mapa de ubicación de Estación y Control en Bolivia, Julio 2020",
+  "description": "Este Mapa muestra las ubicaciones de estación y control que se encuentran actualmente en funcionamiento en Bolivia al mes Julio-2020. Muestra también el sistema de cobro en cada estación. Información obtenida de Vías Bolivia.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ViasBolivia.EST_DE_CONTROL_O_TRANS_2020/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3318,
+      "hash": "sha256:57ea0573862c78986454d055c0211bce0f5420bcfeebb04a0908e8168b6d0572",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "EST_DE_CONTROL_O_TRANS_2020.4"
+          },
+          {
+            "name": "Label",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Tolapampa"
+          },
+          {
+            "name": "Notes",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Oruro",
+            "categories": [
+              "Oruro",
+              "Santa Cruz",
+              "Chuquisaca",
+              "La Paz",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "Type",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Sin infraestructura propia",
+            "categories": [
+              "Sin infraestructura propia"
+            ]
+          },
+          {
+            "name": "Easting",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 279282,
+              "maximum": 751518
+            }
+          },
+          {
+            "name": "Northing",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 7547371,
+              "maximum": 8206498
+            }
+          },
+          {
+            "name": "SIST_DE_CO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "SISAPP",
+            "categories": [
+              "SISAPP",
+              "SISCAP"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
