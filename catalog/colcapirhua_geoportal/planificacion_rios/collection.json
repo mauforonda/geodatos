@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "rios",
   "description": "Ríos del Gobierno Autónomo Municipal de Colcapirhua",
@@ -92,8 +93,37 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_colcapirhua_geoportal_planificacion_rios/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 32300,
+      "file:checksum": "1220cfcd017c1ba2cd26a24c8d987fc3e0d9132cf638c569947b07b7064dad1abe4f"
     }
   },
+  "pmtiles:min_zoom": 12,
+  "pmtiles:max_zoom": 14,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -66.2320634,
+    -17.3880381,
+    13
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "tipo",
+      "tipo": "string",
+      "categorias": [
+        "Canal",
+        "Río",
+        "Torrentera"
+      ]
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -112,6 +142,14 @@
       "href": "https://geoserver.geotec-srl.com/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_colcapirhua_geoportal_planificacion_rios/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }

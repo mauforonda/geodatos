@@ -6,7 +6,8 @@
     "https://stac-extensions.github.io/table/v1.2.0/schema.json",
     "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
-    "https://stac-extensions.github.io/file/v2.1.0/schema.json"
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
   ],
   "title": "muestras_agua",
   "description": "muestras_agua",
@@ -108,8 +109,73 @@
       "roles": [
         "metadata"
       ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geodatosbolivia_sergeomin_idesig_ws_cda_muestras_agua/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 43250,
+      "file:checksum": "1220b6bb19d0abba966ae8f998be4ed5f9b99e340beffb1a5897daf5d51d182696be"
     }
   },
+  "pmtiles:min_zoom": 7,
+  "pmtiles:max_zoom": 9,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -66.4132575,
+    -18.7840023,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "clase",
+      "tipo": "string",
+      "categorias": [
+        ">D=E",
+        "C",
+        "B",
+        "A",
+        "D"
+      ]
+    },
+    {
+      "nombre": "cuenca",
+      "tipo": "string",
+      "categorias": [
+        "Poopo A",
+        "Desaguadero",
+        "Mapiri-Tipuani",
+        "Tupiza-Cotagaita",
+        "Poopo B",
+        "San Juan del Oro",
+        "Pilcomayo",
+        "Area Chaco"
+      ]
+    },
+    {
+      "nombre": "gestion",
+      "tipo": "string",
+      "categorias": [
+        "2009",
+        "2008",
+        "2014",
+        "2003",
+        "2007",
+        "2013"
+      ]
+    },
+    {
+      "nombre": "epoca",
+      "tipo": "string",
+      "categorias": [
+        "Lluvia",
+        "Estiaje"
+      ]
+    }
+  ],
   "links": [
     {
       "rel": "root",
@@ -128,6 +194,14 @@
       "href": "https://idesig.sergeomin.gob.bo/geoserver/ows",
       "type": "text/html",
       "title": "Servicio de origen"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geodatosbolivia_sergeomin_idesig_ws_cda_muestras_agua/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
     }
   ]
 }
