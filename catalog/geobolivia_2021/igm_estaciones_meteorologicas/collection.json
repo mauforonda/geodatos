@@ -1,0 +1,198 @@
+{
+  "type": "Collection",
+  "id": "igm.ESTACIONES_METEOROLOGICAS",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Estaciones Meteorológicas del Estado Plurinacional de Bolivia, 2016",
+  "description": "Localización de estaciones meteorológicas en el territorio nacional actualizado por el Servicion Nacional de Metereologia e Hidrologia.",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -69.4864,
+          -22.7708,
+          -57.8192,
+          -10.8164
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/igm.ESTACIONES_METEOROLOGICAS"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 319,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "nro",
+      "type": "int32"
+    },
+    {
+      "name": "esta",
+      "type": "string"
+    },
+    {
+      "name": "dep",
+      "type": "string"
+    },
+    {
+      "name": "prov",
+      "type": "string"
+    },
+    {
+      "name": "municipio",
+      "type": "string"
+    },
+    {
+      "name": "lat",
+      "type": "double"
+    },
+    {
+      "name": "lon",
+      "type": "double"
+    },
+    {
+      "name": "alti",
+      "type": "int32"
+    },
+    {
+      "name": "Tipo",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "Point"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/igm.ESTACIONES_METEOROLOGICAS/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 23726,
+      "file:checksum": "1220b1e28dd078f26900f83453f034810e658f19d22af83fc78fb8dc382d5fb222f9"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/igm.ESTACIONES_METEOROLOGICAS/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 40266,
+      "file:checksum": "1220067fa3f7e4945a1249b52debefb3219f39771e913234b68efc609473914ecdda"
+    }
+  },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 8,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.6528,
+    -16.7936,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "dep",
+      "tipo": "string",
+      "categorias": [
+        "La Paz",
+        "Tarija",
+        "Potosí",
+        "Cochabamba",
+        "Chuquisaca",
+        "Santa Cruz",
+        "Oruro",
+        "Beni",
+        "Pando"
+      ]
+    },
+    {
+      "nombre": "Tipo",
+      "tipo": "string",
+      "categorias": [
+        "Meteorológica de 3er Orden",
+        "Meteorológica de 4to Orden",
+        "Meteorológica de 2do Orden",
+        "Meteorológica de 1er Orden"
+      ]
+    },
+    {
+      "nombre": "alti",
+      "tipo": "number",
+      "minimo": 100.0,
+      "maximo": 5378.0
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/igm.ESTACIONES_METEOROLOGICAS/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}

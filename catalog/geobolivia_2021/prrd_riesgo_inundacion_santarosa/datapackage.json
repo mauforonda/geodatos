@@ -1,0 +1,71 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Riesgo_inundacion_SantaRosa",
+  "title": "Mapa de Riesgo por Inundacion - Municipio Santa Rosa",
+  "description": "Cartografía de riesgo climático en el ámbito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Riesgo_inundacion_SantaRosa/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 44718,
+      "hash": "sha256:a9cec1e4dd54e87b81968f49640d88e2af4659817ef91c83e1580d4c209bf464",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "example": "Riesgo_inundacion_SantaRosa.3"
+          },
+          {
+            "name": "DESCIN3",
+            "type": "string",
+            "example": "PIOE",
+            "categories": [
+              "PIOE",
+              ""
+            ]
+          },
+          {
+            "name": "COUNT",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 480
+            }
+          },
+          {
+            "name": "DESCRIP",
+            "type": "string",
+            "example": "Planicies de inundacin ocasional a estacional",
+            "categories": [
+              "Planicies de inundacin ocasional a estacional",
+              ""
+            ]
+          },
+          {
+            "name": "RIES_INUND",
+            "type": "string",
+            "example": "Media",
+            "categories": [
+              "Media",
+              "Alta"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
