@@ -1,0 +1,95 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "igm.IndiceHojasTopograficas250000",
+  "title": "Indice hojas topográficas 1:250000",
+  "description": "Mosaico de cartas topográficas 1:250.000 del IGM",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/igm.IndiceHojasTopograficas250000/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8671,
+      "hash": "sha256:5ef1b13f448a750c5a9cd7d281d942f0ae852749a355430f2c1beda417d8c438",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "IndiceHojasTopograficas250000.77"
+          },
+          {
+            "name": "AREA",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 17150510000.0,
+              "maximum": 18349810000.0
+            }
+          },
+          {
+            "name": "PERIMETER",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 531077.3,
+              "maximum": 552623.1
+            }
+          },
+          {
+            "name": "GCOD",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "SF-19-03"
+          },
+          {
+            "name": "TNMC",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "VILLA MARTIN-COLCHA"
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 531075.382972,
+              "maximum": 552621.186093
+            }
+          },
+          {
+            "name": "Shape_Area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 17150391414.9,
+              "maximum": 18349680040.7
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
