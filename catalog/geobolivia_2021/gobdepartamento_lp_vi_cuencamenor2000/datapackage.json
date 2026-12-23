@@ -1,0 +1,64 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobDepartamento.lp_vi_CuencaMenor2000",
+  "title": "La Paz, Valles Interandinos - Cuencas menores 2000",
+  "description": "Zonificacion Agroecologica y Socioeconomica de los Valles Interandinos de La Paz - 2000",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobDepartamento.lp_vi_CuencaMenor2000/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 66487,
+      "hash": "sha256:b3124934439d91c14317cedf2a7ef9a8abf87ba33649406d3211793b4587a135",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "lp_vi_CuencaMenor2000.2"
+          },
+          {
+            "name": "COLOR",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 213
+            }
+          },
+          {
+            "name": "CUENCAS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Mapiri-Coroico",
+            "categories": [
+              "La Paz-Boopi",
+              "Mapiri-Coroico",
+              "Cotacajes",
+              "Pelechuco",
+              "Queto"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
