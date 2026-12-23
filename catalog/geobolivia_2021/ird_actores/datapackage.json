@@ -1,0 +1,87 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "ird.Actores",
+  "title": "Actores institucionales",
+  "description": "Actores institucionales",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/ird.Actores/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9318,
+      "hash": "sha256:2ff109330cdf9c6cbba02946cb1f278ca619818cfa046bfd76d3ca899a4390fe",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Actores.117"
+          },
+          {
+            "name": "NAME",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Unidad ejecutadora El Alto"
+          },
+          {
+            "name": "Direccion",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": ""
+          },
+          {
+            "name": "tipo_actor",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "GMEA",
+            "categories": [
+              "Sede",
+              "M?dulo",
+              "",
+              "Instituciones",
+              "GMLP",
+              "GMEA"
+            ]
+          },
+          {
+            "name": "Actor",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Municipal",
+            "categories": [
+              "Policia",
+              "Municipal",
+              "Otros",
+              "Fuerzas Armadas",
+              "Bomberos"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

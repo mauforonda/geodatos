@@ -1,0 +1,163 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdmaya.CRocha_EstMetereologicas",
+  "title": "Estaciones Meteorológicas - Cuenca Río Rocha",
+  "description": "Localiza las 75 estaciones meteorológicas de la Cuenca del Río Rocha que se halla en el departamento de Cochabamba, datos del SENAMHI, información obtenida del Viceministerio de Recursos Hídricos y Riego, ha noviembre del 2016.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdmaya.CRocha_EstMetereologicas/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6795,
+      "hash": "sha256:3353c8f0b2a4d93aa64ad251f6aca3c11e8ae499071db7f5ab4bb98a3487996c",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CRocha_EstMetereologicas.35"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 74
+            }
+          },
+          {
+            "name": "Nom_Proy",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Juan Vena"
+          },
+          {
+            "name": "Tipo",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Metereologica",
+            "categories": [
+              "Metereologica"
+            ]
+          },
+          {
+            "name": "X",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -66.47,
+              "maximum": -65.5
+            }
+          },
+          {
+            "name": "Y",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -17.92,
+              "maximum": -17.22
+            }
+          },
+          {
+            "name": "Depto",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Cochabamba",
+            "categories": [
+              "Cochabamba"
+            ]
+          },
+          {
+            "name": "Provincia",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Esteban Arce",
+            "categories": [
+              "Arani",
+              "Quillacollo",
+              "Esteban Arce",
+              "Cercado",
+              "Punata",
+              "Chapare",
+              "Ayopaya",
+              "German Jordan",
+              "Tiraque",
+              "Carrasco",
+              "Mizque",
+              "Tapacari",
+              "Capinota"
+            ]
+          },
+          {
+            "name": "Elev_msnm",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1040,
+              "maximum": 4200
+            }
+          },
+          {
+            "name": "Rec_hist",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "1974 - 1993"
+          },
+          {
+            "name": "Esta_Actu",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Inactiva",
+            "categories": [
+              "Inactiva",
+              "Activa"
+            ]
+          },
+          {
+            "name": "Observacio",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Dentro la cuenca",
+            "categories": [
+              "Dentro la cuenca",
+              "Fuera de la cuenca"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
