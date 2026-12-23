@@ -1,0 +1,101 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_fps.MIAGUA_IV",
+  "title": "Localización de Proyectos Mi Agua IV Bolivia, 2017",
+  "description": "Localización de proyectos de agua potable y riego del Programa MIAGUA IV ejecutados a través del FPS en sus programas de inversión, datos proporcionados por el Fondo Nacional de Inversión Productiva y Social (FPS).",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_fps.MIAGUA_IV/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 17842,
+      "hash": "sha256:1baff16d7850fcbf315123fc6d2de558c310821f68679a1e928e35291b4d0022",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "MIAGUA_IV.190"
+          },
+          {
+            "name": "Nº",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 194
+            }
+          },
+          {
+            "name": "DEPARTMENT",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "TARIJA",
+            "categories": [
+              "TARIJA",
+              "COCHABAMBA",
+              "LA PAZ",
+              "SANTA CRUZ",
+              "PANDO"
+            ]
+          },
+          {
+            "name": "PROYECTO",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CONST. SIST. AGUA POTABLE COM. SAN PEDRO (YUNCHARA)"
+          },
+          {
+            "name": "FAMILIAS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "FAM:49"
+          },
+          {
+            "name": "LATITUD",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.741675,
+              "maximum": -10.058056
+            }
+          },
+          {
+            "name": "LONGITUD",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -69.277011,
+              "maximum": -58.415219
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
