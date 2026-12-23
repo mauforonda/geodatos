@@ -1,0 +1,140 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ypfb.areas_reservadas",
+  "title": "Áreas Reservadas YPFB, Bolivia",
+  "description": "Localización de Áreas Reservadas a favor de YPFB Corporación (99) con potencial hidrocarburífero para exploración de acuerdo al Decreto Supremo 2549. Esta información proviene de la Infraestructura de Datos Espaciales de Hidrocarburos de Yacimientos Petrolíferos Fiscales Bolivianos - YPFB.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ypfb.areas_reservadas/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 45342,
+      "hash": "sha256:1e1c2f619a128d7d17ceb602e5aeb29da159dece20b548e500b90deb252f4a4e",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "areas_reservadas.10"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 89
+            }
+          },
+          {
+            "name": "AREA_ID",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Bloque_496"
+          },
+          {
+            "name": "NOMBRE_AR",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "RIO MULATO"
+          },
+          {
+            "name": "EFFECTIVE_",
+            "type": "datetime",
+            "constraints": {
+              "required": true,
+              "minimum": "2007-05-13T00:00:00",
+              "maximum": "2015-10-14T00:00:00"
+            }
+          },
+          {
+            "name": "AREA_NUM",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "93"
+          },
+          {
+            "name": "BA_NAME",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "YPFB Corporacion",
+            "categories": [
+              "YPFB Corporacion"
+            ]
+          },
+          {
+            "name": "CONT_TYPE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Area Reservada a favor de YPFB",
+            "categories": [
+              "Area Reservada a favor de YPFB"
+            ]
+          },
+          {
+            "name": "COORD_SYS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "PSAD_1956_UTM_Zone_19S",
+            "categories": [
+              "PSAD_1956_UTM_Zone_20S",
+              "PSAD_1956_UTM_Zone_19S",
+              "PSAD_1956_UTM_Zone_21S"
+            ]
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 31521.515305634737,
+              "maximum": 766454.4985419806
+            }
+          },
+          {
+            "name": "Shape_Area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 55087167.485029735,
+              "maximum": 10776524272.462854
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 1."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
