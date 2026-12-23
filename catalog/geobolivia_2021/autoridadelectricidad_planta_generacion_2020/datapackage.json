@@ -1,0 +1,202 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_autoridadelectricidad.planta_generacion_2020",
+  "title": "Plantas de Generación Eléctrica Bolivia, 2020",
+  "description": "representa la distribución y localización espacial de la generación de energía eléctrica en Bolivia mostrando centrales hidroeléctricas que aprovechan la fuerza del agua de los ríos para producir electricidad y termoeléctricas que producen electricidad utilizando energía del petróleo, a escala 1:4.500.000.datos actualizados a marzo del año 2020.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_autoridadelectricidad.planta_generacion_2020/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 12402,
+      "hash": "sha256:5def3e8605f5df97d27f094b6db52ad3ae8306a4af6fe298475523fca1f2be98",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 105
+            }
+          },
+          {
+            "name": "empresa",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Empresa Nacional de Electricidad (ENDE)"
+          },
+          {
+            "name": "planta",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Laguna Colorada"
+          },
+          {
+            "name": "tecnologia",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Geotermico Proy",
+            "categories": [
+              "Hidroeléctrica",
+              "Termoeléctrica-Dies",
+              "Termoeléctrica-Aisl",
+              "Termoeléctrica-SIN",
+              "Termoeléctrica-DieB",
+              "Hidroeléctrica Proy",
+              "Fotovoltaica",
+              "Termoeléctrica-CCSI",
+              "Eólica",
+              "Geotermico Proy",
+              "Termoeléctrica-SINP"
+            ]
+          },
+          {
+            "name": "nivel_volt",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "6,9 - 6,9",
+              "24,9",
+              "6,6",
+              "6,6 - 6,6",
+              "6,6 - 6,6 - 6,6",
+              "6,9",
+              "5,5 y 5,5",
+              "6,6 - 6,6 - 6,6 - 6,6 - 6,6",
+              "6,9 - 6,9 - 6,9"
+            ]
+          },
+          {
+            "name": "potencia_n",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "0",
+              "123000 MWh/a",
+              "126,9 MW",
+              "3 MVA",
+              "800 MW",
+              "900"
+            ]
+          },
+          {
+            "name": "potencia_i",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "0.85 y 1.062",
+              "10,63",
+              "116 MW",
+              "13,05 - 13,05",
+              "13,68 - 13,68",
+              "14,4 - 14,40",
+              "14,9 y 14,90",
+              "15,05 - 15,05",
+              "2,13 - 1,49 - 2,98",
+              "2,13-2,13-2,48-1,71-12,75",
+              "2,25 - 2,25",
+              "2,48 - 2,48 - 2,48",
+              "2,84 - 1,62 - 2,80",
+              "38.4 y 40.8",
+              "400 MW",
+              "51.1 y 58.7",
+              "6,30",
+              "7,04 - 10,43",
+              "87 MW",
+              "9,44",
+              "9,90"
+            ]
+          },
+          {
+            "name": "tipo_equip",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "Generador",
+              "3 Turbinas Pelton",
+              "8 turbinas",
+              "Aerogenerador",
+              "Francis(870, 600rpm)",
+              "Transformador"
+            ]
+          },
+          {
+            "name": "nota",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Ubicacion solo de referencia",
+            "categories": [
+              "",
+              "PLANTA EN RESERVA-BACKUP ELECTRICO",
+              "Ubicacion solo de referencia",
+              "PSAD-56 Zona 20S",
+              "PLANTA EN RESERVAPLANTA EN RESERVA-BACKUP ELECTRICO",
+              "Planta Solar",
+              "Coordenas X,Y: PSAD-56",
+              "PLANTA EN RESERVPLANTA EN RESERVA-BACKUP ELECTRICOA",
+              "PROYECTO",
+              "Parque Eólico"
+            ]
+          },
+          {
+            "name": "point_x",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -68.762551,
+              "maximum": 0.0
+            }
+          },
+          {
+            "name": "point_y",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.72624256,
+              "maximum": 0.0
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

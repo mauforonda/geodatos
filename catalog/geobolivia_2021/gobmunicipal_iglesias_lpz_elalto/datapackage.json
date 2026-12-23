@@ -1,0 +1,78 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "GobMunicipal.iglesias_lpz_elalto",
+  "title": "Iglesias y parroquias de las ciudades de La Paz y El Alto",
+  "description": "Localización de las iglesias y parroquias de las ciudades de La Paz y El Alto.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/GobMunicipal.iglesias_lpz_elalto/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 12073,
+      "hash": "sha256:7a8b343b7b6cf68c9619b1cc86befbde517a95cbc13cfd125b616775ef3b85e6",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "iglesias_lpz_elalto.23"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 154
+            }
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Iglesia San Martin de Porres"
+          },
+          {
+            "name": "DIRECCION",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Urb. San Martin \"B\", C. 19 De Noviembre"
+          },
+          {
+            "name": "CIUDAD",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "El Alto",
+            "categories": [
+              "La Paz",
+              "El Alto"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

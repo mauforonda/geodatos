@@ -1,0 +1,80 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.amenaza_sequia_caquiaviri",
+  "title": "Mapa de Amenza por Sequia - Municipio Caquiaviri",
+  "description": "Cartografía de amenaza climática en el ámbito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.amenaza_sequia_caquiaviri/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 19834,
+      "hash": "sha256:a169dfe60a6116374c36c559e96d354b57b6f9a53d3449f49c485952ce252ea4",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "amenaza_sequia_caquiaviri.9"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 118,
+              "maximum": 226
+            }
+          },
+          {
+            "name": "ID_1",
+            "type": "integer"
+          },
+          {
+            "name": "GRIDCODE",
+            "type": "integer"
+          },
+          {
+            "name": "SHAPE_LENG",
+            "type": "integer"
+          },
+          {
+            "name": "SHAPE_AREA",
+            "type": "integer"
+          },
+          {
+            "name": "AMENAZA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Medio",
+            "categories": [
+              "Medio",
+              "Bajo",
+              "Muy alto",
+              "alto"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 1."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

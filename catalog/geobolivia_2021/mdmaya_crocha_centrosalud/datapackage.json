@@ -1,0 +1,117 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdmaya.CRocha_CentroSalud",
+  "title": "Centros de Salud - Cuenca Río Rocha, Bolivia",
+  "description": "Localización de los 146 centros de salud que se hallan en la Cuenca del Río Rocha del Departamento de Cochabamba, los tipos son: Centro de Salud, Centro con Camas, Puesto de Salud, Hospital de 2do. nivel, Hospital de 3er. nivel, Instituto Especializado. Dato del Viceministerio de Recursos Hídricos y Riego, ha mayo del 2016, a escala 1:250.000.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdmaya.CRocha_CentroSalud/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 11435,
+      "hash": "sha256:883fb00f24748dfe237a8ee4e5e13bb4fc2c21db2d8f33999f622b035d4eb853",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CRocha_CentroSalud.29"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 145
+            }
+          },
+          {
+            "name": "TIPO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "4",
+            "categories": [
+              "3",
+              "4",
+              "6",
+              "2",
+              "1",
+              "5"
+            ]
+          },
+          {
+            "name": "TIPO_DESCR",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Puesto de Salud",
+            "categories": [
+              "Centro de Salud",
+              "Puesto de Salud",
+              "Centro de Salud con Camas",
+              "Hospital de Segundo Nivel",
+              "Hospital General ó de Tercer Nivel",
+              "Instituto Especializado"
+            ]
+          },
+          {
+            "name": "NOMBRE_EST",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "P.S. HUERTA MAYU"
+          },
+          {
+            "name": "LAT",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -17.808,
+              "maximum": -17.297
+            }
+          },
+          {
+            "name": "LONG",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -66.467227,
+              "maximum": -65.626634
+            }
+          },
+          {
+            "name": "CODIGO_SNI",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "300134"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
