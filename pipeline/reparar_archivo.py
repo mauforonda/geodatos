@@ -299,6 +299,9 @@ def reparar_uno_archivo(
                 escribir_json(dp_tmp, datapackage)
                 archivos_subir["datapackage.json"] = dp_tmp
 
+            if tareas == {"cover"} and not genero_cover:
+                return "sin_cambios(cover_fallo)", []
+
             if archivos_subir:
                 subir_archivos(item, archivos_subir)
 

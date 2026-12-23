@@ -1253,6 +1253,12 @@ def fila_paquete_desde_archive_org(
     publicados: Dict[str, bool],
 ) -> dict:
     archivos = {archivo.get("name"): archivo for archivo in remote_item.get("files", [])}
+    epsg = metadata.get("epsg", None)
+    n_features = metadata.get("n_features", None)
+    bytes_geojson = parse_size_archivo_archive_org((archivos.get("dataset.geojson") or {}).get("size"))
+    bytes_geoparquet = parse_size_archivo_archive_org((archivos.get("dataset.geoparquet") or {}).get("size"))
+    bytes_pmtiles = parse_size_archivo_archive_org((archivos.get("dataset.pmtiles") or {}).get("size"))
+    bbox_val = bbox_area_metadata(metadata)
     return {
         "geoserver": metadata.get("geoserver", ""),
         "nombre": metadata.get("nombre", ""),
@@ -1260,14 +1266,14 @@ def fila_paquete_desde_archive_org(
         "descripcion": metadata.get("descripcion", "") or "",
         "fecha_archivado": metadata.get("fecha_archivado", ""),
         "archive_item": archive_item,
-        "epsg": metadata.get("epsg", "") if metadata.get("epsg", None) is not None else "",
-        "bbox_area": "" if bbox_area_metadata(metadata) is None else bbox_area_metadata(metadata),
-        "n_features": metadata.get("n_features", ""),
-        "bytes_geojson": parse_size_archivo_archive_org((archivos.get("dataset.geojson") or {}).get("size")) or "",
-        "bytes_geoparquet": parse_size_archivo_archive_org((archivos.get("dataset.geoparquet") or {}).get("size")) or "",
+        "epsg": pd.NA if epsg in (None, "") else epsg,
+        "bbox_area": pd.NA if bbox_val is None else bbox_val,
+        "n_features": pd.NA if n_features in (None, "") else n_features,
+        "bytes_geojson": pd.NA if bytes_geojson is None else bytes_geojson,
+        "bytes_geoparquet": pd.NA if bytes_geoparquet is None else bytes_geoparquet,
         "normalizado": False,
         "hash": "",
-        "bytes_pmtiles": "",
+        "bytes_pmtiles": pd.NA if bytes_pmtiles is None else bytes_pmtiles,
         **publicados,
     }
 
@@ -1351,6 +1357,8 @@ def actualizar_paquetes(paquetes: pd.DataFrame, capa: pd.Series, staged: dict, p
 
 
 def guardar_paquetes(paquetes: pd.DataFrame) -> None:
+    from pipeline.inventario import normalizar_tipos
+
     inv = leer_inventario(PAQUETES)
     paq = paquetes.copy()
     paq["archivado"] = True
@@ -1359,15 +1367,16 @@ def guardar_paquetes(paquetes: pd.DataFrame) -> None:
         guardar_inventario(paq, PAQUETES)
         return
 
+    paq_norm = normalizar_tipos(paq)
     inv = inv.set_index(["geoserver", "nombre"])
-    paq = paq.set_index(["geoserver", "nombre"])
-    comunes = inv.index.intersection(paq.index)
+    paq_idx = paq_norm.set_index(["geoserver", "nombre"])
+    comunes = inv.index.intersection(paq_idx.index)
     for col in cols_paq:
-        if col in paq.columns:
-            inv.loc[comunes, col] = paq.loc[comunes, col]
-    nuevas = paq.index.difference(inv.index)
+        if col in paq_idx.columns:
+            inv.loc[comunes, col] = paq_idx.loc[comunes, col]
+    nuevas = paq_idx.index.difference(inv.index)
     if len(nuevas) > 0:
-        inv = pd.concat([inv.reset_index(), paq.loc[nuevas].reset_index()], ignore_index=True)
+        inv = pd.concat([inv.reset_index(), paq_idx.loc[nuevas].reset_index()], ignore_index=True)
     else:
         inv = inv.reset_index()
     guardar_inventario(inv, PAQUETES)

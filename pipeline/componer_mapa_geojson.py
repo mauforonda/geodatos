@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 from typing import Iterable
 
+import geopandas as gpd
 import pyogrio
 import requests
 from PIL import Image, ImageColor, ImageDraw
@@ -100,7 +101,10 @@ def validar_geojson_basico(path: Path) -> None:
 
 def leer_geometrias(path: Path, source_epsg: int | None) -> tuple[list[BaseGeometry], int]:
     try:
-        gdf = pyogrio.read_dataframe(path)
+        if path.suffix.lower() in {".parquet", ".geoparquet"}:
+            gdf = gpd.read_parquet(path)
+        else:
+            gdf = pyogrio.read_dataframe(path)
     except Exception as e:
         raise InvalidGeoJSONArchiveError(str(e)) from e
     if gdf.empty:
