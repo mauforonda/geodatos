@@ -1,0 +1,84 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.riesgo_sequia_patacamaya",
+  "title": "Mapa de Riesgo por Sequia - Municipio Patacamaya",
+  "description": "Cartografia de riesgos climaticos en el ambito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.riesgo_sequia_patacamaya/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 52781,
+      "hash": "sha256:9c899113b9b73d8863348026e3a39efc4c6ea33cc209c29410d29d14a1b11ebe",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "riesgo_sequia_patacamaya.6"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 345,
+              "maximum": 656
+            }
+          },
+          {
+            "name": "RIESGO1",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Media: por vulnerabilidad y amenaza media",
+            "categories": [
+              "Media: por vulnerabilidad y amenaza media",
+              "Media: por vulnerabilidad alta y amenaza media",
+              "Alta: por vulnerabilidad y amenaza alta"
+            ]
+          },
+          {
+            "name": "ORIG_FID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 3,
+              "maximum": 11
+            }
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "integer"
+          },
+          {
+            "name": "Shape_Le_1",
+            "type": "integer"
+          },
+          {
+            "name": "Shape_Area",
+            "type": "integer"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
