@@ -1,0 +1,70 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "GobMunicipal.metropoli_direccion_viento_lpz",
+  "title": "Dirección y Velocidad Media del Viento de la Región Metropolitana de La Paz, Bolivia 2017",
+  "description": "Muestra los puntos de dirección y velocidad media del viento, que se presenta por la topografía en la Región Metropolitana del Departamento de La Paz, la velocidad esta (km/h), esta información fue obtenida del Atlas de la Región Metropolitana del Departamento de La Paz, presentado en agosto 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/GobMunicipal.metropoli_direccion_viento_lpz/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6191,
+      "hash": "sha256:d56a87ea06b7b8f62d58c5087cf6fdaa39ba53b1ac6be0c628412e6ce26d6864",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "metropoli_direccion_viento_lpz.27"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 85
+            }
+          },
+          {
+            "name": "Velocidad",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 3.305569887161255,
+              "maximum": 15.609999656677246
+            }
+          },
+          {
+            "name": "Direccion",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 35.279598236083984,
+              "maximum": 328.2919921875
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

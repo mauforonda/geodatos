@@ -1,0 +1,79 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "autoridadelectricidad.PLANTA_GENERACION_2012",
+  "title": "Generación electrica 2012",
+  "description": "Elaborado por la Autoridad de fiscalización y control de Electricidad (AE) con datos actualizados a diciembre del año 2012.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/autoridadelectricidad.PLANTA_GENERACION_2012/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7582,
+      "hash": "sha256:beee182335db7f1b515ed4b5f5d8e2c948516642fcdb3cce14512dd2b652f625",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "PLANTA_GENERACION_2012.26"
+          },
+          {
+            "name": "objectid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 26
+            }
+          },
+          {
+            "name": "empresa",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Rďż˝o Elďż˝ctrico S.A. (ERESA)"
+          },
+          {
+            "name": "planta",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Central Yura"
+          },
+          {
+            "name": "GENERACION",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "HIDROELECTRICA",
+            "categories": [
+              "HIDROELECTRICA",
+              "TERMOELECTRICA-DIESEL",
+              "TERMOELECTRICA-AISLADO",
+              "TERMOELECTRICA-SIN"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
