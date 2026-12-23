@@ -1,0 +1,64 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Uso_actual_Puna",
+  "title": "Mapa de Uso Productivo Actual del Territorio del Municipio de Puna, 2012",
+  "description": "Cartografía del uso actual de la tierra en el ámbito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Uso_actual_Puna/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 57793,
+      "hash": "sha256:76984e5348eda91b048d20c3343fcd9203def30b179d6a10001e5407c08b7185",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Uso_actual_Puna.24"
+          },
+          {
+            "name": "Id_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "USO_ACTUAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Areas de pastoreo",
+            "categories": [
+              "Areas de Cultivo",
+              "Areas de pastoreo",
+              "Areas de Cultivo y Pastoreo",
+              "Areas de Cultivo Bajo Riego",
+              "Lago"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

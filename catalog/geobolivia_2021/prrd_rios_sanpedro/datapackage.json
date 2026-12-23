@@ -1,0 +1,132 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Rios_SanPedro",
+  "title": "Mapa de Rios - Municipio de San Pedro",
+  "description": "Cartografía de ríos, publicados por el PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Rios_SanPedro/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 70656,
+      "hash": "sha256:416f1af9b7a6bbf08577a378eecdb8f2644c48ec1cb1dea89a36d33db33448b0",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Rios_SanPedro.29"
+          },
+          {
+            "name": "TIPO",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          {
+            "name": "TIPO_DES",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Permanente",
+            "categories": [
+              "Permanente",
+              "Intermitente"
+            ]
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Río Piray",
+            "categories": [
+              "",
+              "Río Brazo del Piray",
+              "RÍO GRANDE O GUAPAY",
+              "Río Pailón",
+              "Río Piray",
+              "Río Barbery"
+            ]
+          },
+          {
+            "name": "CATEGOR",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "CATEG_DES",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Secundario",
+            "categories": [
+              "Terciario",
+              "Principal",
+              "Secundario"
+            ]
+          },
+          {
+            "name": "SUBCUENCA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "RIO GRANDE",
+              "Pirai"
+            ]
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.0441285379633,
+              "maximum": 1.78189464126
+            }
+          },
+          {
+            "name": "SHAPE_Le_1",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.0441285379633,
+              "maximum": 1.78189464126
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
