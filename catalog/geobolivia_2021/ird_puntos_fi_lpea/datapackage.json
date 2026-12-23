@@ -1,0 +1,84 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ird.Puntos_FI_LPEA",
+  "title": "Puntos que indican el recorrido de los carros recolectores de desechos sólidos",
+  "description": "Ubicación geográfica e información de los puntos que indican el inicio y el final de los recorridos que realizan los carros recolectores de basura.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ird.Puntos_FI_LPEA/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 16062,
+      "hash": "sha256:1b321e81a2cc0394baa2c80f94680870bb83eec356476334b89d7493181cb797",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Puntos_FI_LPEA.315"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 8
+            }
+          },
+          {
+            "name": "COD",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "RAD-801"
+          },
+          {
+            "name": "OP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "SABENPE",
+              "",
+              "ISSA"
+            ]
+          },
+          {
+            "name": "Tipo_Punto",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "F-EA",
+            "categories": [
+              "I-LP",
+              "F-LP",
+              "F-EA",
+              "I-EA"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
