@@ -1,0 +1,99 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.concesiones_mineraswgs84",
+  "title": "Mapa de Concesiones Mineras del Municipio de La Paz Mapa de Concesiones Mineras del Municipio de La Paz",
+  "description": "Muestra información espacial de la localización e identificación de concesiones mineras en el Municipio de La Paz. Elaborado por el Gobierno Autónomo Municipal de La Paz, en el año 2013.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.concesiones_mineraswgs84/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 34037,
+      "hash": "sha256:74752f34952b4f3d48fa63224ec90461cb3c05aafb37e49ba12381523aefe9d0",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "concesiones_mineraswgs84.153"
+          },
+          {
+            "name": "objectid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 176
+            }
+          },
+          {
+            "name": "fid_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "layer",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Concesiones - peticiones por cuadrcula",
+            "categories": [
+              "Concesiones - peticiones por cuadrcula",
+              "Concesiones por pertenencias catastradas por colindancia",
+              "Concesiones por pertenencias catastradas"
+            ]
+          },
+          {
+            "name": "area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.04714383379,
+              "maximum": 5782.13501717
+            }
+          },
+          {
+            "name": "shape_leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 142.584091803,
+              "maximum": 49088.6162893
+            }
+          },
+          {
+            "name": "shape_area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 471.438201227,
+              "maximum": 57821350.1181
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 1."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
