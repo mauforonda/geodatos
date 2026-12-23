@@ -1,0 +1,134 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdmaya.CGuadalquivir_Comunidades",
+  "title": "Plan Director de la Cuenca Río Guadalquivir - Comunidades, Bolivia",
+  "description": "muestra la cobertura de la población por comunidades del INE según censo 2012, ubicados dentro de la Cuenca del Rio Guadalquivir. Dato del Viceministerio de Recursos Hídricos y Riego a mayo 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdmaya.CGuadalquivir_Comunidades/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 12780,
+      "hash": "sha256:26fe08e2f2efc5aaa4c26715a81d75fa53debbf52edbaa04647f5a38c6526696",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CGuadalquivir_Comunidades.106"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 160
+            }
+          },
+          {
+            "name": "departamen",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "06",
+            "categories": [
+              "06"
+            ]
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Padcaya",
+            "categories": [
+              "Tarija",
+              "San Lorenzo",
+              "Uriondo",
+              "Padcaya"
+            ]
+          },
+          {
+            "name": "codigo_com",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "06020108002"
+          },
+          {
+            "name": "comunidad",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "SAN ISIDRO DE REJARA"
+          },
+          {
+            "name": "poblacion_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 179561
+            }
+          },
+          {
+            "name": "nbi_nopobr",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 100.0
+            }
+          },
+          {
+            "name": "nbi_pobre",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 100.0
+            }
+          },
+          {
+            "name": "geosirh",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "501-1000 hab",
+            "categories": [
+              "100-500 hab",
+              "<100 hab",
+              "501-1000 hab",
+              "1001-5000 hab",
+              ">5000 hab"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "GobMunicipal.elalto_cobertura_gasnatural",
+  "title": "Cobertura de Gas Natural del Municipio El Alto 2015",
+  "description": "Muestra la ubicación y características de la Cobertura de Gas Natural del Municipio de El Alto, con sistema de referencia WGS 84,  a escala 1:1000. Obtenida a través de relevamiento de campo. Información proporcionada del Atlas Geográfico del Municipio de El Alto gestión 2015.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/GobMunicipal.elalto_cobertura_gasnatural/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 22895,
+      "hash": "sha256:6b370f534c26749418ff0af46ddc88d455796eb4c6868733261f3871def97791",
+      "schema": {
+        "fields": [
+          {
+            "name": "gid",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 1
+            }
+          },
+          {
+            "name": "cob_fam",
+            "type": "integer",
+            "constraints": {
+              "minimum": 18265,
+              "maximum": 32920
+            }
+          },
+          {
+            "name": "clasific",
+            "type": "string",
+            "example": "Expancion 2012 - 2016"
+          },
+          {
+            "name": "area_km2",
+            "type": "integer",
+            "constraints": {
+              "minimum": 7,
+              "maximum": 62
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
