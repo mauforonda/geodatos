@@ -1,0 +1,98 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "igm.COTAS",
+  "title": "Elevaciones (m.s.n.m) del Estado Plurinacional de Bolivia, 2016",
+  "description": "Identificación de elevaciones en metros sobre el nivel del mar (m.s.n.m) a nivel nacional, 2016",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/igm.COTAS/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 29969,
+      "hash": "sha256:762c3d504c64899c6b405d6269867913896ea8cc676721e659d8d8e9e398ea47",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "COTAS.239"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 1012
+            }
+          },
+          {
+            "name": "Entity",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Point",
+            "categories": [
+              "Point"
+            ]
+          },
+          {
+            "name": "Layer",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "36",
+            "categories": [
+              "36"
+            ]
+          },
+          {
+            "name": "Level_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 36,
+              "maximum": 36
+            }
+          },
+          {
+            "name": "Color",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 3,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "Altura",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "5882"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
