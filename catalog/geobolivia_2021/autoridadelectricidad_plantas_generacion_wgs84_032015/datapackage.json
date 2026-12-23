@@ -1,0 +1,105 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "autoridadelectricidad.PLANTAS_GENERACION_WGS84_032015",
+  "title": "Generación Electrica 2015",
+  "description": "Localización de plantas generadoras de electricidad según tecnología 2015",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/autoridadelectricidad.PLANTAS_GENERACION_WGS84_032015/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10743,
+      "hash": "sha256:59f244d08039b44bdcfffeac52696a01ced3d6d18983eb3d5e307caceccf0a81",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "PLANTAS_GENERACION_WGS84_032015.96"
+          },
+          {
+            "name": "objectid_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 3685
+            }
+          },
+          {
+            "name": "empresa",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Empresa Nacional de Electricidad (ENDE)"
+          },
+          {
+            "name": "planta",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Laguna Colorada"
+          },
+          {
+            "name": "tecnologia",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "GEOTERMICO PROY",
+            "categories": [
+              "HIDROELECTRICA",
+              "TERMOELECTRICA - AIS",
+              "TERMOELECTRICA-DIES",
+              "TERMOELECTRICA-SIN",
+              "HIDROELECTRICA PROY",
+              "TERMOELECTRICA-DIEB",
+              "TERMOELECTRICA-SINP",
+              "EOLICA",
+              "GEOTERMICO PROY"
+            ]
+          },
+          {
+            "name": "point_x",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -68.762551,
+              "maximum": -58.04319352
+            }
+          },
+          {
+            "name": "point_y",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -22.72624256,
+              "maximum": -10.53677875
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
