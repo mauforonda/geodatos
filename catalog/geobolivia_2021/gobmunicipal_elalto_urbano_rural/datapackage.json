@@ -1,0 +1,62 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.elalto_urbano_rural",
+  "title": "Mapa Área Urbana y Rural Municipio El Alto 2015",
+  "description": "Muestra una forma de clasificar el espacio geográfico, diferenciando dos áreas Urbana y Rural del Municipio de El Alto.  Información obtenida del Altas Geográfico del Municipio de El Alto presentado el año 2015 por la Infraestructura de Datos Espaciales - El Alto.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.elalto_urbano_rural/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9013,
+      "hash": "sha256:267168b0c24c8209de61e25854600bd35830d25c662f7c7e138b7fb80b71037e",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "example": "elalto_urbano_rural.2"
+          },
+          {
+            "name": "gid",
+            "type": "integer",
+            "constraints": {
+              "minimum": 1,
+              "maximum": 2
+            }
+          },
+          {
+            "name": "om",
+            "type": "string",
+            "example": "150/2005"
+          },
+          {
+            "name": "Has_area",
+            "type": "number",
+            "constraints": {
+              "minimum": 18620.5,
+              "maximum": 19855.7
+            }
+          },
+          {
+            "name": "Nombre",
+            "type": "string",
+            "example": "Urbano"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_segip.oficinas_segip2014",
+  "title": "Oficinas SEGIP",
+  "description": "Localización de oficinas SEGIP para cedulación y licencias de conducir",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_segip.oficinas_segip2014/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7328,
+      "hash": "sha256:e124d6ec5c6a6c5fd8465690b31b1167d33151bf2b7263d046036881aaba5413",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "oficinas_segip2014.21"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "POTOSI",
+            "categories": [
+              "SANTA CRUZ",
+              "LA PAZ",
+              "COCHABAMBA",
+              "TARIJA",
+              "POTOSI",
+              "CHUQUISACA",
+              "BENI",
+              "ORURO",
+              "PANDO"
+            ]
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Uyuni"
+          },
+          {
+            "name": "DIRECCION",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "C. Camacho esq Uruguay Zona Barrio Obrero"
+          },
+          {
+            "name": "TIPO_OF",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Oficina Regional Uyuni"
+          },
+          {
+            "name": "X",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "Y",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
