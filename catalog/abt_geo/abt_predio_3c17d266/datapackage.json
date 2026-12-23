@@ -1,0 +1,125 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geodatosbolivia_abt_geo_abt_predio_3c17d266",
+  "title": "predio_3c17d266",
+  "sources": [
+    {
+      "title": "GeoServer de la Autoridad de Fiscalización y Control Social de Bosques y Tierra",
+      "path": "https://geo.abt.gob.bo/geoserver/ows"
+    }
+  ],
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geodatosbolivia_abt_geo_abt_predio_3c17d266/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7281,
+      "hash": "sha256:b920dc0fd886e011fcf90c7132e54e638f747b61e3b614ce45ca47823b99a9ab",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "predio_3c17d266.22"
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "RODAL 2",
+            "categories": [
+              "RODAL 4",
+              "RODAL 3",
+              "RODAL 2",
+              "RODAL 1"
+            ]
+          },
+          {
+            "name": "sup",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 8.73278,
+              "maximum": 17.2286
+            }
+          },
+          {
+            "name": "aÑo_plant",
+            "type": "datetime",
+            "constraints": {
+              "required": true,
+              "minimum": "2012-10-01T00:00:00",
+              "maximum": "2013-01-01T00:00:00"
+            }
+          },
+          {
+            "name": "orig_fid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "punto",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "P22"
+          },
+          {
+            "name": "point_x",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 438510,
+              "maximum": 439730
+            }
+          },
+          {
+            "name": "point_y",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 8041928,
+              "maximum": 8043895
+            }
+          },
+          {
+            "name": "dep",
+            "type": "integer"
+          },
+          {
+            "name": "prov",
+            "type": "integer"
+          },
+          {
+            "name": "mun",
+            "type": "integer"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point. La fuente declaraba EPSG:4326 pero sus coordenadas estaban en EPSG:32720 (sistema inferido por la ubicación de las geometrías en Bolivia); se reproyectaron."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
