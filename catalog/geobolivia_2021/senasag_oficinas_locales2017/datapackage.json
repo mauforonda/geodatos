@@ -1,0 +1,94 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_senasag.oficinas_locales2017",
+  "title": "Oficinas Locales del SENASAG 2017",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_senasag.oficinas_locales2017/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10806,
+      "hash": "sha256:c61f9c8988404a5c53dc53fd0adeec747ef328c0834f6dc1e9ebf79dea1400ba",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "oficinas_locales2017.80"
+          },
+          {
+            "name": "N",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 119
+            }
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "Beni",
+              "Santa Cruz",
+              "Potosí",
+              "Chuquisaca",
+              "La Paz",
+              "Tarija",
+              "Cochabamba",
+              "Oruro",
+              "Pando"
+            ]
+          },
+          {
+            "name": "OFICINAS L",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "san pedro de quemes"
+          },
+          {
+            "name": "LATITUD",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.73039,
+              "maximum": -10.81637
+            }
+          },
+          {
+            "name": "LONGITUD",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -69.19089,
+              "maximum": -57.71082
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

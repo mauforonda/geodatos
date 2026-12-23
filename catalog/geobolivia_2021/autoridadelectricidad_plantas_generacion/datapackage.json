@@ -1,0 +1,132 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_autoridadelectricidad.plantas_generacion",
+  "title": "Plantas de Generación Eléctrica 2016",
+  "description": "Localiza las diferentes plantas de generacion de electricidad en el pais, datos elaborados hasta marzo 2016.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_autoridadelectricidad.plantas_generacion/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9938,
+      "hash": "sha256:ebca4ccb6e6a68ba4fa68a441daab1dad83f45f7a0fd0ccc4b7c8cc3d893818f",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "plantas_generacion.97"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 99
+            }
+          },
+          {
+            "name": "objectid_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 4079
+            }
+          },
+          {
+            "name": "empresa",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Empresa Nacional de Electricidad (ENDE)"
+          },
+          {
+            "name": "planta",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Laguna Colorada"
+          },
+          {
+            "name": "tecnologia",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "GEOTERMICO PROY",
+            "categories": [
+              "HIDROELÉCTRICA",
+              "TERMOELÉCTRICA-AISL",
+              "TERMOELÉCTRICA-DIES",
+              "TERMOELÉCTRICA-SIN",
+              "HIDROELÉCTRICA PROY",
+              "TERMOELÉCTRICA-DIEB",
+              "TERMOELÉCTRICA-SINP",
+              "EÓLICA",
+              "GEOTERMICO PROY"
+            ]
+          },
+          {
+            "name": "nivel_volt",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "6,9 - 6,9",
+              "24,9",
+              "6,6",
+              "6,6 - 6,6",
+              "6,6 - 6,6 - 6,6",
+              "6,9",
+              "5,5 y 5,5",
+              "6,6 - 6,6 - 6,6 - 6,6 - 6,6",
+              "6,9 - 6,9 - 6,9"
+            ]
+          },
+          {
+            "name": "tipo_equip",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "GENERADOR",
+              "3 TURBINAS PELTON",
+              "8 TURBINAS",
+              "AEROGENERADOR",
+              "FRANCIS(870, 600RPM)",
+              "TRANSFORMADOR"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
