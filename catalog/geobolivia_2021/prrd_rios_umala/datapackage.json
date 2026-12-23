@@ -1,0 +1,127 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Rios_Umala",
+  "title": "Mapa de Rios - Municipio de Umala",
+  "description": "Cartografía de ríos, publicados por el PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Rios_Umala/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 14332,
+      "hash": "sha256:d447d92d82f435b4376671d8d1e691b06a14864e55d7cff06951a99e5f03ba30",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Rios_Umala.6"
+          },
+          {
+            "name": "TIPO",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 2
+            }
+          },
+          {
+            "name": "TIPO_DES",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Permanente",
+            "categories": [
+              "Permanente",
+              "Intermitente"
+            ]
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "Río Kheta",
+              "Río Suni Jahuira",
+              "Río Desaguadero"
+            ]
+          },
+          {
+            "name": "CATEGOR",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "CATEG_DES",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Terciario",
+            "categories": [
+              "Terciario",
+              "Principal"
+            ]
+          },
+          {
+            "name": "SUBCUENCA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              ""
+            ]
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.0149392737488,
+              "maximum": 0.805946213539
+            }
+          },
+          {
+            "name": "SHAPE_Le_1",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.0149392737488,
+              "maximum": 0.805946213539
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

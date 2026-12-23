@@ -1,0 +1,160 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "aduana.administracion_aduanera_2018",
+  "title": "Administraciones Aduaneras, Bolivia 2018",
+  "description": "Muestra los 62 puntos de administración aduanera, dentro y fuera del territorio nacional, esta información obtenida de la Aduana Nacional y actualizada a julio 2018.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/aduana.administracion_aduanera_2018/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 10580,
+      "hash": "sha256:fb0ffa8899c4ef16cd7745364ae0208b226025419634ca037d302939eb57185c",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "administracion_aduanera_2018.11"
+          },
+          {
+            "name": "N",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 62
+            }
+          },
+          {
+            "name": "ADMINISTRA",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Frontera Apacheta Hito Cajones"
+          },
+          {
+            "name": "TIPO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Frontera",
+            "categories": [
+              "Frontera",
+              "Interior",
+              "Franca",
+              "Control",
+              "Regional",
+              "Oficina",
+              "Aeropuerto",
+              "Agencia",
+              "Postal"
+            ]
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "Santa Cruz",
+              "La Paz",
+              "",
+              "Oruro",
+              "Potosí",
+              "Tarija",
+              "Chuquisaca",
+              "Cochabamba",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "CIUDAD",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": ""
+          },
+          {
+            "name": "DIRECCION",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Apacheta Hito Cajones  (Frontera con Chile)"
+          },
+          {
+            "name": "TELEFONO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "010(2)6132019"
+          },
+          {
+            "name": "PAIS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Bolivia",
+            "categories": [
+              "Bolivia",
+              "Perú",
+              "Argentina",
+              "Brasil",
+              "Chile",
+              "Frontera Bolivia – Brasil",
+              "Frontera Bolivia – Paraguay",
+              "Frontera entre Bolivia y Paraguay"
+            ]
+          },
+          {
+            "name": "LATITUD",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -22.73151,
+              "maximum": -10.80818
+            }
+          },
+          {
+            "name": "LONGITUD",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -72.09864,
+              "maximum": -57.68706
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

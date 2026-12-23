@@ -1,0 +1,120 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "vturismo.actividades_turisticas_2012",
+  "title": "Actividades turisticas en Bolivia",
+  "description": "Distribución espacial de las actividades turísticas en territorio nacional 2012.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/vturismo.actividades_turisticas_2012/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9859,
+      "hash": "sha256:ce3d425f196c0520a6e20ab4ee54a43695fdad70e8305347b7e6f4d2536e9240",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "actividades_turisticas_2012.6"
+          },
+          {
+            "name": "id_activid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 12,
+              "maximum": 139
+            }
+          },
+          {
+            "name": "id_municip",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 35,
+              "maximum": 86
+            }
+          },
+          {
+            "name": "id_tipoact",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 41
+            }
+          },
+          {
+            "name": "latitud",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -22.82824,
+              "maximum": -11.0098
+            }
+          },
+          {
+            "name": "longitud",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": -69.17307,
+              "maximum": -63.45978
+            }
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Caltama, el mirador de los cuatro salares."
+          },
+          {
+            "name": "tipo_activ",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Contemplacion del paisaje",
+            "categories": [
+              "Esparcimiento",
+              "Deportivas",
+              "Historico-culturales",
+              "Contemplacion del paisaje",
+              "Experiencias comunitarias"
+            ]
+          },
+          {
+            "name": "localizaci",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Comunidad Canquella"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
