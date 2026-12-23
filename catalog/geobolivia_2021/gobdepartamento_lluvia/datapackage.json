@@ -1,0 +1,97 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "GobDepartamento.lluvia",
+  "title": "La Paz, Altiplano - Zonas de precipitación promedia anual en milímetros",
+  "description": "Zonificacion Agroecologica y Socioeconomica de la Cuenca del Altiplano del Departamento de La Paz",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/GobDepartamento.lluvia/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 29621,
+      "hash": "sha256:0120491c51c58cd805faeabadecf8f383744e3aab20fbd8b2f2fb0b4d378d0e7",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "lluvia.14"
+          },
+          {
+            "name": "FID_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "AREA",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 48862500.0,
+              "maximum": 7003950000.0
+            }
+          },
+          {
+            "name": "PERIMETER",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 35202.82,
+              "maximum": 581104.9
+            }
+          },
+          {
+            "name": "LLUVIA_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 2,
+              "maximum": 18
+            }
+          },
+          {
+            "name": "LLUVIA_ID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 17
+            }
+          },
+          {
+            "name": "DOMAIN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "350-400 mm/año"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "vturismo.atractivos_turisticos2012",
+  "title": "Atractivos turisticos en Bolivia",
+  "description": "Distribución espacial de los atractivos turísticos en territorio nacional 2012.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/vturismo.atractivos_turisticos2012/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 19009,
+      "hash": "sha256:941e3ca301fab16e30ff52c9deacaa36996112de9260ff3cd7aa38034f84d956",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "atractivos_turisticos2012.141"
+          },
+          {
+            "name": "id_atracti",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 139,
+              "maximum": 448
+            }
+          },
+          {
+            "name": "id_municip",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 34,
+              "maximum": 87
+            }
+          },
+          {
+            "name": "id_tipoatr",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 4,
+              "maximum": 117
+            }
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.828244,
+              "maximum": -11.017931
+            }
+          },
+          {
+            "name": "lon",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -69.173069,
+              "maximum": -63.181475
+            }
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Pueblo Quemado"
+          },
+          {
+            "name": "tipo_atrac",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Patrimonio y manifestaciones culturales",
+            "categories": [
+              "Patrimonio y manifestaciones culturales",
+              "Sitios naturales",
+              "Obras arquitectonicas y civiles"
+            ]
+          },
+          {
+            "name": "localizaci",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Pueblo de  San Pedro de Quemes"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
