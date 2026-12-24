@@ -1,0 +1,82 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Riesgo_granizo",
+  "title": "Mapa de Riesgo por Granizo - Municipio Achacachi",
+  "description": "Cartografia de riesgo climatico en el ambito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Riesgo_granizo/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 222281,
+      "hash": "sha256:5b6f8a15192f6b5e814796e98c9ffa793b57ea6c45704162caa50d6c51d9d4aa",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Riesgo_granizo.129"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1935,
+              "maximum": 17686
+            }
+          },
+          {
+            "name": "Riesgo2",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Alta: por amenaza y vulnerabilidad alta",
+            "categories": [
+              "Alta: por amenaza y vulnerabilidad alta",
+              "Alta: por vulnerabilidad media y amenaza alta",
+              "Media: por vulnerabilidad  y amenaza media",
+              "Muy alta: por vulnerabilidad alta y amenaza muy alta",
+              "Media: por vulnerabilidad alta y amenaza media"
+            ]
+          },
+          {
+            "name": "ORIG_FID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 11
+            }
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "integer"
+          },
+          {
+            "name": "Shape_Area",
+            "type": "integer"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 12."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

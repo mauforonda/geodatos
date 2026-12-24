@@ -1,0 +1,112 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdpdd.cuencas_planchaco_wgs84",
+  "title": "Mapa de Cuencas de la Region del Chaco",
+  "description": "Información geográfica de cuencas de la mancomunidad de municipios de la región del chaco boliviano",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdpdd.cuencas_planchaco_wgs84/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 280990,
+      "hash": "sha256:7d15ff1b2467e3cc475f53e748a0eab6773faf6926ca4714fafaf5ba6384a720",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "cuencas_planchaco_wgs84.6"
+          },
+          {
+            "name": "DOMAIN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Tarija"
+          },
+          {
+            "name": "INTERMUN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Rio Grande de Tarija",
+            "categories": [
+              "Rio Picomayo Bajo",
+              "Rio Pilcomayo Alto",
+              "Rio Parapeti Alto",
+              "Rio Grande de Tarija",
+              "Rio Caine",
+              "Rio Cuevo",
+              "Rio Pilaya",
+              "RIo Grande Alto",
+              "Rio Parapeti Bajo",
+              "Rio San Miguel",
+              "Rio Tucavaca"
+            ]
+          },
+          {
+            "name": "INTERDEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Bermejo",
+            "categories": [
+              "Pilcomayo",
+              "Parapeti",
+              "Bermejo",
+              "Grande",
+              "Paraguay"
+            ]
+          },
+          {
+            "name": "INTERNAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Cuenca del Plata",
+            "categories": [
+              "Cuenca del Plata",
+              "Cuenca del Amazonas"
+            ]
+          },
+          {
+            "name": "AREA",
+            "type": "integer"
+          },
+          {
+            "name": "PERIMETER",
+            "type": "integer"
+          },
+          {
+            "name": "ACRES",
+            "type": "integer"
+          },
+          {
+            "name": "HECTARES",
+            "type": "integer"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
