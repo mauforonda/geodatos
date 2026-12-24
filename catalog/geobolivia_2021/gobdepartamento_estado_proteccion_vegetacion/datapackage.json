@@ -1,0 +1,119 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobDepartamento.Estado_Proteccion_Vegetacion",
+  "title": "Santa Cruz - Estado de Proteccion de la Vegetacion",
+  "description": "Escala 1:100.000, Publicado por el Gobierno Departamental de Santa Cruz",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobDepartamento.Estado_Proteccion_Vegetacion/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 8107247,
+      "hash": "sha256:7d25b1033bc0b66b2bf9091e5eaec1b3a40889593f3726565d9b029b1fc1a0e5",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Estado_Proteccion_Vegetacion.8195"
+          },
+          {
+            "name": "PROTECCIóN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "VU",
+            "categories": [
+              "EN",
+              "VU",
+              "VU a EN",
+              "EX",
+              "LC a VU",
+              "DD",
+              "LC",
+              "VU a LC",
+              "CR",
+              "VU a NT",
+              "EN a CR",
+              "NTa VU",
+              "NT",
+              "NE",
+              "CR a EN"
+            ]
+          },
+          {
+            "name": "DESC_PROTE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "VU - Vulnerable",
+            "categories": [
+              "EN - En peligro",
+              "VU - Vulnerable",
+              "VU - Vulnerable a EN - En peligro",
+              "Extinto",
+              "LC - Preocupación menor a VU - Vulnerable",
+              "Datos deficientes",
+              "LC - Preocupación menor",
+              "VU - Vulnerable a LC - Preocupación menor",
+              "CR - En peligro crítico",
+              "VU - Vulnerable a NT - No amenazado",
+              "EN - En peligro a CR - En peligro crítico",
+              "NT - No amenazado a VU - Vulnerable",
+              "NT - No amenazado",
+              "NE - No evaluado",
+              "CR - En peligro crítico a EN - En peligro"
+            ]
+          },
+          {
+            "name": "ORIG_FID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 14
+            }
+          },
+          {
+            "name": "Shape_area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 20.39799825,
+              "maximum": 88409969618.1
+            }
+          },
+          {
+            "name": "Shape_len",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 40.6537162665,
+              "maximum": 49365749.3181
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 74."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

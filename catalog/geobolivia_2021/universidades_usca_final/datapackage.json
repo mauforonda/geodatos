@@ -1,0 +1,103 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_universidades.usca_final",
+  "title": "Mapa de etnicidad y la tenencia de la tierra, 2001",
+  "description": "Clasificación de unidades socioculturales en unidades socioculturales agregadas en base a la etnicidad y la tenencia de la tierra",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_universidades.usca_final/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6230330,
+      "hash": "sha256:b5e30ca77d7667d2a7571ba4306a934e7a2c80a4d21047b5145b2ad1c3b0a08c",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "usca_final.10090"
+          },
+          {
+            "name": "COD10DIG",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "5140102002"
+          },
+          {
+            "name": "ETH_TIE_FI",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ANDcom",
+            "categories": [
+              "ANDcom",
+              "ANDpeq",
+              "TCOATCO",
+              "NAIcom",
+              "NAIpeq",
+              "NAIgran",
+              "TCOBTCO",
+              "ITBgran",
+              "ITBcom",
+              "NAIotr",
+              "ANDotr",
+              "ITBotr"
+            ]
+          },
+          {
+            "name": "USC_AGREG",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ANDcom",
+            "categories": [
+              "ANDcom",
+              "ANDpeq",
+              "TCOATCO",
+              "NAIcom",
+              "NAIpeq",
+              "NAIgran",
+              "TCOBTCO",
+              "ITBgran",
+              "ITBcom",
+              "NAIotr",
+              "ANDotr",
+              "ITBotr",
+              "Urbano"
+            ]
+          },
+          {
+            "name": "USCA_N",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 13
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 245."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

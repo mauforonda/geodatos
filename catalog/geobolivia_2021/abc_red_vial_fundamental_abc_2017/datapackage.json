@@ -1,0 +1,114 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_abc.Red_Vial_Fundamental_ABC_2017",
+  "title": "Red Vial Fundamental (RVF) de Bolivia, 2017",
+  "description": "Muestra la Red Vial Fundamental en el país, la longitud se encuentra en kilómetros, los tipos son: Acceso, Carretera, Doble Vía, Retornos y Rotonda. La rodadura la componen: En definición, Pavimentada, Pavimento en construcción y Ripio. Información proporcionada por la Gerencia Nacional Técnica de la Administradora Boliviana de Carreteras (ABC), actualizado hasta el año 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_abc.Red_Vial_Fundamental_ABC_2017/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 9495041,
+      "hash": "sha256:1ff6f863b8ff5156bf3fc395a1b895035080eb4eaa4defcc3e60997fdb89057b",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Red_Vial_Fundamental_ABC_2017.37"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 301
+            }
+          },
+          {
+            "name": "LONG2D",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 433.390288516
+            }
+          },
+          {
+            "name": "TIPO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "CARRETERA",
+            "categories": [
+              "CARRETERA",
+              "DOBLE VIA",
+              "ACCESO",
+              "ROTONDA",
+              "RETORNOS"
+            ]
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Ruta 5"
+          },
+          {
+            "name": "COD_RUTA",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 55
+            }
+          },
+          {
+            "name": "LONGITUD",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 433.609586008
+            }
+          },
+          {
+            "name": "RODADURA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Ripio",
+            "categories": [
+              "Pavimentada",
+              "Ripio",
+              "Pavimento en Construccion",
+              "En Definicion",
+              "No es parte de RVF"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

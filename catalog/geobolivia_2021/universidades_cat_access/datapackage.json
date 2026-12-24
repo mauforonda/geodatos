@@ -1,0 +1,99 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "universidades.cat_access",
+  "title": "Categoria de accesibilidad de comunidades a centros poblados",
+  "description": "Identificación de niveles de acceso de las comunidades a centros poblados, según el modelo de accesibilidad 2013",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/universidades.cat_access/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5976404,
+      "hash": "sha256:9a8b7ad066c1acaaedae947a6674a331508c10b9ab1690c6c727df4ac0a3a005",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "cat_access.11372"
+          },
+          {
+            "name": "COD10DIG",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "5140102002"
+          },
+          {
+            "name": "A_500000",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -4987.17346,
+              "maximum": 47.75951
+            }
+          },
+          {
+            "name": "A_50000",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -4991.08421,
+              "maximum": 47.75951
+            }
+          },
+          {
+            "name": "A_1000",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -4993.41353,
+              "maximum": 44.59551
+            }
+          },
+          {
+            "name": "A_CAMINO",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -4995.23046,
+              "maximum": 43.86584
+            }
+          },
+          {
+            "name": "URBANORURA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ruralaislado",
+            "categories": [
+              "ruralconect",
+              "ruralaislado",
+              "periurbano",
+              "metropol"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 84."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
