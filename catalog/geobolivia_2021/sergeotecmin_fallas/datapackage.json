@@ -1,0 +1,56 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "sergeotecmin.Fallas",
+  "title": "Fallas",
+  "description": "Mapa Geologico de Bolvia - Año 2000",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/sergeotecmin.Fallas/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 624706,
+      "hash": "sha256:82a166decedfc0e6630bee2ea0fc12a071ea03c9daa2844e897ef6f4115f59f8",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Fallas.2889"
+          },
+          {
+            "name": "ENTITY",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Line String",
+            "categories": [
+              "Line String",
+              "Shape",
+              "Line",
+              "Complex Chain",
+              "",
+              "Curve"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

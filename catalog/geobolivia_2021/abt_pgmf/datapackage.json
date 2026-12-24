@@ -1,0 +1,159 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_abt.PGMF",
+  "title": "Plan General de Manejo Forestal 2012",
+  "description": "Supervisado por la Autoridad de Fiscalización y Control Social de Bosques y Tierra (ABT), actualizado hasta junio de 2012.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_abt.PGMF/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 591929,
+      "hash": "sha256:23c03cd51afdad1707519f08288f129aeb7f7801de3b1d03b92889958fbb45ec",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "PGMF.1654"
+          },
+          {
+            "name": "CODIGO_APR",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "RU-ABT-ERS-PGMFp-136-2010"
+          },
+          {
+            "name": "FECHA",
+            "type": "datetime",
+            "constraints": {
+              "minimum": "1978-04-01T00:00:00+00:00",
+              "maximum": "2099-11-11T00:00:00+00:00"
+            }
+          },
+          {
+            "name": "SUP_PGMF",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 445225.0
+            }
+          },
+          {
+            "name": "UOBT",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ERS"
+          },
+          {
+            "name": "GESTION",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "2010",
+            "categories": [
+              "2008",
+              "2009",
+              "2010",
+              "2006",
+              "2007",
+              "2002",
+              "2011",
+              "2003",
+              "2004",
+              "2005",
+              "1999",
+              "2001",
+              "2000",
+              "0",
+              "1998"
+            ]
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "TARIJA",
+            "categories": [
+              "",
+              "SANTA CRUZ",
+              "LA PAZ",
+              "BENI",
+              "TARIJA",
+              "PANDO",
+              "CHUQUISACA",
+              "COCHABAMBA",
+              "LAPAZ",
+              "Santa Cruz"
+            ]
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ENTRE RIOS"
+          },
+          {
+            "name": "ZONA",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 19,
+              "maximum": 21
+            }
+          },
+          {
+            "name": "MUNICIPIOS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "ENTRE RIOS",
+              "CARAPARI",
+              "PADCAYA",
+              "ASENCION DE GUARAYS",
+              "CONCEPCION",
+              "S. BUENAVENTURA",
+              "SAN IGNACIO DE MOXOS",
+              "SAN MIGUEL",
+              "SAN RAFAEL",
+              "SANTA ANA DE YACUMA, SAN BORJA",
+              "TRINIDAD, SAN JAVIER",
+              "URUBICHA",
+              "VILLA TUNARI, MOROCHATA, SAN IGNACIO DE MOX"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 11."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
