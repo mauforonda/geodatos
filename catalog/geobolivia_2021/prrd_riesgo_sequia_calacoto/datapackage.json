@@ -1,0 +1,85 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.riesgo_sequia_calacoto",
+  "title": "Mapa de Riesgo por Sequia - Municipio Calacoto",
+  "description": "Cartografia de riesgos climaticos en el ambito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.riesgo_sequia_calacoto/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 175705,
+      "hash": "sha256:080fa2802f5b2311ee9ed85c78cede165455234ab1ce65e05b2c5e00643a460b",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "riesgo_sequia_calacoto.8"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 416,
+              "maximum": 659
+            }
+          },
+          {
+            "name": "RIESGO1",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Media: por vulnerabilidad y amenaza media",
+            "categories": [
+              "Media: por vulnerabilidad y amenaza media",
+              "Media: por vulnerabilidad alta y amenaza media",
+              "Baja: por vulnerabilidad media y amenaza baja",
+              "Media: por vulnerabilidad alta y amenaza baja"
+            ]
+          },
+          {
+            "name": "ORIG_FID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 7,
+              "maximum": 11
+            }
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "integer"
+          },
+          {
+            "name": "Shape_Le_1",
+            "type": "integer"
+          },
+          {
+            "name": "Shape_Area",
+            "type": "integer"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
