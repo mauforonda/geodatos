@@ -1,0 +1,186 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "msyd.Establecimientos",
+  "title": "Establecimientos de Salud 2012",
+  "description": "Localización de tipos de establecimientos de salud a nivel nacional.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/msyd.Establecimientos/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 149919,
+      "hash": "sha256:d78c66c7c969bea971cefa44648277b564afb19e10a67e147aaf67385797dc54",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Establecimientos.1859"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 2810
+            }
+          },
+          {
+            "name": "TIPO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "4",
+            "categories": [
+              "3",
+              "4",
+              "6",
+              "2",
+              "1",
+              "5"
+            ]
+          },
+          {
+            "name": "TIPO_DESCR",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Puesto de Salud",
+            "categories": [
+              "Centro de Salud",
+              "Puesto de Salud",
+              "Centro de Salud con Camas",
+              "Hospital de Segundo Nivel",
+              "Hospital General ó de Tercer Nivel",
+              "Instituto Especializado"
+            ]
+          },
+          {
+            "name": "NOMBRE_EST",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "P.S. BELLA VISTA"
+          },
+          {
+            "name": "LAT",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.845,
+              "maximum": -10.014602
+            }
+          },
+          {
+            "name": "LONG",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -69.567,
+              "maximum": -57.710361
+            }
+          },
+          {
+            "name": "CODIGO_SNI",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "500401"
+          },
+          {
+            "name": "COD_DEPA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "05",
+            "categories": [
+              "02",
+              "05",
+              "07",
+              "03",
+              "01",
+              "08",
+              "06",
+              "04",
+              "09"
+            ]
+          },
+          {
+            "name": "DEPA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "La Paz",
+              "Potosí",
+              "Santa Cruz",
+              "Cochabamba",
+              "Chuquisaca",
+              "Beni",
+              "Tarija",
+              "Oruro",
+              "Pando"
+            ]
+          },
+          {
+            "name": "COD_PROV",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "0514"
+          },
+          {
+            "name": "PROV",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Daniel Campos"
+          },
+          {
+            "name": "COD_MUNI",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "051401"
+          },
+          {
+            "name": "MUNI",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
