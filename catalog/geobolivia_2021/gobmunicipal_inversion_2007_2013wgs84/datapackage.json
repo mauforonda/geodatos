@@ -1,0 +1,109 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "GobMunicipal.inversion_2007_2013wgs84",
+  "title": "Inversión Municipal del Período de Gestión 2007 - 2013",
+  "description": "Muestra la inversión municipal que se realizó por distrito, en la gestión 2007 – 2013, las obras incluyen proyectos estratégicos como los Puentes Trillizos, Mercado Lanza, Mercado Camacho, además de Barrios y Comunidades de Verdad, etc. Que sin duda cambiaron la imagen de la ciudad para mejorar la calidad de vida de los habitantes. Gobierno Autónomo Municipal de La Paz.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/GobMunicipal.inversion_2007_2013wgs84/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 82115,
+      "hash": "sha256:ddb4cc6fe257e58031a7e45a2c4860349f87b664133a4ca38d9edadb2760eda2",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "inversion_2007_2013wgs84.3"
+          },
+          {
+            "name": "macrodistr",
+            "type": "string",
+            "example": "ZONGO",
+            "categories": [
+              "ZONGO"
+            ]
+          },
+          {
+            "name": "tipo",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "UR",
+            "categories": [
+              "UR",
+              "RU",
+              "RURAL"
+            ]
+          },
+          {
+            "name": "eventos",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "inv_07_13",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 10179578.92,
+              "maximum": 210903294.61
+            }
+          },
+          {
+            "name": "distrito",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 23
+            }
+          },
+          {
+            "name": "macro",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "MAX PAREDES",
+            "categories": [
+              "COTAHUMA",
+              "MAX PAREDES",
+              "SAN ANTONIO",
+              "PERIFERICA",
+              "SUR",
+              "CENTRO",
+              "HAMPATURI",
+              "MALLASA",
+              "ZONGO"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

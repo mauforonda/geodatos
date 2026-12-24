@@ -1,0 +1,142 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_cosiplan.aeropuerto",
+  "title": "Mapa de Aeropuertos de Suramerica, 2015",
+  "description": "El mapa localiza los aeropuestos que se encuentran en Suramerica, información actualizada a 2015.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_cosiplan.aeropuerto/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 52087,
+      "hash": "sha256:315d071c209d23a403c775c19db984fcb8ed8d01aaceddbc8755d4f9644e7afc",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "aeropuerto.554"
+          },
+          {
+            "name": "IDUSCO",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 20012000037.0
+            }
+          },
+          {
+            "name": "NAM",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Laguna San Rafael"
+          },
+          {
+            "name": "ACC_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Precisa",
+            "categories": [
+              "Precisa",
+              "Exacta",
+              "Información No Disponible",
+              "Aproximada",
+              "Approximate",
+              "Exact"
+            ]
+          },
+          {
+            "name": "ATV_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Nacional",
+            "categories": [
+              "Nacional",
+              "Información no disponible",
+              "Internacional",
+              "National"
+            ]
+          },
+          {
+            "name": "FUC_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Servicio Público",
+            "categories": [
+              "Transporte",
+              "Información No Disponible",
+              "Servicio Público",
+              "Comercial",
+              "Commercial",
+              "Information Not Available",
+              "Militar",
+              "Área Prohibida"
+            ]
+          },
+          {
+            "name": "OPS_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "En Operación",
+            "categories": [
+              "En Operación",
+              "Información No Disponible",
+              "No Está Operando",
+              "Operativo",
+              "Operating"
+            ]
+          },
+          {
+            "name": "ZPP_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "CHL",
+            "categories": [
+              "CHL",
+              "BRA",
+              "COL",
+              "URY",
+              "ARG",
+              "VEN",
+              "BOL",
+              "ECU",
+              "PER",
+              "PRY",
+              "GUY",
+              "SUR"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

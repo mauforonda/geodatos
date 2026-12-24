@@ -1,0 +1,79 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.Basura_Contenedor_Lpz",
+  "title": "Localización Contenedores de Basura Ciudad de La Paz, Bolivia 2020",
+  "description": "muestra la localización de los contenedores de basura ubicadas en la ciudad de Nuestra Señora de La Paz, distribuidos en los macrodistritos al servicio de la población paceña. Información obtenida del Gobierno Autónomo Municipal de La Paz a noviembre 2020.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.Basura_Contenedor_Lpz/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 45231,
+      "hash": "sha256:b6bb1fcac07b8b79bacc5e30bc08ab0a435c8719aa681dec18b4e97f70da620b",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Basura_Contenedor_Lpz.32"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "La Paz",
+            "categories": [
+              "La Paz"
+            ]
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Nuestra Señora de La Paz",
+            "categories": [
+              "Nuestra Señora de La Paz"
+            ]
+          },
+          {
+            "name": "Cod_Macrod",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 7
+            }
+          },
+          {
+            "name": "Codigo",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "N.0021"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
