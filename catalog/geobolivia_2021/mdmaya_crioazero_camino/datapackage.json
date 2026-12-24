@@ -1,0 +1,80 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdmaya.CRioAzero_Camino",
+  "title": "Plan Director Cuenca Río Azero - Caminos, Bolivia",
+  "description": "muestra los diferentes tipos de caminos que existe en la cuenca del río Azero estos son: Principal o Carretero, Secundario o Vecinal, Senda, Rodera o Vereda. Información obtenida del Viceministerio de Recursos Hídricos y Riego, ha noviembre del 2020.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdmaya.CRioAzero_Camino/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 953901,
+      "hash": "sha256:3eb51b1792d4f397deb4aea595473c9473e2d86e0af4b3d997299dba4f22a516",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CRioAzero_Camino.208"
+          },
+          {
+            "name": "ID_OSM",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "283587649"
+          },
+          {
+            "name": "VIALIDAD",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Senda, Rodera o Vereda",
+            "categories": [
+              "Senda, Rodera o Vereda",
+              "Terciario",
+              "Principal o Carretero",
+              "Secundario o Vecinal"
+            ]
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": ""
+          },
+          {
+            "name": "DIST_M",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 3.0,
+              "maximum": 8062.21
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
