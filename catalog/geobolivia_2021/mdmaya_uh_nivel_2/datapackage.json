@@ -1,0 +1,92 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdmaya.UH_Nivel_2",
+  "title": "Cuencas Hidrograficas - Nivel 2",
+  "description": "Limite de cuencas hidrográficas 2010 - MMAyA",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdmaya.UH_Nivel_2/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2512432,
+      "hash": "sha256:f03d719b36524689d9b4aa893e61060166d22b3af133080b8745a69421a7beb2",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "UH_Nivel_2.2"
+          },
+          {
+            "name": "Nivel_2",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "02"
+          },
+          {
+            "name": "Nivel_1",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "0",
+            "categories": [
+              "8",
+              "0",
+              "",
+              "4"
+            ]
+          },
+          {
+            "name": "Sup_Km2",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 112.000023949,
+              "maximum": 654333.19582
+            }
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 69788.825314,
+              "maximum": 5871451.97778
+            }
+          },
+          {
+            "name": "Shape_Area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 123341691.238,
+              "maximum": 706009012775.0
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 1."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

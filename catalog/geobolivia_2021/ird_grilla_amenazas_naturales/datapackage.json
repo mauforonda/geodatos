@@ -1,0 +1,90 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "ird.Grilla_amenazas_naturales",
+  "title": "Grilla amenazas naturales",
+  "description": "Grilla amenazas naturales de las ciudades de La Paz y El Alto",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/ird.Grilla_amenazas_naturales/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1198543,
+      "hash": "sha256:4199da3801812d1d6dd8a617bf9581814a1ffe8ead98e754e0387bf86cca89a8",
+      "schema": {
+        "fields": [
+          {
+            "name": "Join_Count",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 5
+            }
+          },
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 6511
+            }
+          },
+          {
+            "name": "tipo_sup",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "Area urbana-laderas",
+              "Area urbana-laderas- centro",
+              "Area Urbana-Rios",
+              "Area urbana- centro - laderas",
+              "Urb. Bautista Saavedra",
+              "Periferie - El Alto",
+              "huaycos",
+              "Barrio Alto Chijini",
+              "Urb. 14 de septiembre",
+              "Urb. Junthuma",
+              "Zona Luis Espinal",
+              "Urb. Los Pinos",
+              "av. civica - Instituto Don Bosco",
+              "av. Bolivia esq con la av. 6 de marzo",
+              "final av. Cochabamba",
+              "puente distribuidor - la Ceja"
+            ]
+          },
+          {
+            "name": "amenaza",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "No",
+            "categories": [
+              "No",
+              "Deslizamiento",
+              "Inundacion",
+              "Inundaci?n y deslizamiento"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

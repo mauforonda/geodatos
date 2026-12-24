@@ -1,0 +1,68 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_att.radiobase2017",
+  "title": "Radiobases de telefonía movil 2017",
+  "description": "Localización de Radio Bases de los Operadores que brindan el servicio de Telefonía Celular en el Estado Plurinacional de Bolivia, elaborado por la Autoridad de Fiscalización y Control Social de Telecomunicaciones y Transporte a marzo del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_att.radiobase2017/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 592573,
+      "hash": "sha256:76583441c0217b26f22d4f93808dc96f49e89644d87a352b583ab18f8a7af27a",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "radiobase2017.4920"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 54529
+            }
+          },
+          {
+            "name": "X",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -69.557278,
+              "maximum": 0.0
+            }
+          },
+          {
+            "name": "Y",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.740194,
+              "maximum": 0.0
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

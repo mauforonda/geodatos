@@ -1,0 +1,113 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "sergeotecmin.Geologia",
+  "title": "Geologia",
+  "description": "Mapa geológico de Bolivia 2000",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/sergeotecmin.Geologia/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2489821,
+      "hash": "sha256:5ec7f1392fd9df57bd5951fafea918d4edbd9d31a71af95b06c11d3478c18956",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Geologia.1547"
+          },
+          {
+            "name": "PROVINCIAS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Qv1"
+          },
+          {
+            "name": "SIMBOLO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Qv"
+          },
+          {
+            "name": "PROV_FISIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Cordillera Occidental, Altiplano y Cordillerra Oriental",
+            "categories": [
+              "Cordillera Occidental, Altiplano y Cordillerra Oriental",
+              "CratÃ³n de GuaporÃ©",
+              "Faja Subandina",
+              "Sin dato",
+              "Llanura Chaco-Beniana"
+            ]
+          },
+          {
+            "name": "ERA_GEOLO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Cuaternario",
+            "categories": [
+              "Mesoproterozoico",
+              "NeÃ³geno",
+              "Cuaternario",
+              "CretÃ¡cico",
+              "SilÃ­rico",
+              "DevÃ³nico",
+              "CarbonÃ­fero",
+              "JurÃ¡sico - CretÃ¡cico",
+              "Paleoproterozoico",
+              "PaleÃ³geno - NeÃ³geno",
+              "Neoproterozoico",
+              "TriÃ¡sico",
+              "OrdovÃ­cico",
+              "PrÃ­mico",
+              "Sin dato",
+              "PaleÃ³geno",
+              "CÃ¡mbrico",
+              "Cuaternario - NeÃ³geno",
+              "TriÃ¡sico - JurÃ¡sico",
+              "Proterozoico",
+              "Proterozoico - CÃ¡mbrico",
+              "JurÃ¡sico",
+              "Proterozoico inferior",
+              "PrÃ­mico - TriÃ¡sico"
+            ]
+          },
+          {
+            "name": "DESCRIP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Coladas de lava, depÃ³sitos piroclÃ¡sticos, estrato-volcanes y domos (intermedias a Ã¡cidas)"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 60."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
