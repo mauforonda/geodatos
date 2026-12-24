@@ -1,0 +1,86 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.aptitud_geologica",
+  "title": "Mapa de aptitud geológica del Municipio de La Paz, 2013",
+  "description": "muestra información espacial sobre las características de aptitud geológica, en donde se identifica las condiciones favorables y desfavorables en cuanto a la susceptibilidad en términos geológicos que tiene el municipio de La Paz. Elaborado por el Gobierno Autónomo Municipal de La Paz, en el año 2013.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.aptitud_geologica/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 748336,
+      "hash": "sha256:e194b03e8243b98d27e100abeced1acd2674a16afc29e50b2f8566d0e3c6ebdb",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "aptitud_geologica.106"
+          },
+          {
+            "name": "objectid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 1307
+            }
+          },
+          {
+            "name": "intensid_1",
+            "type": "string",
+            "example": "ZONA DE ACTIVIDAD SISMICA FUERTE",
+            "categories": [
+              "CONDICIONES DESFAVORABLES, SUCEPTIBLES DE REHABILITARSE",
+              "CARACTERISTICAS GEOLOGICAS MEDIAS",
+              "NINGUN ARREGLO POSIBLE EN ESTE MOMENTO",
+              "HIDROLOGIA",
+              "APTO PARA CUALQUIER TIPO DE CONSTRUCCION",
+              "HIDROLOGIA AGUA SUBTERRANEA SUBFLORANTE",
+              "CONDICIONES DESFAVORABLES, SUCEPTIBLES DE REHABILITARSE RELLENOS",
+              "ZONA DE ACTIVIDAD SISMICA FUERTE",
+              "HIDROLOGIA  LAGUNA"
+            ]
+          },
+          {
+            "name": "shape_leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 5.28367305791,
+              "maximum": 178342.278285
+            }
+          },
+          {
+            "name": "shape_area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.91427563995,
+              "maximum": 29370482.1644
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 6."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

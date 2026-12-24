@@ -1,0 +1,168 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "onu.ST20180210_FloodExtent_Cochabamba",
+  "title": "Agua detectada a través de satélite en el Departamento de Cochabamba 2018",
+  "description": "Identifica el agua estancada detectada por satélite sobre el departamento de Cochabamba en Bolivia, a partir del 10 de febrero de 2018, luego de las fuertes lluvias que causaron graves inundaciones en la zona. El análisis se realizó utilizando imágenes de Sentinel -1b y Radarsat-2 a los días 9, 10 y 12 de febrero de 2018, respectivamente.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/onu.ST20180210_FloodExtent_Cochabamba/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 520471,
+      "hash": "sha256:0dfafdbc6ea4e046777eb871a65172cfafa18d052200973b48b12e30d403781a",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "ST20180210_FloodExtent_Cochabamba.2165"
+          },
+          {
+            "name": "Water_Clas",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Satellite Detected Water / Possible Saturated Soil",
+            "categories": [
+              "Satellite Detected Water / Possible Saturated Soil"
+            ]
+          },
+          {
+            "name": "Sensor_ID",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Sentinel-1",
+            "categories": [
+              "Sentinel-1"
+            ]
+          },
+          {
+            "name": "Sensor_Dat",
+            "type": "datetime",
+            "constraints": {
+              "required": true,
+              "minimum": "2018-02-10T00:00:00+00:00",
+              "maximum": "2018-02-10T00:00:00+00:00"
+            }
+          },
+          {
+            "name": "Confidence",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Medium",
+            "categories": [
+              "Medium"
+            ]
+          },
+          {
+            "name": "Field_Vali",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Not yet field validated",
+            "categories": [
+              "Not yet field validated"
+            ]
+          },
+          {
+            "name": "Water_Stat",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "New Water / Water Increase",
+            "categories": [
+              "New Water / Water Increase"
+            ]
+          },
+          {
+            "name": "Notes",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              ""
+            ]
+          },
+          {
+            "name": "Area_m2",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 521.186452676,
+              "maximum": 8567406.22198
+            }
+          },
+          {
+            "name": "Area_ha",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.0521186452676,
+              "maximum": 856.740622198
+            }
+          },
+          {
+            "name": "SenorID_ol",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              ""
+            ]
+          },
+          {
+            "name": "StaffID",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "CJ",
+            "categories": [
+              "CJ"
+            ]
+          },
+          {
+            "name": "EventCode",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "FL20180209BOL",
+            "categories": [
+              "FL20180209BOL"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
