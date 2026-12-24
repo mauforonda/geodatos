@@ -1,0 +1,134 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_abt.PDM",
+  "title": "Planes de Desmonte 2012",
+  "description": "Supervisados por la Autoridad de Fiscalización y Control Social de Bosques y Tierra (ABT), actualizado hasta junio de 2012.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_abt.PDM/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1223580,
+      "hash": "sha256:43d491a3241a3104c8ff326e332fd46ccf09e66be41409f68e30fe38e4997b1c",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "PDM.6469"
+          },
+          {
+            "name": "CODIGO_APR",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "RO-OLTA-PDMp-122-2003"
+          },
+          {
+            "name": "FECHA",
+            "type": "datetime",
+            "constraints": {
+              "minimum": "2002-02-22T00:00:00+00:00",
+              "maximum": "2011-12-30T00:00:00+00:00"
+            }
+          },
+          {
+            "name": "SUP_PDM",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 249309.0
+            }
+          },
+          {
+            "name": "UOBT",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "OLTA"
+          },
+          {
+            "name": "GESTION",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "2003",
+            "categories": [
+              "2011",
+              "2010",
+              "2009",
+              "2006",
+              "2003",
+              "0",
+              "",
+              "2004",
+              "2007",
+              "2005",
+              "2008",
+              "2002"
+            ]
+          },
+          {
+            "name": "ZONA",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 19,
+              "maximum": 21
+            }
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "TARIJA",
+            "categories": [
+              "SANTA CRUZ",
+              "LA PAZ",
+              "",
+              "BENI",
+              "TARIJA",
+              "COCHABAMBA",
+              "PANDO",
+              "CHUQUISACA",
+              "Cochabamba",
+              "La Paz",
+              "PALOS BLANCOS",
+              "POTOSI"
+            ]
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "PADCAYA"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 36."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

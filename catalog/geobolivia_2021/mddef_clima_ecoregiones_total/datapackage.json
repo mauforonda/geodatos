@@ -1,0 +1,67 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mddef.Clima_Ecoregiones_Total",
+  "title": "Ecorregiones Pronóstico del Tiempo, Bolivia 2020",
+  "description": "Muestra las coberturas de las ecorregiones para ser aplicado para el pronóstico del tiempo en el territorio nacional, estas son: Altiplano, Cordillera, Valles, Chaco, Chiquitania, Yungas, Subandino, Norte Integrado, información obtenida del Viceministerio de Defensa Civil a septiembre del 2020.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mddef.Clima_Ecoregiones_Total/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1657283,
+      "hash": "sha256:bd57a26852f95cec1a7f852a264ce5619094317a129c746d9a060f57a72b489d",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Clima_Ecoregiones_Total.10"
+          },
+          {
+            "name": "PISO_CLIMA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "POTOSI",
+            "categories": [
+              "",
+              "SANTA CRUZ",
+              "CHUQUISACA",
+              "COCHABAMBA",
+              "TARIJA",
+              "LA PAZ",
+              "ORURO",
+              "PANDO",
+              "POTOSI"
+            ]
+          },
+          {
+            "name": "PISO_CLI_1",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ALTIPLANO"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 8."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

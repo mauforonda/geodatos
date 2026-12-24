@@ -1,0 +1,122 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ine.Municipios1996",
+  "title": "Limites Municipales 1996",
+  "description": "311 Municipios - Publicado por la Universidad de Texas",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ine.Municipios1996/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1540837,
+      "hash": "sha256:c716fd943316e05ece0317b79233d18f9a483e9d203a7c796eb3ac78e50a6d27",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Municipios1996.271"
+          },
+          {
+            "name": "COD_DEP",
+            "type": "number",
+            "constraints": {
+              "minimum": 1.0,
+              "maximum": 9.0
+            }
+          },
+          {
+            "name": "COD_MUN",
+            "type": "number",
+            "constraints": {
+              "minimum": 1.0,
+              "maximum": 8.0
+            }
+          },
+          {
+            "name": "COD__INE",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 807030
+            }
+          },
+          {
+            "name": "NOM_DEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosi",
+            "categories": [
+              "La Paz",
+              "Santa Cruz",
+              "Cochabamba",
+              "Potosi",
+              "Oruro",
+              "Chuquisaca",
+              "Beni",
+              "Pando",
+              "Tarija",
+              ""
+            ]
+          },
+          {
+            "name": "NOM_PROVIN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Daniel Campos"
+          },
+          {
+            "name": "CAT_SEC",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "PRIMERA",
+            "categories": [
+              "PRIMERA",
+              "SEGUNDA",
+              "TERCERA",
+              "CUARTA",
+              "QUINTA",
+              "CAPITAL",
+              "SEXTA",
+              "SEPTIMA",
+              "",
+              "OCTAVA"
+            ]
+          },
+          {
+            "name": "NOM_MUNIC",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
