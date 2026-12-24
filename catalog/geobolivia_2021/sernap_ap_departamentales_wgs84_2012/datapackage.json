@@ -1,0 +1,133 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "sernap.ap_departamentales_wgs84_2012",
+  "title": "Areas Protegidas Departamentales 2012",
+  "description": "Áreas protegidas departamentales, declaradas bajo protección de gobiernos departamentales por norma. (actualizada hasta 2012)",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/sernap.ap_departamentales_wgs84_2012/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 123903,
+      "hash": "sha256:e1bb28cb06619412bfd54d72fad22b5fa1149f1dc0e332a2cffc67a614494800",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "ap_departamentales_wgs84_2012.9"
+          },
+          {
+            "name": "DPTO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosi",
+            "categories": [
+              "Santa Cruz",
+              "Beni",
+              "La Paz",
+              "Potosi",
+              "Oruro",
+              "Tarija",
+              "Cochabamba",
+              "Pando"
+            ]
+          },
+          {
+            "name": "CATEGORIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Reserva Fiscal"
+          },
+          {
+            "name": "BASE_LEGAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "DS 2006 s/n del 20/06/1940"
+          },
+          {
+            "name": "SOURCETHM",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Aps_departamenta",
+            "categories": [
+              "Aps_departamenta",
+              "",
+              "Aps_regionales.s"
+            ]
+          },
+          {
+            "name": "CODIGO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "D-01"
+          },
+          {
+            "name": "FECHA",
+            "type": "datetime",
+            "constraints": {
+              "required": true,
+              "minimum": "1899-12-30T00:00:00+00:00",
+              "maximum": "2007-03-13T00:00:00+00:00"
+            }
+          },
+          {
+            "name": "LIMITES",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "SI",
+            "categories": [
+              "SI",
+              "NO"
+            ]
+          },
+          {
+            "name": "AREA_HA",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Cerro Tapilla"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
