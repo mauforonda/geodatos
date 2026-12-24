@@ -1,0 +1,130 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdpdd.cobertura_servicios_basicos_censo2012",
+  "title": "Indicador Municipal Cobertura de Servicio Básico: Agua, 2012",
+  "description": "Muestra el indicador de Agua por municipio, elaborado en base a los datos del Censo 2012 por GeoBolivia, con datos del Instituto Nacional de Estadística.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdpdd.cobertura_servicios_basicos_censo2012/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4035724,
+      "hash": "sha256:eb1c09fd54fa12de02b484a0688ad846f0a11e210e199cf0cc387f7d36614239",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 338
+            }
+          },
+          {
+            "name": "c_ut",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "051401"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "La Paz",
+              "Santa Cruz",
+              "Cochabamba",
+              "Potosí",
+              "Oruro",
+              "Chuquisaca",
+              "Beni",
+              "Pando",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Daniel Campos"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "Pob_reside",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 507,
+              "maximum": 1421286
+            }
+          },
+          {
+            "name": "Cob_agua",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 1.5,
+              "maximum": 99.2
+            }
+          },
+          {
+            "name": "Sane_Basic",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 1.5,
+              "maximum": 91.0
+            }
+          },
+          {
+            "name": "E_Electric",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 14.7,
+              "maximum": 99.4
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 6."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

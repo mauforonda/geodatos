@@ -1,0 +1,176 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdpdd.indicadores_poblacion_censo2012",
+  "title": "Indicador Municipal Población: Tasa Anual Crecimiento Intercensal 2001-2012, Bolivia",
+  "description": "Muestra la Tasa Anual de Crecimiento Intercensal 2001-2012 por municipio, elaborado en base a los datos del Censo 2012 del Instituto Nacional de Estadística  por GeoBolivia.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdpdd.indicadores_poblacion_censo2012/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4040526,
+      "hash": "sha256:4c74fd2f951593a35f8684b1ca30d22e28706a493897b0762c8d7edea53a1709",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 338
+            }
+          },
+          {
+            "name": "c_ut",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "051401"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "La Paz",
+              "Santa Cruz",
+              "Cochabamba",
+              "Potosí",
+              "Oruro",
+              "Chuquisaca",
+              "Beni",
+              "Pando",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Daniel Campos"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "pob_T_2001",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 221,
+              "maximum": 1131778
+            }
+          },
+          {
+            "name": "Hombre2001",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 123,
+              "maximum": 552605
+            }
+          },
+          {
+            "name": "Mujer2001",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 98,
+              "maximum": 579173
+            }
+          },
+          {
+            "name": "pob_T_2012",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 509,
+              "maximum": 1454539
+            }
+          },
+          {
+            "name": "Hombre2012",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 254,
+              "maximum": 721661
+            }
+          },
+          {
+            "name": "Mujer2012",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 248,
+              "maximum": 732878
+            }
+          },
+          {
+            "name": "TasaMigrac",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -28.7,
+              "maximum": 49.4
+            }
+          },
+          {
+            "name": "TasaCensal",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -4.4,
+              "maximum": 14.2
+            }
+          },
+          {
+            "name": "Ind_Mascul",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 86.4,
+              "maximum": 190.7
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 6."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
