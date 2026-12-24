@@ -1,0 +1,110 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Vuln_ambiental_Totora",
+  "title": "Mapa de Vulnerabilidad de Cobertura Vegetal - Municipio de Totora, 2012",
+  "description": "Cartografía de vulnerabilidad en el ámbito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Vuln_ambiental_Totora/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 63075,
+      "hash": "sha256:73a39a7bb72d9b19932787ceedf337e01dd4556f1954fa59470337563984806f",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Vuln_ambiental_Totora.22"
+          },
+          {
+            "name": "VEGETACION",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "144"
+          },
+          {
+            "name": "CLASE1",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "p10a+p10a'+p27r",
+            "categories": [
+              "p17a'+p13f",
+              "p17g+p17a",
+              "p12+p14+p19",
+              "p13a",
+              "p13a+p14",
+              "p13a+p14+p15e",
+              "",
+              "p12a+(p11a)+p14",
+              "p2+p19+p14",
+              "p10a+(p11a)+p14",
+              "p10a+p10a'+p27r",
+              "p12",
+              "p14",
+              "p14+p15e",
+              "p14b+p15e",
+              "p14b+p15e+p15b+p14cs",
+              "p15e",
+              "p17a'+p17f",
+              "p17a+p19+p14"
+            ]
+          },
+          {
+            "name": "NOM_DEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Oruro",
+            "categories": [
+              "Oruro",
+              "La Paz"
+            ]
+          },
+          {
+            "name": "DESCRIP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "p10a+p10a'+p27r; p10a= Pajonal subnival de la Puna Xeroftica noroccidental: Deyeuxietum crispo-deser"
+          },
+          {
+            "name": "VULN_AMBIE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Alta",
+            "categories": [
+              "Alta",
+              "Media"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
