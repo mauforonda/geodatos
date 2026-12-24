@@ -1,0 +1,140 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mddef.Municipios_Afectados_MDef_07022019",
+  "title": "Población Afectada por Municipios a Causa de Lluvias al 07 de febrero 2019, Bolivia",
+  "description": "Muestra la población afectada y damnificada en 29 municipios de 8 departamentos, afectados por fuertes lluvias en el país, haciendo un total de: 5.659 familias afectadas, 2.030 familias damnificadas, 2.349 hectáreas de cultivos perdidos, 59 viviendas destruidas, 19 personas fallecidas y 11 personas desaparecidas, reportados hasta el 07 de febrero del presente año. Información obtenida del reporte diario nacional de alerta de riesgos y afectación SINAGER-SAT Nº 19 del Viceministerio de Defensa Civil, a 07 de febrero del 2019.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mddef.Municipios_Afectados_MDef_07022019/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 736041,
+      "hash": "sha256:db3c5f803088591aa5f1e20a5a1f18013040216d0b01ff3403ed745e2f889a68",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 28
+            }
+          },
+          {
+            "name": "COD_UT",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "050801"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "Chuquisaca",
+              "Cochabamba",
+              "Beni",
+              "Santa Cruz",
+              "Potosí",
+              "Tarija",
+              "La Paz",
+              "Oruro"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Sur Chichas"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Tupiza"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Tupiza"
+          },
+          {
+            "name": "FAM_AFECTA",
+            "type": "number",
+            "constraints": {
+              "minimum": 1.0,
+              "maximum": 1263.0
+            }
+          },
+          {
+            "name": "FAM_DAMNIF",
+            "type": "number",
+            "constraints": {
+              "minimum": 285.0,
+              "maximum": 713.0
+            }
+          },
+          {
+            "name": "HAS_CPERDI",
+            "type": "number",
+            "constraints": {
+              "minimum": 14.0,
+              "maximum": 555.0
+            }
+          },
+          {
+            "name": "VIV_DESTRU",
+            "type": "number",
+            "constraints": {
+              "minimum": 1.0,
+              "maximum": 50.0
+            }
+          },
+          {
+            "name": "FALLECIDOS",
+            "type": "number",
+            "constraints": {
+              "minimum": 1.0,
+              "maximum": 15.0
+            }
+          },
+          {
+            "name": "DESAPARECI",
+            "type": "number",
+            "constraints": {
+              "minimum": 1.0,
+              "maximum": 10.0
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
