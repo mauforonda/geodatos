@@ -1,0 +1,65 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ird.BRGM",
+  "title": "Riesgo",
+  "description": "Riesgo en las ciudades de La Paz y El Alto",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ird.BRGM/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 496013,
+      "hash": "sha256:d0a6e982d750463b46b8e7a0531f2b9b49912ee332c32bdcc5e4007c66aab971",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "example": "BRGM.3"
+          },
+          {
+            "name": "Id_1",
+            "type": "integer",
+            "constraints": {
+              "minimum": 159,
+              "maximum": 757
+            }
+          },
+          {
+            "name": "BRGM",
+            "type": "string",
+            "example": "Sin Riesgo"
+          },
+          {
+            "name": "Area_Km",
+            "type": "number",
+            "constraints": {
+              "minimum": 0.0171198076077,
+              "maximum": 0.107085921832
+            }
+          },
+          {
+            "name": "Poblacion",
+            "type": "integer",
+            "constraints": {
+              "minimum": 150909,
+              "maximum": 339498
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 3."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

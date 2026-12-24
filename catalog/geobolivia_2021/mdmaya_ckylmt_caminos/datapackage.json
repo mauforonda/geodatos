@@ -1,0 +1,120 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdmaya.CKyLMT_caminos",
+  "title": "Cuenca Katari y Lago Menor del Titicaca - Caminos, Bolivia",
+  "description": "Muestra los caminos en el área de intervención de la Cuenca, información actualizada en base a imágenes Bing Maps del año 2016. Dato del Viceministerio de Recursos Hídricos y Riego a julio del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdmaya.CKyLMT_caminos/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 568992,
+      "hash": "sha256:1de422e4ee2a6a104fc2c26fac04ea547f22ef57ae80c62747d6c8e3d3b8393e",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CKyLMT_caminos.396"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 812
+            }
+          },
+          {
+            "name": "CODIGO_UGC",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "UGCK001",
+            "categories": [
+              "UGCK001"
+            ]
+          },
+          {
+            "name": "LONGITUD_m",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.109103712132,
+              "maximum": 74638.8020348
+            }
+          },
+          {
+            "name": "SHAPE_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.109103712132,
+              "maximum": 74638.8020348
+            }
+          },
+          {
+            "name": "TIPO_RUTA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Terrestre",
+            "categories": [
+              "Terrestre"
+            ]
+          },
+          {
+            "name": "TIPO_VIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Tierra (transitable todo el año)",
+            "categories": [
+              "Tierra (transitable todo el año)",
+              "Asfaltado una via",
+              "Asfaltado doble via",
+              "Tierra (transitable en buen tiempo o sec",
+              "Puente"
+            ]
+          },
+          {
+            "name": "CLASE_VIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Secundaria",
+            "categories": [
+              "Secundaria",
+              "Primaria",
+              "Terciaria"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

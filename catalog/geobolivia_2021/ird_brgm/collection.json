@@ -1,0 +1,168 @@
+{
+  "type": "Collection",
+  "id": "geobolivia_ird.BRGM",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Riesgo",
+  "description": "Riesgo en las ciudades de La Paz y El Alto",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -68.228247,
+          -16.670882,
+          -68.02474,
+          -16.445395
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/geobolivia_ird.BRGM"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 3,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "Id_1",
+      "type": "int32"
+    },
+    {
+      "name": "BRGM",
+      "type": "string"
+    },
+    {
+      "name": "Area_Km",
+      "type": "double"
+    },
+    {
+      "name": "Poblacion",
+      "type": "int32"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 3."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "MultiPolygon"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/geobolivia_ird.BRGM/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 496013,
+      "file:checksum": "1220d0a6e982d750463b46b8e7a0531f2b9b49912ee332c32bdcc5e4007c66aab971"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geobolivia_ird.BRGM/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 402025,
+      "file:checksum": "1220088b5ba32f0bb4e254ca4e6be13ccda6943a43f0aa9a20b482a1fe270565bdfd"
+    }
+  },
+  "pmtiles:min_zoom": 12,
+  "pmtiles:max_zoom": 14,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -68.1264935,
+    -16.5581384,
+    13
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "BRGM",
+      "tipo": "string",
+      "categorias": [
+        "NingunArreglo",
+        "Riesgo Natural",
+        "Sin Riesgo"
+      ]
+    },
+    {
+      "nombre": "Poblacion",
+      "tipo": "number",
+      "minimo": 150909.0,
+      "maximo": 339498.0
+    },
+    {
+      "nombre": "Area_Km",
+      "tipo": "number",
+      "minimo": 0.0171198076077,
+      "maximo": 0.107085921832
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geobolivia_ird.BRGM/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}
