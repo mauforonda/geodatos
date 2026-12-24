@@ -1,0 +1,124 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "sernap.APs_municipales",
+  "title": "Areas Protegidas Municipales 2002",
+  "description": "Áreas protegidas a nivel municipal, declaradas bajo protección mediante Ordenanza Municipal. (actualizado a 2002)",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/sernap.APs_municipales/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 83073,
+      "hash": "sha256:258073034ef8a6f71c9dfff7f08205b3322572a02d7a7c2e82b31df754c94bb3",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "APs_municipales.5"
+          },
+          {
+            "name": "OBJECTID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 2,
+              "maximum": 257
+            }
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "JardĂ­n de CactĂˇceas de Bolivia"
+          },
+          {
+            "name": "JURISDICC",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Municipal",
+            "categories": [
+              "Municipal",
+              "Municpial"
+            ]
+          },
+          {
+            "name": "CATEGORIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "Area de proteccion de cuencas",
+              "Parque Municipal",
+              "Area de protegida",
+              "Parque municipal"
+            ]
+          },
+          {
+            "name": "BASE_LEGAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "OM 06/2005"
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.06928175484,
+              "maximum": 3.90603633828
+            }
+          },
+          {
+            "name": "Shape_Area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.00016496384,
+              "maximum": 0.49857501477
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 3."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

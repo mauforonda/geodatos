@@ -1,0 +1,93 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_entel.locadidades_2g",
+  "title": "Localidades principales con servicios 2G",
+  "description": "Localidades objetivo principales, con servicios de telefonia movil 2G (GSM)",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_entel.locadidades_2g/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 57832,
+      "hash": "sha256:82cca634c1a4b43c2b0021805d2178155ee697e5e9671ae32b476b4e993ff0b2",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "locadidades_2g.627"
+          },
+          {
+            "name": "Departamen",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potos�",
+            "categories": [
+              "Santa Cruz",
+              "La Paz",
+              "Cochabamba",
+              "Chuquisaca",
+              "Oruro",
+              "Potos�",
+              "Tarija",
+              "Beni",
+              "Pando"
+            ]
+          },
+          {
+            "name": "Provincia",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Daniel Campos"
+          },
+          {
+            "name": "Localidad",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "LLICA"
+          },
+          {
+            "name": "Longitud",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -69.509524,
+              "maximum": -57.716405
+            }
+          },
+          {
+            "name": "Latitud",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.732425,
+              "maximum": -10.058107
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
