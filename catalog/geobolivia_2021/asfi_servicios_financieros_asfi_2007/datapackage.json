@@ -1,0 +1,114 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "asfi.Servicios_Financieros_ASFI_2007",
+  "title": "Cobertura de Servicios Financieros por Municipio a Diciembre 2007. Bolivia",
+  "description": "Muestra la cobertura de servicios financieros por municipio en el territorio nacional hasta diciembre del 2007, donde se observa 79 municipios con cobertura financiera y 260 con nula cobertura financiera. La cobertura alcanzaba al 25%. Información obtenida de la Autoridad de Supervisión del Sistema Financiero (ASFI) al 16 de septiembre del 2019.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/asfi.Servicios_Financieros_ASFI_2007/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4356879,
+      "hash": "sha256:0fd3d9ea7efde6b88d28cb7425f22c3626cc81d6452430ca28b7af2381f8c879",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Servicios_Financieros_ASFI_2007.82"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 344
+            }
+          },
+          {
+            "name": "COD_INE",
+            "type": "number",
+            "constraints": {
+              "minimum": 10101.0,
+              "maximum": 90503.0
+            }
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "La Paz",
+              "Santa Cruz",
+              "Cochabamba",
+              "Potosí",
+              "Oruro",
+              "Chuquisaca",
+              "Beni",
+              "Pando",
+              "Tarija",
+              ""
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Daniel Campos"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "CLASIFICAC",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Nula Cobertura Financiera",
+            "categories": [
+              "Nula Cobertura Financiera",
+              "Con Cobertura Financiera"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 4."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdpdd.GranPaisaje",
+  "title": "Gran Paisaje Fisiografico",
+  "description": "Unidad de Administracion Territorial - Mapa Fisiografico del año 2002",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdpdd.GranPaisaje/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4484369,
+      "hash": "sha256:46bf94e91ccffe2170aefb04d07c6f3586c812795c91551e74d552cdbd143bbb",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "GranPaisaje.40"
+          },
+          {
+            "name": "GPAISAJE",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Vl"
+          },
+          {
+            "name": "COUNT",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 9
+            }
+          },
+          {
+            "name": "PROVFISDES",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Cordillera Occidental",
+            "categories": [
+              "Altiplano",
+              "Cordillera Occidental",
+              "Cordillera Oriental",
+              "Escudo Precambrico",
+              "Llanura Chaco-Beniana (H)",
+              "Subandino",
+              "Llanura Chacho-Beniana (B)",
+              "Llanura Chaco-Beniana (O)",
+              "Cuerpo de Agua",
+              "Nevados",
+              "Salar",
+              "Urbano"
+            ]
+          },
+          {
+            "name": "GPAIS_DES",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "LLanuras",
+            "categories": [
+              "Colinas",
+              "Llanuras",
+              "Piedemontes",
+              "Planicies",
+              "Serranias",
+              "Montañas",
+              "",
+              "Cuerpo de agua",
+              "LLanuras",
+              "Nevados",
+              "Urbano"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 13."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
