@@ -1,0 +1,89 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "oep.Oficialias_Oficiales_Depto_Oep2017",
+  "title": "Cantidad de Oficialías y Oficiales de Registro Civil por Departamento, Bolivia 2017",
+  "description": "Muestra la cantidad de oficialías y oficiales de registro civil en los 9 departamentos, la cantidad total de Oficialías de Registro es 1.105 y la cantidad de Oficiales de Registro Civil es 1.208. De los 339 municipios del país solo 276 tienen Oficiales de Registro Civil (ORC) y 63 sin ORC. Información obtenida de la rendición de cuentas del Órgano Electoral Plurinacional en base a los reportes de la unidad de inspectoría general del SERECI Nacional, a octubre de 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/oep.Oficialias_Oficiales_Depto_Oep2017/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1132700,
+      "hash": "sha256:0cda1caa3ef9b34d1954566f19c413ff18a9b8aca72cac340c377fa63904805e",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 8
+            }
+          },
+          {
+            "name": "COD_UT",
+            "type": "string",
+            "example": "05"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "example": "Potosí"
+          },
+          {
+            "name": "MUNICIPIOS",
+            "type": "integer",
+            "constraints": {
+              "minimum": 11,
+              "maximum": 87
+            }
+          },
+          {
+            "name": "MU_SIN_ORC",
+            "type": "integer",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "MU_CON_ORC",
+            "type": "integer",
+            "constraints": {
+              "minimum": 4,
+              "maximum": 67
+            }
+          },
+          {
+            "name": "OFICIALIAS",
+            "type": "integer",
+            "constraints": {
+              "minimum": 5,
+              "maximum": 256
+            }
+          },
+          {
+            "name": "OFICIALES",
+            "type": "integer",
+            "constraints": {
+              "minimum": 5,
+              "maximum": 268
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
