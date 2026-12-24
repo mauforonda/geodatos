@@ -1,0 +1,166 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mddef.Riesgo_pozos",
+  "title": "Riesgo de Sequía Pozos de Agua, Bolivia 2020",
+  "description": "muestra los municipios que tienen riesgo alto y medio de sequía con pozos de agua en el territorio nacional. Información obtenida del Viceministerio de Defensa Civil de fecha 30 de agosto del 2020.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mddef.Riesgo_pozos/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1328466,
+      "hash": "sha256:a7c636d43ef35a7f872cece2d8b92ae37165313e709c0bff46337924a1fad5b3",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Riesgo_pozos.44"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "POTOSI",
+            "categories": [
+              "BENI",
+              "SANTA CRUZ",
+              "LA PAZ",
+              "COCHABAMBA",
+              "POTOSI",
+              "CHUQUISACA",
+              "ORURO",
+              "TARIJA"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Nor Lipez"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Colcha \"K\""
+          },
+          {
+            "name": "COD_UT",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 10702,
+              "maximum": 80803
+            }
+          },
+          {
+            "name": "Juris",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Dptal. Potosi",
+            "categories": [
+              "Dptal. Beni",
+              "Reg. Camiri",
+              "Dptal. La Paz",
+              "Dptal. Cochabamba",
+              "Dptal. Potosi",
+              "Dptal. Oruro",
+              "Dptal. Santa Cruz",
+              "Reg. Chiquitanía",
+              "Dptal. Chuquisaca",
+              "Reg. Riberalta",
+              "Dptal. Tarija",
+              "Reg. Rurrenabaque"
+            ]
+          },
+          {
+            "name": "ries_seq_1",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Medio",
+            "categories": [
+              "Medio",
+              "Alto"
+            ]
+          },
+          {
+            "name": "riessequ_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 14
+            }
+          },
+          {
+            "name": "riessequ_2",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          {
+            "name": "riessequ_3",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 476
+            }
+          },
+          {
+            "name": "riessequ_4",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 45
+            }
+          },
+          {
+            "name": "riessequ_5",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "0",
+            "categories": [
+              "0",
+              "X"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
