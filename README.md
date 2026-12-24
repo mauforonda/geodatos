@@ -1,69 +1,80 @@
 # Datos geográficos de Bolivia
 
-Catálogo abierto de capas vectoriales de geoservidores de Bolivia, archivadas en Internet Archive como **GeoParquet 1.1** y **PMTiles**, y documentadas con **STAC 1.1.0** y **Data Package v2**.
+## Qué es
 
-- Sitio web: https://mauforonda.github.io/geodatos/
-- Catálogo STAC raíz: [`catalog/catalog.json`](catalog/catalog.json)
-- Índice tabular (CSV en git / DuckDB): [`catalog/index.csv`](catalog/index.csv) (también publicado en Parquet en `https://mauforonda.github.io/geodatos/catalog/index.parquet`)
-- Cómo se descubren, evalúan, archivan y reparan los datos: [`pipeline/README.md`](pipeline/README.md)
+Un catálogo abierto de mapas y capas vectoriales publicadas por instituciones públicas, universidades y proyectos de investigación en Bolivia. Cada día se monitorean los geoservidores del país para registrar capas nuevas o removidas, y las capas vectoriales se archivan en Internet Archive para preservarlas aunque su servidor original deje de responder.
 
-## Estructura del repositorio
+El catálogo reúne miles de capas sobre límites administrativos, población, infraestructura, uso de suelo, recursos hídricos, riesgos y medio ambiente en un solo índice. Permite descubrir qué datos existen, revisar sus columnas antes de descargarlos y consultar cualquier capa directamente desde DuckDB, un navegador STAC o el [visor web](https://mauforonda.github.io/geodatos/).
+
+El repositorio guarda el catálogo y los metadatos de cada capa. Los archivos de datos y teselas de mapa viven en Internet Archive.
+
+## Cómo usarlo
+
+### Estructura
 
 ```text
-catalog/          # El catálogo público (árbol STAC + Data Package + index.csv)
-├── catalog.json  # Catálogo STAC raíz
-├── index.csv     # Índice plano de todas las capas archivadas (amigable con git y DuckDB)
+catalog/
+├── catalog.json                  catálogo raíz para navegadores STAC
+├── index.csv                     índice tabular de todas las capas archivadas
 └── <fuente>/
-    ├── catalog.json
+    ├── catalog.json              catálogo de esa fuente
     └── <capa>/
-        ├── collection.json   # STAC 1.1.0 (extensión, columnas, GeoParquet, PMTiles)
-        ├── datapackage.json  # Data Package v2 (esquema, restricciones, categorías)
-        └── sample.json       # Muestra de atributos (usada por la web actual)
-
-pipeline/         # Infraestructura de descubrimiento, evaluación, archivado y reparación (ver pipeline/README.md)
-├── fuentes.json      # Directorio de geoservidores (con "archivar": false para excluidos)
-├── inventario.csv    # Estado único de todas las capas (descubiertas → evaluadas → archivadas)
-├── descubrir.py      # Monitoreo de servicios WMS/WFS
-├── evaluar.py        # Estimación de tamaño y validación de geometrías
-├── archivar.py       # Descarga WFS, empaquetado GeoParquet/PMTiles y subida a Archive.org
-├── normalizar.py     # Normalización retroactiva de GeoParquet y generación de PMTiles
-├── stac.py           # Reconstrucción de catalog.json y catalog/index.csv
-└── logs/             # Logs de disponibilidad y corridas
-
-web/              # Sitio estático publicado en GitHub Pages
-tests/            # Pruebas unitarias
+        ├── collection.json       metadatos espaciales, columnas y enlaces de descarga
+        ├── datapackage.json      esquema detallado: tipos, rangos, categorías y ejemplos
+        └── sample.json           una fila de atributos de ejemplo
+pipeline/                         scripts, fuentes e inventario vivo (ver pipeline/README.md)
+web/                              sitio web estático publicado en GitHub Pages (ver web/README.md)
+tests/                            pruebas automáticas
 ```
 
-## Cómo explorar el catálogo
+El índice tabular también se publica en formato Parquet en `https://mauforonda.github.io/geodatos/catalog/index.parquet`, para consultarlo por internet sin clonar el repositorio.
 
-### Con DuckDB (recomendado para búsqueda y análisis)
+### Buscar capas
+
+La forma más rápida de explorar el catálogo es consultar [catalog/index.csv](catalog/index.csv) con DuckDB. Por ejemplo, para buscar capas sobre municipios:
 
 ```sql
--- Buscar capas archivadas por tema o fuente
 SELECT fuente, titulo, n_features, geoparquet_url, pmtiles_url
-FROM 'catalog/index.csv'
+FROM read_csv('catalog/index.csv')
 WHERE titulo ILIKE '%municipio%'
 ORDER BY n_features DESC
 LIMIT 20;
+```
 
--- Consultar directamente un GeoParquet archivado por extensión espacial
+Antes de descargar una capa grande, revisa su `datapackage.json` o `collection.json` dentro de `catalog/<fuente>/<capa>/`. Ahí están las columnas, los tipos de datos, los rangos numéricos y las categorías de texto sin necesidad de bajar el archivo completo.
+
+### Leer una capa directamente
+
+Cada capa archivada está en Internet Archive en formato GeoParquet, con coordenadas en longitud y latitud y una columna `bbox` que permite leer solo el área que te interesa sin descargar todo el archivo. Por ejemplo, para consultar entidades dentro de una zona de La Paz:
+
+```sql
 INSTALL spatial; LOAD spatial;
+
 SELECT *
 FROM read_parquet('https://archive.org/download/<archive_item>/dataset.geoparquet')
 WHERE bbox.xmin <= -68.0 AND bbox.xmax >= -68.3
   AND bbox.ymin <= -16.4 AND bbox.ymax >= -16.6;
 ```
 
-### Como catálogo STAC
+También puedes abrir [catalog/catalog.json](catalog/catalog.json) con cualquier navegador compatible con STAC, o explorar y descargar capas desde la [página web](https://mauforonda.github.io/geodatos/).
 
-El punto de entrada es `catalog/catalog.json`. Cada fuente es un subcatálogo (`catalog/<fuente>/catalog.json`) y cada capa es una colección (`catalog/<fuente>/<capa>/collection.json`) con enlaces relativos y assets directos a GeoParquet (`data`), Data Package (`datapackage`) y teselas vectoriales (`pmtiles`).
+### Preguntas comunes
 
-## Desarrollo local
+**¿Dónde veo si una capa está duplicada en varias fuentes?** Usa la columna `hash` en [catalog/index.csv](catalog/index.csv). Dos filas con el mismo `hash` tienen exactamente el mismo esquema y los mismos registros, aunque provengan de servidores distintos o tengan nombres diferentes.
 
-```bash
-# Reconstruir catálogos STAC e index.csv
-python -m pipeline.stac
+**¿Por qué una capa aparece en el archivo pero ya no existe en su servidor?** El archivo es histórico: cuando una institución retira una capa o su servidor cae, la copia preservada permanece en [catalog/](catalog/) y en Internet Archive.
 
-# Construir y servir la web en http://127.0.0.1:4173
-python web/desarrollar.py
-```
+**¿Dónde veo las capas que aún no fueron archivadas (incluidas las que solo tienen imagen WMS)?** En [pipeline/inventario.csv](pipeline/inventario.csv), filtrando por la columna `estado` (`solo_wms`, `pendiente_evaluar`, `pendiente_archivar` o `manual`).
+
+## Límites y cuidados
+
+- **Fidelidad a las fuentes.** Cada capa conserva los nombres de columnas, valores y geometrías originales tal como los publica su institución, sin armonizar esquemas ni reparar geometrías.
+- **Solo capas vectoriales.** No se archivan capas raster (imágenes satelitales o mapas solo en imagen), únicamente puntos, líneas y polígonos.
+- **Sin fechas de vigencia ni licencias estandarizadas.** Los servidores de origen casi nunca las informan.
+- **Coordenadas declaradas mal en origen.** Algunos geoservidores publican coordenadas en metros pero declaran longitud y latitud. Durante el archivado se intenta inferir el sistema correcto dentro de Bolivia; un grupo pequeño donde esto no se puede determinar con certeza queda marcado como `normalizado = False` y no aparece en el árbol STAC.
+- **Capas sin teselas de mapa.** La mayoría de las capas archivadas tiene teselas vectoriales (`pmtiles_url`) para visualización rápida, pero las capas sin geometrías o demasiado grandes no las incluyen.
+- **Capas históricas en migración.** Un conjunto recuperado de un archivo anterior de GeoBolivia se está integrando gradualmente al mismo formato del catálogo; las capas pendientes siguen en [catalog/geobolivia_2021/catalogo.csv](catalog/geobolivia_2021/catalogo.csv).
+
+## Cómo se produce y actualiza
+
+El proceso automático que monitorea los geoservidores, evalúa candidatos, archiva capas y mantiene el catálogo está documentado en [pipeline/README.md](pipeline/README.md). El sitio web está documentado en [web/README.md](web/README.md).

@@ -1,85 +1,77 @@
-# Pipeline de procesamiento
+# Pipeline de datos
 
-Esta carpeta contiene la infraestructura que descubre capas en geoservidores de Bolivia, evalúa cuáles conviene preservar, las archiva en Internet Archive y actualiza el catálogo público en [`catalog/`](../catalog/).
+Esta carpeta contiene los scripts que monitorean geoservidores de Bolivia, deciden qué capas vectoriales archivar, las preservan en Internet Archive y mantienen actualizado el catálogo en [`catalog/`](../catalog/).
 
-El estado completo del proceso vive en dos archivos:
+Todo el estado del proceso vive en dos archivos:
 
-- [fuentes.json](fuentes.json): directorio de geoservidores y servicios activos (WMS y WFS).
-- [inventario.csv](inventario.csv): tabla única con una fila por capa `(geoserver, nombre)` que registra su paso por cada etapa y su `estado` actual.
+- [fuentes.json](fuentes.json): directorio de geoservidores monitoreados y qué servicios (WMS y WFS) responden en cada uno.
+- [inventario.csv](inventario.csv): tabla única con una fila por capa `(geoserver, nombre)` que registra su situación actual en la columna `estado`.
 
-## Ciclo de vida de una colección
+## Cómo fluye una colección de capas
 
-Una colección de capas pasa por cinco etapas desde que su geoservidor entra en [fuentes.json](fuentes.json) hasta que aparece en la página pública.
+Desde que se registra un geoservidor hasta que sus capas aparecen en la página pública, el proceso pasa por cinco etapas automáticas en GitHub Actions.
 
 ### 1. Alta y mantenimiento de la fuente
 
-Un geoservidor se agrega a [fuentes.json](fuentes.json) de forma manual o con [probar_candidato.py](probar_candidato.py). El script deriva el endpoint `/ows`, consulta `GetCapabilities` de WMS y WFS y guarda la entrada si algún servicio responde con capas. Para monitorear una fuente sin archivar sus capas automáticamente, se agrega `"archivar": false` en su entrada.
+Un geoservidor nuevo se agrega a [fuentes.json](fuentes.json) de forma manual o con [probar_candidato.py](probar_candidato.py), que verifica si sus servicios WMS y WFS responden con capas. Si una fuente solo se quiere monitorear sin archivar sus capas automáticamente, se agrega `"archivar": false` en su entrada.
 
-Cada sábado a las 04:00 UTC, [reparar.py](reparar.py) ([workflow](../.github/workflows/reparar_directorio.yml)) comprueba qué servicios WMS y WFS responden en cada servidor y actualiza [fuentes.json](fuentes.json).
+Cada sábado, [reparar.py](reparar.py) ([workflow](../.github/workflows/reparar_directorio.yml)) revisa las fuentes con servicios marcados como caídos y los reactiva si volvieron a responder.
 
 ### 2. Descubrimiento diario
 
-Todos los días a las 04:00 UTC, [descubrir.py](descubrir.py) ([workflow](../.github/workflows/actualizar.yml)) consulta `GetCapabilities` (WMS 1.3.0 y WFS 1.0.0) en cada fuente activa, descarta capas de ejemplo de GeoServer (`topp:`, `sf:`, `tiger:`, etc.) y enriquece títulos y descripciones con [metadatos.py](metadatos.py).
+Una vez al día, [descubrir.py](descubrir.py) ([workflow](../.github/workflows/actualizar.yml)) consulta el listado de capas de cada fuente activa, descarta capas de prueba por defecto de GeoServer y enriquece títulos y descripciones con [metadatos.py](metadatos.py).
 
-Cada corrida registra tiempos y errores en [logs/descubrir.csv](logs/descubrir.csv) y actualiza [inventario.csv](inventario.csv):
+Cada corrida registra disponibilidad y errores en [logs/descubrir.csv](logs/descubrir.csv). Si un servicio falla diez días seguidos, se deshabilita en [fuentes.json](fuentes.json) hasta que vuelva a responder. En [inventario.csv](inventario.csv):
 
-- Las capas de un servidor consultado por primera vez entran sin `fecha_encontrado`. Las capas nuevas en un servidor ya conocido reciben la fecha del día.
-- Si una capa solo expone WMS, queda en estado `solo_wms`. Si expone WFS, queda en `pendiente_evaluar`.
-- Si una capa desaparece de un servidor accesible que sigue en [fuentes.json](fuentes.json), se registra `fecha_removido` y pasa a estado `inactiva`.
+- Las capas nuevas en un servidor ya conocido reciben la fecha del día en `fecha_encontrado`. Las de un servidor consultado por primera vez entran sin esa fecha, porque no se sabe cuándo fueron publicadas.
+- Las capas que solo ofrecen imágenes quedan en estado `solo_wms`. Las vectoriales pasan a `pendiente_evaluar`.
+- Si una capa desaparece de un servidor que sí respondió, recibe `fecha_removido` y pasa a `inactiva` (salvo que ya esté archivada).
 
-### 3. Evaluación y priorización
+### 3. Evaluación
 
-A continuación de `descubrir.py`, en el mismo workflow, [evaluar.py](evaluar.py) actualiza para todas las filas las señales locales (`wfs_activo`, `bbox_area` y `fallas_wfs_90d` calculadas sobre [logs/descubrir.csv](logs/descubrir.csv)).
+A continuación, en el mismo workflow diario, [evaluar.py](evaluar.py) actualiza para todas las capas cuántas fallas recientes tuvo su servidor y el área aproximada de su extensión.
 
-Solo para las capas WFS activas, no archivadas y con `geometria_valida` pendiente, `evaluar.py` consulta el servidor: pide el conteo de entidades (`GetFeature` con `resultType=hits`) y una muestra GeoJSON en EPSG:4326. Con esa muestra estima el tamaño total (`bytes_estimados`) y verifica que las coordenadas estén dentro de un rango mundial válido.
+Solo para las capas vectoriales activas que aún no fueron archivadas ni validadas, consulta el servidor para contar sus entidades y descargar una pequeña muestra. Con esa muestra estima el tamaño total y verifica que las coordenadas sean válidas:
 
-- Si la geometría es válida, la capa pasa a `pendiente_archivar`.
-- Si no es válida, pasa a `descartada`.
+- Si las coordenadas son válidas, la capa pasa a `pendiente_archivar`.
+- Si no lo son, pasa a `descartada`.
 
 ### 4. Archivado y catalogación
 
-Cada seis horas (01:00, 07:00, 13:00 y 19:00 UTC), [archivar.py](archivar.py) ([workflow](../.github/workflows/archivar.yml)) archiva capas una por una durante una ventana máxima de cinco horas, haciendo commit tras cada dataset.
+Cada seis horas, [archivar.py](archivar.py) ([workflow](../.github/workflows/archivar.yml)) archiva capas pendientes priorizando servidores más inestables, capas con descripción, menor tamaño estimado y mayor cobertura. Si una capa supera 1 GB, queda marcada como `manual` y se omite del proceso automático.
 
-El script selecciona las capas en estado `pendiente_archivar` cuya fuente no esté excluida y que tengan menos de tres errores de archivado. Las ordena priorizando servidores con más fallas recientes (`fallas_wfs_90d`), capas con descripción, menor tamaño estimado, mayor extensión espacial, mayor número de entidades y menos errores previos. Si una capa supera 1 GB en la estimación o en la descarga real, queda marcada como `manual` y se omite en corridas automáticas.
+Para cada capa elegida, el script:
 
-Para cada capa seleccionada, `archivar.py` ejecuta estos pasos:
+1. Descarga todas las entidades por WFS en GeoJSON.
+2. Convierte los datos a GeoParquet en longitud y latitud con índice de extensión espacial ([geoparquet.py](geoparquet.py)). Si las coordenadas no coinciden con el sistema declarado por el servidor, [crs.py](crs.py) intenta inferir el sistema correcto dentro de Bolivia.
+3. Perfila las columnas, rangos, categorías y un hash de contenido para generar `datapackage.json` ([paquete_datos.py](paquete_datos.py)).
+4. Genera teselas vectoriales PMTiles para visualización rápida ([teselas.py](teselas.py)), salvo en capas sin geometrías o demasiado grandes.
+5. Compone una imagen de vista previa (`cover.png`) con [componer_mapa.py](componer_mapa.py) (o desde el GeoParquet con [componer_mapa_geojson.py](componer_mapa_geojson.py) si el servicio de mapas falla), descarga la leyenda (`legend.png`) y extrae una fila de ejemplo (`sample.json`).
+6. Sube el paquete completo a Internet Archive y guarda en [`catalog/`](../catalog/) únicamente los metadatos livianos (`collection.json`, `datapackage.json` y `sample.json`).
+7. Reconstruye los catálogos STAC y [catalog/index.csv](../catalog/index.csv) con [stac.py](stac.py), marca la capa como `archivada` en [inventario.csv](inventario.csv) y registra la corrida en [logs/archivar.csv](logs/archivar.csv).
 
-1. **Descarga WFS**: baja todas las entidades de forma paginada a `dataset.geojson`.
-2. **GeoParquet 1.1**: convierte los datos a `dataset.geoparquet` en EPSG:4326, con columna `bbox`, orden Hilbert, hasta 49.152 filas por grupo y compresión ZSTD ([geoparquet.py](geoparquet.py)). Si las coordenadas no corresponden al sistema declarado, [crs.py](crs.py) intenta inferir el CRS entre UTM 19S, 20S, 21S y Web Mercator.
-3. **Data Package v2**: [paquete_datos.py](paquete_datos.py) perfila el GeoParquet y genera `datapackage.json` con tipos de columna, restricciones, ejemplos, categorías y un hash de contenido (`hash`).
-4. **PMTiles**: [teselas.py](teselas.py) genera `dataset.pmtiles` desde el GeoParquet. Si la capa no tiene geometrías, supera 150 MB o falla el teselado, registra `omitido_tipo = pmtiles` en [inventario.csv](inventario.csv) y continúa sin bloquear el archivado.
-5. **Vistas auxiliares y STAC**: genera `cover.png` ([componer_mapa.py](componer_mapa.py), con respaldo desde el GeoParquet en [componer_mapa_geojson.py](componer_mapa_geojson.py) si WMS falla), descarga `legend.png` desde WMS si está disponible, guarda una fila de atributos en `sample.json` y construye `collection.json` (STAC 1.1.0) con [stac.py](stac.py).
-6. **Subida a Internet Archive**: publica el paquete completo en el item `geodatosbolivia_<slug_fuente>_<slug_capa>` (`dataset.geojson`, `dataset.geoparquet`, `dataset.pmtiles`, `datapackage.json`, `metadata.json`, `cover.png` y `legend.png`).
-7. **Actualización del catálogo local**: guarda solo `collection.json`, `datapackage.json` y `sample.json` en `catalog/<slug_fuente>/<slug_capa>/`. Las imágenes (`cover.png` y `legend.png`) quedan solo en Internet Archive.
-8. **Índices y estado**: [stac.py](stac.py) reconstruye el `catalog.json` de la fuente, el catálogo raíz [catalog/catalog.json](../catalog/catalog.json) y el índice tabular [catalog/index.csv](../catalog/index.csv). Por último, `archivar.py` marca la capa como `archivada` en [inventario.csv](inventario.csv) y anota la corrida en [logs/archivar.csv](logs/archivar.csv).
+#### Reparación y migración histórica
 
-#### Reparación y normalización retroactiva
+[reparar_archivo.py](reparar_archivo.py) ([workflow](../.github/workflows/reparar_archivo.yml)) corre cada seis horas en bloques controlados y guarda avances por lote. Cumple tres tareas sobre capas ya archivadas:
 
-[reparar_archivo.py](reparar_archivo.py) ([workflow](../.github/workflows/reparar_archivo.yml)) corre cada seis horas (hasta 4 horas por corrida) y guarda checkpoints por lote (cada 10 datasets o 10 minutos, además de un checkpoint final) con tres rutinas incrementales:
+- `huerfanas`: resincroniza con Internet Archive carpetas presentes en `catalog/` que no figuran como archivadas en [inventario.csv](inventario.csv).
+- `archivo`: completa en una sola descarga y una sola subida lo que le falte a una capa archivada (normalización, teselas PMTiles, vista previa `cover.png`, `sample.json` o metadatos del catálogo).
+- `geobolivia_2021`: migra las capas históricas de [catalog/geobolivia_2021/catalogo.csv](../catalog/geobolivia_2021/catalogo.csv) al mismo formato que el resto del catálogo y las incorpora a [inventario.csv](inventario.csv).
 
-- `huerfanas`: sincroniza con Internet Archive carpetas en `catalog/` que no figuran como archivadas en [inventario.csv](inventario.csv) (sin borrar carpetas automáticamente si están incompletas).
-- `archivo`: descarga una sola vez `dataset.geoparquet` para cada dataset archivado al que le falte normalización, PMTiles, `cover.png`, `sample.json` o descriptores STAC/Data Package, genera todo lo faltante y sube una sola vez a Internet Archive.
-- `geobolivia_2021`: migra las capas históricas de [`catalog/geobolivia_2021/catalogo.csv`](../catalog/geobolivia_2021/catalogo.csv) al mismo estándar (GeoParquet 1.1, PMTiles, Data Package, STAC, `cover.png` y `sample.json`) y las integra en [inventario.csv](inventario.csv).
+### 5. Publicación
 
-### 5. Publicación en la página
-
-Cada push a `master` que modifica `catalog/`, [inventario.csv](inventario.csv), [fuentes.json](fuentes.json) o `web/` (y una corrida diaria a las 00:35 UTC) dispara [publicar.yml](../.github/workflows/publicar.yml), que ejecuta [web/construir.py](../web/construir.py):
-
-- [web/generar_descubrir.py](../web/generar_descubrir.py) toma las capas activas de [inventario.csv](inventario.csv) y [fuentes.json](fuentes.json) y genera `web/dist/data/descubrir.json`.
-- [web/generar_archivar.py](../web/generar_archivar.py) toma las capas archivadas de [inventario.csv](inventario.csv), las colecciones históricas (`catalog/*/catalogo.csv`), [fuentes.json](fuentes.json) y cada `sample.json` en `catalog/` y genera `web/dist/data/archivar.json`.
-
-GitHub Actions publica `web/dist/` en GitHub Pages. La página carga `descubrir.json` y `archivar.json`, muestra las miniaturas directamente desde `archive.org/download/<item>/cover.png`, enlaza las descargas de GeoParquet y GeoJSON en Internet Archive y carga mapas interactivos mediante un proxy en Cloudflare.
+Una vez al día y en cada cambio manual a `master`, [publicar.yml](../.github/workflows/publicar.yml) ejecuta [web/construir.py](../web/construir.py), que empaqueta los índices para el visor y publica el sitio en GitHub Pages.
 
 ## Estados en `inventario.csv`
 
-La columna `estado` se calcula automáticamente en [inventario.py](inventario.py) cada vez que se guarda [inventario.csv](inventario.csv):
+La columna `estado` se recalcula en [inventario.py](inventario.py) cada vez que se guarda [inventario.csv](inventario.csv):
 
 | Estado | Significado |
 |---|---|
-| `archivada` | Preservada en Internet Archive y presente en `catalog/`. |
+| `archivada` | Preservada en Internet Archive y listada en `catalog/`. |
 | `manual` | Supera el límite automático de 1 GB; requiere archivado manual. |
-| `pendiente_archivar` | WFS activa con geometría válida y lista para archivar. |
-| `pendiente_evaluar` | WFS activa aún sin muestra ni validación de geometría. |
-| `descartada` | WFS activa con geometría inválida o con 3 o más errores de archivado. |
-| `solo_wms` | Activa únicamente como servicio WMS (no descargable como vector WFS). |
-| `inactiva` | Removida de su servidor o sin servicios activos, y no archivada. |
+| `pendiente_archivar` | Vectorial activa con geometría válida, en cola para archivarse. |
+| `pendiente_evaluar` | Vectorial activa aún sin estimación de tamaño ni validación. |
+| `descartada` | Vectorial activa con geometría inválida o con demasiados errores de archivado. |
+| `solo_wms` | Disponible solo como imagen WMS, no descargable como vector. |
+| `inactiva` | Retirada de su servidor o sin servicios activos, y no archivada. |

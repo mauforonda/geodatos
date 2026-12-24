@@ -203,9 +203,23 @@ def git(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
 
 
+def _ruta_en_indice_git(relativa: str) -> bool:
+    res = subprocess.run(
+        ["git", "ls-files", "--", relativa],
+        cwd=ROOT_DIR,
+        capture_output=True,
+        text=True,
+    )
+    return bool(res.stdout.strip())
+
+
 def guardar_checkpoint(mensaje: str, rutas: list[Path]) -> None:
     # "[skip ci]": los push con GITHUB_TOKEN ya no disparan workflows; esto cubre un push con otro token
-    relativas = list(dict.fromkeys(str(r.relative_to(ROOT_DIR)) for r in rutas))
+    relativas = []
+    for r in rutas:
+        rel = str(r.relative_to(ROOT_DIR))
+        if rel not in relativas and (r.exists() or _ruta_en_indice_git(rel)):
+            relativas.append(rel)
     if not relativas:
         return
     git("add", "-A", "--", *relativas)

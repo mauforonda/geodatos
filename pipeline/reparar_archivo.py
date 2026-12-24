@@ -490,7 +490,8 @@ def reparar_uno_geobolivia(
 
             quitar_fila_geobolivia(item)
             vieja = GEOBOLIVIA_PUBLICADOS / slug(nombre)
-            if vieja.exists():
+            vieja_existia = vieja.exists()
+            if vieja_existia:
                 shutil.rmtree(vieja, ignore_errors=True)
 
             guardados = [INVENTARIO_CSV, GEOBOLIVIA_CSV, rutas["datapackage"], rutas["sample"]]
@@ -498,7 +499,7 @@ def reparar_uno_geobolivia(
                 guardados.append(rutas["collection"])
             if fuente_path:
                 guardados.append(fuente_path)
-            if vieja.parent.exists():
+            if vieja_existia:
                 guardados.append(vieja)
             return f"ok_gb2021(norm={normalizado},pm={bool(pmtiles)})", guardados
     finally:
