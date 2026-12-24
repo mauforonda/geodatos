@@ -1,0 +1,104 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "GobDepartamento.acceso",
+  "title": "La Paz, Altiplano - Mapa de accesibilidad",
+  "description": "Zonificacion Agroecologica y Socioeconomica de la Cuenca del Altiplano del Departamento de La Paz",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/GobDepartamento.acceso/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 144038,
+      "hash": "sha256:77489d1ac9ab6b96705a7a200d9ad833271a3b8d23cb57e62737c90403598043",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "acceso.125"
+          },
+          {
+            "name": "FID_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "AREA",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 32239.31,
+              "maximum": 8351880000.0
+            }
+          },
+          {
+            "name": "PERIMETER",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 804.6814,
+              "maximum": 2811450.0
+            }
+          },
+          {
+            "name": "ACCESO_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 2,
+              "maximum": 151
+            }
+          },
+          {
+            "name": "ACCESO_ID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 150
+            }
+          },
+          {
+            "name": "DOMAIN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Muy baja (>4 horas)",
+            "categories": [
+              "Media (1-2 horas)",
+              "Baja (2-4 horas)",
+              "Muy baja (>4 horas)",
+              "Alta (0-1 hora)",
+              "Lago Titicaca"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Riesgo_sequia",
+  "title": "Mapa de Riesgo por Sequia - Municipio Achacachi",
+  "description": "Cartografia de riesgos climaticos en el ambito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Riesgo_sequia/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 136253,
+      "hash": "sha256:557aeb6f52f216b76313e1083a3fcb937c986e585aceb96d51e3ed2a9ab64fac",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Riesgo_sequia.7"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 358,
+              "maximum": 526
+            }
+          },
+          {
+            "name": "RIESGO1",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Baja. Por vulnerabilidad media y amenaza muy baja",
+            "categories": [
+              "Baja: por vulnerabilidad media y amenaza baja",
+              "Media: por vulnerabilidad alta y amenaza baja",
+              "Baja. Por vulnerabilidad media y amenaza muy baja",
+              "Baja: por vulnerabilidad alta y amenaza muy baja"
+            ]
+          },
+          {
+            "name": "ORIG_FID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 4,
+              "maximum": 8
+            }
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1323.98977273,
+              "maximum": 937951.207455
+            }
+          },
+          {
+            "name": "Shape_Le_1",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1323.98977273,
+              "maximum": 488667.273505
+            }
+          },
+          {
+            "name": "Shape_Area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 58184.2624922,
+              "maximum": 396011181.953
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
