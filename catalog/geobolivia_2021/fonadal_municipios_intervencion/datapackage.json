@@ -1,0 +1,113 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_fonadal.municipios_intervencion",
+  "title": "Municipios de Intervención PAPS II FONADIN, BOLIVIA 2018",
+  "description": "Muestra los 16 municipios de intervención del \"Programa de Apoyo a la Política Sectorial para implementar la Estrategia Nacional de Desarrollo Integral con Coca\" (PAPS II), información obtenida del Fondo Nacional de Desarrollo Integral (FONADIN).",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_fonadal.municipios_intervencion/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 380581,
+      "hash": "sha256:42dfdad6fc118bd437f8072df7b5295af28a64d26e8134777310f10ef2c2f74d",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "municipios_intervencion.1"
+          },
+          {
+            "name": "FID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 309,
+              "maximum": 477
+            }
+          },
+          {
+            "name": "CODIGO",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "021006"
+          },
+          {
+            "name": "NOM_DEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "La Paz",
+            "categories": [
+              "La Paz",
+              "Cochabamba"
+            ]
+          },
+          {
+            "name": "NOM_PROV",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Inquisivi",
+            "categories": [
+              "Sur Yungas",
+              "Carrasco",
+              "Caranavi",
+              "Inquisivi",
+              "Nor Yungas",
+              "Chapare",
+              "Tiraque"
+            ]
+          },
+          {
+            "name": "CAT_SEC",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "SEXTA",
+            "categories": [
+              "SEGUNDA",
+              "PRIMERA",
+              "TERCERA",
+              "CUARTA",
+              "QUINTA",
+              "SEXTA"
+            ]
+          },
+          {
+            "name": "NOM_MUN",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Licoma (Villa Libertad)"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

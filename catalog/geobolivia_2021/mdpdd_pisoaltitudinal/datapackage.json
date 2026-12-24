@@ -1,0 +1,57 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdpdd.PisoAltitudinal",
+  "title": "Piso Altitudinal",
+  "description": "Unidad de Administracion Territorial - Mapa Fisiografico del año 2002",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdpdd.PisoAltitudinal/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 383012,
+      "hash": "sha256:ea4023420aa4a681ff35b73b08bec7c1ae323d48db71029c2b2cb25b6de85e39",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "PisoAltitudinal.306"
+          },
+          {
+            "name": "ALTITUD",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Nival",
+            "categories": [
+              "Nival",
+              "Subalpino",
+              "Montano",
+              "Montano_bajo",
+              "Piedemonte",
+              "Premontano",
+              "Llanura"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 1."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
