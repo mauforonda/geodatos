@@ -1,0 +1,90 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdpdd.inundacion_planchaco",
+  "title": "Mapa de Inundación de la Region del Chaco",
+  "description": "Información geográfica de eventos de inundación de la mancomunidad de municipios de la región del chaco boliviano",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdpdd.inundacion_planchaco/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 186373,
+      "hash": "sha256:30fe0fe5fab087fb033bcfc7f6cc1cc01523d9dc24cbe92a321eda41770ced02",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "inundacion_planchaco.370"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 404
+            }
+          },
+          {
+            "name": "GRIDCODE",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          {
+            "name": "INUNDACION",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Alta",
+            "categories": [
+              "Alta",
+              "Muy alta",
+              "Media",
+              "Baja",
+              "Muy baja"
+            ]
+          },
+          {
+            "name": "AREA",
+            "type": "integer"
+          },
+          {
+            "name": "PERIMETER",
+            "type": "integer"
+          },
+          {
+            "name": "ACRES",
+            "type": "integer"
+          },
+          {
+            "name": "HECTARES",
+            "type": "integer"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 20."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
