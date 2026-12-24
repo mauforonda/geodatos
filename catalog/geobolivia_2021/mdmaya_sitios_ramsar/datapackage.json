@@ -1,0 +1,88 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdmaya.Sitios_Ramsar",
+  "title": "Localización Sitios Ramsar en Bolivia, 2020",
+  "description": "Muestra la localización de los sitios Ramsar que se hallan en el territorio nacional, un sitio Ramsar es un humedal designado como de importancia internacional bajo la Convención de Ramsar, dato del Ministerio de Medio Ambiente y Agua.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdmaya.Sitios_Ramsar/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 206966,
+      "hash": "sha256:abe6c28428dfddc4340347887e23d19829ac1f5a983ab4f039e0a6409763323b",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Sitios_Ramsar.4"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 13
+            }
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Los Lipez"
+          },
+          {
+            "name": "AREA_KILOM",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 465.086093021,
+              "maximum": 27998.9554006
+            }
+          },
+          {
+            "name": "PERIMETER_",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 106.062451371,
+              "maximum": 1904.22854055
+            }
+          },
+          {
+            "name": "AREA_HA",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 46508.6093021,
+              "maximum": 2799895.54006
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
