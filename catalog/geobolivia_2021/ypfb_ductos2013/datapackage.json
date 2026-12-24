@@ -1,0 +1,113 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "ypfb.Ductos2013",
+  "title": "Ductos",
+  "description": "Red de ductos destinados al transporte de gas natural e hidrocarburos líquidos. YPFB Transporte 2013",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/ypfb.Ductos2013/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2261260,
+      "hash": "sha256:8a8600eaba061ae31241913b4cf76ace5c512ee008be11e8ee12ba411918eb75",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Ductos2013.53"
+          },
+          {
+            "name": "CreatedDat",
+            "type": "datetime",
+            "constraints": {
+              "required": true,
+              "minimum": "1955-01-01T00:00:00",
+              "maximum": "2012-06-28T00:00:00"
+            }
+          },
+          {
+            "name": "BeginStati",
+            "type": "integer"
+          },
+          {
+            "name": "EndStation",
+            "type": "integer"
+          },
+          {
+            "name": "StationSer",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "OMTF"
+          },
+          {
+            "name": "LineDescri",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Oleoducto Marino Terminal Arica - Fondeadero"
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "integer"
+          },
+          {
+            "name": "Product",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Crude Oil",
+            "categories": [
+              "Natural Gas",
+              "Crude Oil",
+              "Liquid Petroleum Gas"
+            ]
+          },
+          {
+            "name": "RuleID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "RuleI_DESC",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Crude Oil",
+            "categories": [
+              "Natural Gas",
+              "Crude Oil",
+              "Liquid Petroleum Gas"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

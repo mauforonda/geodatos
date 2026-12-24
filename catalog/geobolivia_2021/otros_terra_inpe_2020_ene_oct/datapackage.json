@@ -1,0 +1,161 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "otros.TERRA_INPE_2020_ENE_OCT",
+  "title": "Focos de Calor en Bolivia Satélite TERRA, INPE 2020",
+  "description": "muestra la identificación y monitoreo de focos de calor en territorio nacional, información proporcionada por el satélite TERRA y procesada por el División de Procesamiento de Imágenes del INPE de fecha 01 de enero al 05 de octubre del 2020.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/otros.TERRA_INPE_2020_ENE_OCT/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 469068,
+      "hash": "sha256:6e653028ad8c81e499fa7b37f185883627e8a17913ac8c4a51c79b6a57c0feb1",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "TERRA_INPE_2020_ENE_OCT.13091"
+          },
+          {
+            "name": "datahora",
+            "type": "datetime",
+            "constraints": {
+              "required": true,
+              "minimum": "2020-01-01T03:10:00",
+              "maximum": "2020-10-05T15:00:00"
+            }
+          },
+          {
+            "name": "satelite",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "TERRA_M-T",
+            "categories": [
+              "TERRA_M-T",
+              "TERRA_M-M"
+            ]
+          },
+          {
+            "name": "pais",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Bolivia",
+            "categories": [
+              "Bolivia"
+            ]
+          },
+          {
+            "name": "estado",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosi",
+            "categories": [
+              "Santa Cruz",
+              "El Beni",
+              "La Paz",
+              "Chuquisaca",
+              "Pando",
+              "Tarija",
+              "Cochabamba",
+              "Potosi",
+              "Oruro"
+            ]
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Nor Lipez"
+          },
+          {
+            "name": "bioma",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              ""
+            ]
+          },
+          {
+            "name": "diasemchuv",
+            "type": "number",
+            "constraints": {
+              "minimum": 0.0,
+              "maximum": 120.0
+            }
+          },
+          {
+            "name": "precipitac",
+            "type": "number",
+            "constraints": {
+              "minimum": 0.0,
+              "maximum": 73.1
+            }
+          },
+          {
+            "name": "riscofogo",
+            "type": "number",
+            "constraints": {
+              "minimum": -999.0,
+              "maximum": 1.0
+            }
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.81,
+              "maximum": -10.17
+            }
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -69.529,
+              "maximum": -57.462
+            }
+          },
+          {
+            "name": "frp",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 1639.8
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
