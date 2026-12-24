@@ -1,0 +1,123 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "fondos.comunidades_2012",
+  "title": "Centros poblados de Bolivia - CNVP 2012",
+  "description": "Identificación de centros poblados según el Censo de Población y Vivienda 2012, información digitalizada, según servicio WMS del INE. Se incluye las centros poblados de área dispersa y área amanzanada.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/fondos.comunidades_2012/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1244270,
+      "hash": "sha256:20daaede738fa35f2d6171e9454834812b107dce63a2400b443fd0f5dbee3dbf",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "comunidades_2012.13200"
+          },
+          {
+            "name": "gid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 23949
+            }
+          },
+          {
+            "name": "OBJECTID_1",
+            "type": "number",
+            "constraints": {
+              "minimum": 0.0,
+              "maximum": 23916.0
+            }
+          },
+          {
+            "name": "nom_depto",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "POTOSI",
+            "categories": [
+              "LA PAZ",
+              "COCHABAMBA",
+              "POTOSI",
+              "SANTA CRUZ",
+              "CHUQUISACA",
+              "ORURO",
+              "BENI",
+              "TARIJA",
+              "PANDO"
+            ]
+          },
+          {
+            "name": "nombre_com",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "SECSIGUA"
+          },
+          {
+            "name": "id_unico",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "3002932727-D"
+          },
+          {
+            "name": "tipo_area",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "dis",
+            "categories": [
+              "dis",
+              "",
+              "cp",
+              "Urbano"
+            ]
+          },
+          {
+            "name": "poblacion",
+            "type": "number",
+            "constraints": {
+              "minimum": 0.0,
+              "maximum": 1435412.0
+            }
+          },
+          {
+            "name": "vivienda",
+            "type": "number",
+            "constraints": {
+              "minimum": 0.0,
+              "maximum": 390259.0
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
