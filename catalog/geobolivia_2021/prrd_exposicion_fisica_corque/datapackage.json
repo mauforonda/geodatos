@@ -1,0 +1,53 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Exposicion_fisica_Corque",
+  "title": "Mapa de Vulnerabilidad por Exposición Física del Municipio de Corque, 2012",
+  "description": "Cartografía de vulnerabilidad en el ámbito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Exposicion_fisica_Corque/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 742325,
+      "hash": "sha256:8bd5a17d7454abe53e46763e9196100f8694da587a58700af96455644c022847",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Exposicion_fisica_Corque.1730"
+          },
+          {
+            "name": "EXPO_FISIC",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Media",
+            "categories": [
+              "Media",
+              "Alta",
+              "Muy Alta"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
