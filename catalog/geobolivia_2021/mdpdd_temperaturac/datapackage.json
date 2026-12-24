@@ -1,0 +1,48 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdpdd.TemperaturaC",
+  "title": "Temperatura (C)",
+  "description": "Unidad de Administracion Territorial - Mapa Fisiografico del año 2002",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdpdd.TemperaturaC/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 175277,
+      "hash": "sha256:3f1ff326afc19be37df8d19b4c8928f2eb219c931a31f9fee3479efd4914aa5a",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "TemperaturaC.4"
+          },
+          {
+            "name": "CLASTMPF",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Menor a 7"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

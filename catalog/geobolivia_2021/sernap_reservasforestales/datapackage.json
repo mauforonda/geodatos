@@ -1,0 +1,105 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_sernap.ReservasForestales",
+  "title": "Reservas Forestales",
+  "description": "Reservas forestales a nivel nacional, declaradas bajo protección de la Superintendencia Forestal por norma.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_sernap.ReservasForestales/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 181980,
+      "hash": "sha256:c37ce4149d0129b5cf52e2a1abca5eed783fcacc5e3d93055604ac05c55c4cf2",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "ReservasForestales.16"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 23
+            }
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "CUENCA DEL RIO BOOPI"
+          },
+          {
+            "name": "TIPO_DE_DE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "RESERVA FORESTAL DE INMOVILIZACION",
+            "categories": [
+              "RESERVA FORESTAL DE INMOVILIZACION",
+              "RESERVA FORESTAL",
+              "ZONA FORESTAL DE RESERVA FISCAL",
+              "AREA CRITICA PROTEGIDA CUENCA HIDROGRAFICA",
+              "AREA DE PROTECCION DE CUENCAS HIDROGRAFICAS",
+              "RESERVA FORESTA",
+              "RESERVA FORESTAL DE PRODUCCION"
+            ]
+          },
+          {
+            "name": "ID_C",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 39
+            }
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.0791996277309,
+              "maximum": 13.4537133257
+            }
+          },
+          {
+            "name": "Shape_Area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.000268945497261,
+              "maximum": 3.30976058023
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "type": "Collection",
+  "id": "mdpdd.cuencas",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Cuencas Principales",
+  "description": "Direccion Nacional de Cuencas Hidrograficas - Plan Nacional de Manejo de Cuencas Hidrograficas en Bolivia (PLAMACH-BOL)",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -69.640125,
+          -22.902296,
+          -57.465709,
+          -9.656503
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/mdpdd.cuencas"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 3,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "AREA",
+      "type": "double"
+    },
+    {
+      "name": "PERIMETER",
+      "type": "int32"
+    },
+    {
+      "name": "BOCUNAL_",
+      "type": "int32"
+    },
+    {
+      "name": "BOCUNAL_ID",
+      "type": "int32"
+    },
+    {
+      "name": "INTERNAL",
+      "type": "string"
+    },
+    {
+      "name": "NALAREA",
+      "type": "int32"
+    },
+    {
+      "name": "NALCOD",
+      "type": "int32"
+    },
+    {
+      "name": "NAL_",
+      "type": "double"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "MultiPolygon"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/mdpdd.cuencas/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 168031,
+      "file:checksum": "122088da01b8c7245e3662125fc417190e65b2d9986b7f48463ad237b93ff9f32387"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/mdpdd.cuencas/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 72792,
+      "file:checksum": "1220d3a1a3cb0713524f5db135d9461cbc3283ba784d0274d3b05364a579a2d1495a"
+    }
+  },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 8,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.5529169,
+    -16.2793995,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "INTERNAL",
+      "tipo": "string",
+      "categorias": [
+        "Cuenca del Altiplano",
+        "Cuenca del Amazonas",
+        "Cuenca del Plata"
+      ]
+    },
+    {
+      "nombre": "AREA",
+      "tipo": "number",
+      "minimo": 149104000000.0,
+      "maximo": 716569000000.0
+    },
+    {
+      "nombre": "PERIMETER",
+      "tipo": "number",
+      "minimo": 2708190.0,
+      "maximo": 4929140.0
+    },
+    {
+      "nombre": "NALAREA",
+      "tipo": "number",
+      "minimo": 151681.0,
+      "maximo": 728953.0
+    },
+    {
+      "nombre": "NAL_",
+      "tipo": "number",
+      "minimo": 13.81,
+      "maximo": 66.35
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/mdpdd.cuencas/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}
