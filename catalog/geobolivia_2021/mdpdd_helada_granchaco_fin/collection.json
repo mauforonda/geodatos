@@ -1,0 +1,156 @@
+{
+  "type": "Collection",
+  "id": "geobolivia_mdpdd.helada_granchaco_fin",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Mapa de Heladas de la Region del Chaco",
+  "description": "Información geográfica de eventos de helada de la mancomunidad de municipios de la región del chaco boliviano",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -64.440655,
+          -22.338129,
+          -58.775032,
+          -18.008258
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/geobolivia_mdpdd.helada_granchaco_fin"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 4508,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "DN",
+      "type": "int32"
+    },
+    {
+      "name": "clas_helad",
+      "type": "string"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 55."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "MultiPolygon"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/geobolivia_mdpdd.helada_granchaco_fin/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 945365,
+      "file:checksum": "1220f90c74597fdfae61553939b5e7437f3fbdd760b41d9be97761c64ca04c17852e"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/geobolivia_mdpdd.helada_granchaco_fin/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 417252,
+      "file:checksum": "12200f639b6db16774a02a7cb1f083cde5774a60875d7b7704123d5ea3960d1609c7"
+    }
+  },
+  "pmtiles:min_zoom": 7,
+  "pmtiles:max_zoom": 9,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -61.6078435,
+    -20.1731935,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "clas_helad",
+      "tipo": "string",
+      "categorias": [
+        "Media",
+        "Baja",
+        "Alta",
+        "Muy baja",
+        "Muy alta"
+      ]
+    },
+    {
+      "nombre": "DN",
+      "tipo": "number",
+      "minimo": 1.0,
+      "maximo": 5.0
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/geobolivia_mdpdd.helada_granchaco_fin/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}
