@@ -1,0 +1,114 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mddef.Municipios_Eventos_MDef_05022019",
+  "title": "Eventos y Daños en Municipios por lluvias, 05 febrero 2019, Bolivia",
+  "description": "Muestra los eventos y daños producidos por lluvias fuertes en 21 municipios en 7 departamentos, reportados hasta la fecha 05 de febrero del presente año, los eventos son: Inundación, Deslizamientos, Riadas y Desbordes, los daños son a: Viviendas, Cultivos, Caminos e Infraestructuras. Información obtenida del reporte diario nacional de alerta de riesgos y afectación SINAGER-SAT Nº 17 del Viceministerio de Defensa Civil, a febrero del 2019.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mddef.Municipios_Eventos_MDef_05022019/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 581793,
+      "hash": "sha256:dc6d0eeb1b01e5139eee849a460067e5bce77cebbd897aec2f5c67beb61ac746",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 20
+            }
+          },
+          {
+            "name": "COD_UT",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "050104"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "La Paz",
+              "Beni",
+              "Chuquisaca",
+              "Cochabamba",
+              "Potosí",
+              "Santa Cruz",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Tomás Frías"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Urmiri"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Belén de Urmiri"
+          },
+          {
+            "name": "EVENTO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Riada",
+            "categories": [
+              "Inundación",
+              "Riada",
+              "Desborde",
+              "Deslizamiento",
+              "Riada y Deslizamiento"
+            ]
+          },
+          {
+            "name": "REPORTE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Río Belén de Urmiri afecto cultivos de haba, papa, oca, isaña, cebolla, zanahoria y lechuga. Daños e"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

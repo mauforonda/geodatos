@@ -1,0 +1,113 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "igm.BOFEDALES",
+  "title": "Bofedales del Estado Plurinacional de Bolivia, 2016",
+  "description": "Localización de bofedales a nivel nacional, 2016",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/igm.BOFEDALES/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 622809,
+      "hash": "sha256:bde82c14f67c84ff63ce289ec3f39c6471d9cb2093de0dd21c20c6c6ec9946a9",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "BOFEDALES.121"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 3,
+              "maximum": 146
+            }
+          },
+          {
+            "name": "AREA",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 68147.7940129,
+              "maximum": 35550021690.3
+            }
+          },
+          {
+            "name": "PERIMETER",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1248.86521484,
+              "maximum": 2792466.3137
+            }
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1248.86544323,
+              "maximum": 2792466.3239
+            }
+          },
+          {
+            "name": "Shape_Area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 68147.87483,
+              "maximum": 35550021839.0
+            }
+          },
+          {
+            "name": "Tipo",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "T.S.I.",
+            "categories": [
+              "T.S.I.",
+              "Bofedal"
+            ]
+          },
+          {
+            "name": "NAM",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "CURICHE",
+            "categories": [
+              "CURICHE"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
