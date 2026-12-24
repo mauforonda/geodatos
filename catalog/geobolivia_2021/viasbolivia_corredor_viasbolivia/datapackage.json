@@ -1,0 +1,99 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "ViasBolivia.Corredor_ViasBolivia",
+  "title": "Corredores Viales de Integración Bolivia, 2018",
+  "description": "Muestra los 5 corredores viales más principales que tiene Bolivia que son: Central - Sur, Este - Oeste, Norte - Sur, Oeste - Norte y Oeste - Sur, integrando los 9 departamentos y contribuyendo al crecimiento económico. Información obtenida de Vías Bolivia dato actualizado a diciembre 2016.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/ViasBolivia.Corredor_ViasBolivia/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1514059,
+      "hash": "sha256:f0ce80408360866a205312cc1f88b0ec508c4a877243aaa9e7cdea39fd08d301",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Corredor_ViasBolivia.29"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 221
+            }
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "F 5",
+            "categories": [
+              "F 1",
+              "F 4",
+              "F 9",
+              "F 10",
+              "F 3",
+              "F 11",
+              "F 2",
+              "F 16",
+              "F 13",
+              "F 14",
+              "F 8",
+              "F 12",
+              "F 20",
+              "F 6",
+              "F 31",
+              "F 36",
+              "F 18",
+              "F 21",
+              "F 25",
+              "F 40",
+              "F 41",
+              "F 5",
+              "F 50",
+              "F 51"
+            ]
+          },
+          {
+            "name": "corredor",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Central Sur",
+            "categories": [
+              "Este Oeste",
+              "Oeste Sur",
+              "Oeste Norte",
+              "Norte Sur",
+              "Central Sur"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
