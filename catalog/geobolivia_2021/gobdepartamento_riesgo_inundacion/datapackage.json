@@ -1,0 +1,81 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobDepartamento.Riesgo_Inundacion",
+  "title": "Santa Cruz - Riesgo de Inundacion",
+  "description": "Publicado por el Gobierno departamental de Santa Cruz",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobDepartamento.Riesgo_Inundacion/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1586641,
+      "hash": "sha256:d691b1666d08d25b6704e1191927762078d72dccdb5a460699ee76e65f8a34e2",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Riesgo_Inundacion.1555"
+          },
+          {
+            "name": "Riesgo",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "Riesgo_tex",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Alto",
+            "categories": [
+              "sr",
+              "Medio",
+              "Alto",
+              "Bajo"
+            ]
+          },
+          {
+            "name": "SHAPE_area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 3.606999882e-09,
+              "maximum": 0.349272065241
+            }
+          },
+          {
+            "name": "SHAPE_len",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.000277379115542,
+              "maximum": 15.9101833694
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 43."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

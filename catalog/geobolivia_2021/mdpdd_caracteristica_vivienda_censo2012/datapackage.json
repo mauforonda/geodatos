@@ -1,0 +1,175 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdpdd.caracteristica_vivienda_censo2012",
+  "title": "Tenencia de la Vivienda según Municipio Censo 2012, Bolivia",
+  "description": "Muestra la forma de tenencia de vivienda propia a nivel municipal en porcentaje,  elaborado en base a los datos del Censo 2012 por GeoBolivia, con datos del Instituto Nacional de Estadística.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdpdd.caracteristica_vivienda_censo2012/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4038796,
+      "hash": "sha256:07697f727a263495ca89d119cca84a7ad39ce2ce899e89e9a7045d100d096eb4",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 338
+            }
+          },
+          {
+            "name": "c_ut",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "051401"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "La Paz",
+              "Santa Cruz",
+              "Cochabamba",
+              "Potosí",
+              "Oruro",
+              "Chuquisaca",
+              "Beni",
+              "Pando",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Daniel Campos"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llica"
+          },
+          {
+            "name": "TotViviend",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 189,
+              "maximum": 395373
+            }
+          },
+          {
+            "name": "Particular",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 189,
+              "maximum": 388996
+            }
+          },
+          {
+            "name": "Colectivas",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 6377
+            }
+          },
+          {
+            "name": "Propia",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 28.8,
+              "maximum": 98.7
+            }
+          },
+          {
+            "name": "Alquilada",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 29.9
+            }
+          },
+          {
+            "name": "AntiyAlqui",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 1.5
+            }
+          },
+          {
+            "name": "C_Servicio",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.1,
+              "maximum": 42.7
+            }
+          },
+          {
+            "name": "Prestada",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.4,
+              "maximum": 15.8
+            }
+          },
+          {
+            "name": "Otra",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 10.9
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 6."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

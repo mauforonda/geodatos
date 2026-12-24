@@ -1,0 +1,107 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_msyd.redsalud2016",
+  "title": "Redes de Salud 2016",
+  "description": "Localiza las principales redes de salud que se hallan vigentes en Bolivia, actualizados a 2016.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_msyd.redsalud2016/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2881354,
+      "hash": "sha256:0582c3308213545414353c6ef64ad2ecd9793df14b86d973c534a5089496794a",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "redsalud2016.45"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 105
+            }
+          },
+          {
+            "name": "CODREDSAL",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1001,
+              "maximum": 9009
+            }
+          },
+          {
+            "name": "NOMBRERED",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "UYUNI"
+          },
+          {
+            "name": "CODDEPTO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "050000",
+            "categories": [
+              "020000",
+              "070000",
+              "030000",
+              "050000",
+              "060000",
+              "080000",
+              "010000",
+              "040000",
+              "090000"
+            ]
+          },
+          {
+            "name": "NOMDEPTO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosi",
+            "categories": [
+              "La Paz",
+              "Santa Cruz",
+              "Cochabamba",
+              "Potosi",
+              "Tarija",
+              "Beni",
+              "Chuquisaca",
+              "Oruro",
+              "Pando"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 3."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
