@@ -1,0 +1,48 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdhye.SOLAR",
+  "title": "Mapa Solar de Bolivia (KWh/m2/dia)",
+  "description": "Mapa de radiación solar diaria media anual, elaborado en el proyecto de Energía Solar de la Universidad Mayor de San Simón de Cochabamba difundido a través del Proyecto El Sol que ejecuta ENERGETICA y la windkraft Simonsfeld AG - 2010",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdhye.SOLAR/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 504064,
+      "hash": "sha256:d5c8b4094eb34afa91df27b3db77c51aad630ad28c6ad2c186207bcc97a6a15a",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "SOLAR.3"
+          },
+          {
+            "name": "RADIACION",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "6.6 - 6.9"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

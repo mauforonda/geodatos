@@ -1,0 +1,112 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_fonadal.Municipios_APS_SA",
+  "title": "Municipios de Intervención APS -SA, Bolivia 2020",
+  "description": "muestra los 36 municipios de intervención del programa de Apoyo Presupuestario Sectorial de Seguridad Alimentaria (APS-SA) en donde interviene el Fondo Nacional de Desarrollo Integral (FONADIN), estos municipios se encuentran en 4 departamentos: La Paz (con 4 municipios), Oruro (3), Potosí (10), Chuquisaca (1) y Cochabamba (18). Información obtenida de FONADIN a diciembre 2020.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_fonadal.Municipios_APS_SA/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 457431,
+      "hash": "sha256:57caf7e552bdc0a8e5fffff09dd850aea8e8bc8ee364706f9a3e7cedfcecb81f",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 51
+            }
+          },
+          {
+            "name": "c_ut",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "050203"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "Cochabamba",
+              "Potosí",
+              "La Paz",
+              "Oruro",
+              "Chuquisaca"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Rafael Bustillo"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llallagua"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llallagua"
+          },
+          {
+            "name": "DATO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Convenio APS - Seguridad Alimentaria",
+            "categories": [
+              "Convenio APS - Seguridad Alimentaria"
+            ]
+          },
+          {
+            "name": "PRIORIDAD",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Grupo 2",
+            "categories": [
+              "Grupo 1",
+              "Grupo 2",
+              "Grupo 3"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 1."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

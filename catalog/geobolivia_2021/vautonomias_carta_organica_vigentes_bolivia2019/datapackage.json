@@ -1,0 +1,112 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "vAutonomias.Carta_Organica_Vigentes_Bolivia2019",
+  "title": "Cartas Orgánicas Municipales Vigentes, Bolivia 2019",
+  "description": "Muestra las 24 cartas orgánicas municipales aprobadas en el territorio  nacional, en 6 departamentos: Santa Cruz, Cochabamba, La Paz, Chuquisaca, Potosí y Tarija. Dato obtenido del Viceministerio de Autonomías, a junio 2019",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/vAutonomias.Carta_Organica_Vigentes_Bolivia2019/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 561857,
+      "hash": "sha256:2ec4e11678447e74f32a98f91c45150b01d182d8fa30a53cfa7205055a38b1af",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Carta_Organica_Vigentes_Bolivia2019.10"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 23
+            }
+          },
+          {
+            "name": "COD_UT",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "060401"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Tarija",
+            "categories": [
+              "Santa Cruz",
+              "Cochabamba",
+              "Chuquisaca",
+              "La Paz",
+              "Potosí",
+              "Tarija"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Avilés"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Uriondo"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Concepción"
+          },
+          {
+            "name": "APROBARON",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Cartas Orgánicas Municipales",
+            "categories": [
+              "Cartas Orgánicas Municipales"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
