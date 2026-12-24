@@ -1,0 +1,101 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_fonadal.Municipios_Fonadin",
+  "title": "Municipios de intervención FONADIN, Bolivia 2020",
+  "description": "muestra todos los municipios donde interviene el Fondo Nacional de Desarrollo Integral (FONADIN), en base a diferentes contenidos PACS II y APS-SA, abarcando 5 departamentos: La Paz Cochabamba, Oruro, Potosí y Chuquisaca. Información obtenida del FONADIN a diciembre del 2020",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_fonadal.Municipios_Fonadin/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 716109,
+      "hash": "sha256:effd70b8fb9982f699b569108f7a6804efd3a2c1b3dabb0e9938d24879c9c9fd",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 51
+            }
+          },
+          {
+            "name": "c_ut",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "050203"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "Cochabamba",
+              "La Paz",
+              "Potosí",
+              "Oruro",
+              "Chuquisaca"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Rafael Bustillo"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llallagua"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Llallagua"
+          },
+          {
+            "name": "DATO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Convenio APS - Seguridad Alimentaria",
+            "categories": [
+              "Convenio APS - Seguridad Alimentaria",
+              "Yungas La Paz PAPS II",
+              "Trópico Cochabamba PAPS II"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 1."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

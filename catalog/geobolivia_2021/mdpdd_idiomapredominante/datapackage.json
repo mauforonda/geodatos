@@ -1,0 +1,63 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdpdd.IdiomaPredominante",
+  "title": "Idioma Predominante",
+  "description": "Unidad de Ordenamiento Territorial - Mapa de Estructura Sociodemografica y Funcional del Territorio 2002",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdpdd.IdiomaPredominante/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 687707,
+      "hash": "sha256:33003c747581573f31bec9a3ad6066839013fe1219613a49aab68dd6da9c469b",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "IdiomaPredominante.110"
+          },
+          {
+            "name": "COMB1_",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "castellano-quechua",
+            "categories": [
+              "castellano-quechua",
+              "castellano-aymara",
+              "castellano-otros",
+              "castellano-guaraní",
+              "aymara-quechua"
+            ]
+          },
+          {
+            "name": "CODSECCIO_",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "051401"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
