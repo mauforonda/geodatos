@@ -1,0 +1,188 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_cosiplan.paso_frontera",
+  "title": "Mapa Paso de Frontera Suramerica, 2015",
+  "description": "Puntos que representan la ubicación geográfica de lugares para la entrada y salida de un país oficialmente reconocidos por éste. Puede ser marítimo, fluvial, terrestre y aeroportuario. contiene información acerda de: nombre, tipo de paso, control fronterizo asociado entre otras.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_cosiplan.paso_frontera/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 46344,
+      "hash": "sha256:2611423bf3ae6dd1b7da0ed14f6032316d5271fac0577f1aad655419809532b5",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "paso_frontera.35"
+          },
+          {
+            "name": "IDUSCO",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 18003000000.0,
+              "maximum": 19010000004.0
+            }
+          },
+          {
+            "name": "ACC",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -1,
+              "maximum": 2
+            }
+          },
+          {
+            "name": "NAM",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Río Puelo"
+          },
+          {
+            "name": "ZCH",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -1,
+              "maximum": -1
+            }
+          },
+          {
+            "name": "ZPP",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 19
+            }
+          },
+          {
+            "name": "ZTS",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -1,
+              "maximum": 6
+            }
+          },
+          {
+            "name": "ZVF",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Río Puelo"
+          },
+          {
+            "name": "ACC_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Aproximada",
+            "categories": [
+              "Aproximada",
+              "Exacta",
+              "Información no disponible",
+              "Exacto",
+              "Approximate",
+              "Exact"
+            ]
+          },
+          {
+            "name": "ZPP_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ARG",
+            "categories": [
+              "ARG",
+              "BRA",
+              "COL",
+              "ECU",
+              "CHL",
+              "PRY",
+              "PER",
+              "VEN",
+              "URY",
+              "BOL",
+              "GUY",
+              "SUR"
+            ]
+          },
+          {
+            "name": "ZCH_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Información no disponible",
+            "categories": [
+              "Información no disponible",
+              "Informaçăo năo disponível",
+              "Information not available"
+            ]
+          },
+          {
+            "name": "ZTS_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Terrestre",
+            "categories": [
+              "Terrestre",
+              "Fluvial",
+              "Aeroportuario",
+              "Información no disponible",
+              "Marítimo",
+              "Fluvial Con Puente",
+              "Maritime",
+              "Aeropuertuario",
+              "Airport",
+              "Terrestre Con Túnel",
+              "Terrestre y Ferroviario",
+              "Ferroviario",
+              "Terrestre Ferroviario"
+            ]
+          },
+          {
+            "name": "OBS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Oficial - Validada",
+            "categories": [
+              "Oficial - Validada",
+              "No Oficial - Validada"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
