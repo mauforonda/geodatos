@@ -1,0 +1,104 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mddef.Municipios_AlertaRiesgo_MDef_18022019",
+  "title": "Alerta de Riesgo de Inundación, Deslizamiento, Desbordes y Riadas por lluvias constantes 18 febrero 2019, Bolivia",
+  "description": "Muestra los municipios con alerta de riesgo de inundación, deslizamiento, desbordes y riadas por lluvias constantes en el territorio nacional con categorías amarilla y naranja Sobre la base de los reportes hidrológicos y complementando con los meteorológicos emitidos por el SENAMHI y SNHN, el día 18/02/2019.  Las cuales podría afectar a 96 municipios en los 9 departamentos, existen 61 municipios en alerta amarilla y 35 alerta naranja. Información obtenida del reporte diario nacional de alerta y afectación Nº 29 del Viceministerio de Defensa Civil a 20 de febrero de 2019.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mddef.Municipios_AlertaRiesgo_MDef_18022019/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 1475632,
+      "hash": "sha256:320e2b1cb1eacb888f1fa7b8ed72975581e3be6e3101878e21bd36d55dbdc801",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 95
+            }
+          },
+          {
+            "name": "COD_UT",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "050401"
+          },
+          {
+            "name": "DEPARTAMEN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosí",
+            "categories": [
+              "Cochabamba",
+              "La Paz",
+              "Beni",
+              "Potosí",
+              "Pando",
+              "Tarija",
+              "Chuquisaca",
+              "Santa Cruz"
+            ]
+          },
+          {
+            "name": "PROVINCIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Chayanta"
+          },
+          {
+            "name": "MUNICIPIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Colquechaca"
+          },
+          {
+            "name": "CAPITAL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Colquechaca"
+          },
+          {
+            "name": "RIESGO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Alerta Amarilla",
+            "categories": [
+              "Alerta Amarilla",
+              "Alerta Naranja"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
