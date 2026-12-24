@@ -1,0 +1,106 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobDepartamento.zae_gan",
+  "title": "Mapa de Zonificación Agroecológica Ganadera de Chuquisaca",
+  "description": "Zonificación Agroecologica ganadera (PLUS)",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobDepartamento.zae_gan/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 210306,
+      "hash": "sha256:dec82862b710eecbbfad6d4b83d0dde341c698c5457343bce5e0ba26cec90183",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "zae_gan.95"
+          },
+          {
+            "name": "FID_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "AREA",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "PERIMETER",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 0
+            }
+          },
+          {
+            "name": "ZAE_GAN_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 2,
+              "maximum": 98
+            }
+          },
+          {
+            "name": "ZAE_GAN_ID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 97
+            }
+          },
+          {
+            "name": "DOMAIN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ovinos",
+            "categories": [
+              "ninguna",
+              "ovinos",
+              "vacunos",
+              "vacunos y ovinos",
+              "vacunos, ovinos y llamas",
+              "llamas y ovinos",
+              "vacunos y caprinos",
+              "ovinos y caprinos",
+              "caprinos"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
