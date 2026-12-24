@@ -1,0 +1,111 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "ird.Eventos_por_zonas",
+  "title": "Eventos naturales por zona",
+  "description": "Eventos naturales por zona de las ciudades de La Paz y El Alto",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/ird.Eventos_por_zonas/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 65172,
+      "hash": "sha256:2dbfb52d6aedfb4921dc37353c08689fe8ca398a014d5762d86f47f574c7abe9",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Eventos_por_zonas.23"
+          },
+          {
+            "name": "Id_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 260
+            }
+          },
+          {
+            "name": "Codigo_1",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ElAlto2",
+            "categories": [
+              "LaPaz3",
+              "LaPaz1",
+              "LaPaz7",
+              "LaPaz4",
+              "LaPaz2",
+              "LaPaz5",
+              "ElAlto7",
+              "ElAlto6",
+              "ElAlto2",
+              "ElAlto4",
+              "ElAlto9",
+              "ElAlto5",
+              "LaPaz6"
+            ]
+          },
+          {
+            "name": "Codigo2",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "NO",
+            "categories": [
+              "NO",
+              "LaPaz3",
+              "ElAlto4",
+              "LaPaz2",
+              "LaPaz5",
+              "ElAlto3",
+              "ElAlto9",
+              "HorsLaPaz",
+              "LaPaz1",
+              "ElAlto6",
+              "LaPaz7"
+            ]
+          },
+          {
+            "name": "Nr_Eventos",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 23
+            }
+          },
+          {
+            "name": "areakm",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.000133011693127,
+              "maximum": 47.2276927851
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 5."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
