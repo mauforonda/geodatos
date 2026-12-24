@@ -1,0 +1,252 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_cosiplan.puerto",
+  "title": "Mapa de Puertos Suramerica, 2015",
+  "description": "Puntos que representan la ubicación geográfica de puertos marítimos y fluviales. Incluye información acerca de: nombre, Uso/función, necesidad de dragado, condición operacional, propiedad de la infraestructura entre otras.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_cosiplan.puerto/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 53557,
+      "hash": "sha256:8631807d01eae3ed4d254a88cafdc2d25164f7da91e58c35a2fcbae823c5d3d2",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "puerto.720"
+          },
+          {
+            "name": "IDUSCO",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 9001000001.0,
+              "maximum": 9012000045.0
+            }
+          },
+          {
+            "name": "ACC",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -1,
+              "maximum": 2
+            }
+          },
+          {
+            "name": "FUC",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -1,
+              "maximum": 27
+            }
+          },
+          {
+            "name": "NAM",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Puerto Chacabuco"
+          },
+          {
+            "name": "OPS",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -1,
+              "maximum": 2
+            }
+          },
+          {
+            "name": "ZDG",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -1,
+              "maximum": 2
+            }
+          },
+          {
+            "name": "ZPI",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -1,
+              "maximum": 2
+            }
+          },
+          {
+            "name": "ZPP",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "ZUS",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": -1,
+              "maximum": 3
+            }
+          },
+          {
+            "name": "ACC_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Exacta",
+            "categories": [
+              "Exacta",
+              "Aproximada",
+              "Approximate",
+              "Información no disponible",
+              "Exact",
+              "Información No Disponible"
+            ]
+          },
+          {
+            "name": "FUC_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Marítimo",
+            "categories": [
+              "Comercial",
+              "Industrial",
+              "Maritimo",
+              "No comercial",
+              "Recreacional",
+              "Marítimo",
+              "Transporte",
+              "Information not available",
+              "Información no disponible",
+              "Agrícola"
+            ]
+          },
+          {
+            "name": "OPS_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "En operación",
+            "categories": [
+              "En operación",
+              "Información no disponible",
+              "En Operación",
+              "No está operando",
+              "Operating",
+              "En Operacion"
+            ]
+          },
+          {
+            "name": "ZDG_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "NO",
+            "categories": [
+              "Información no disponible",
+              "NO",
+              "Si",
+              "SI",
+              "Information not available"
+            ]
+          },
+          {
+            "name": "ZPI_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Público",
+            "categories": [
+              "Público",
+              "Privado",
+              "Información no disponible",
+              "Information not available",
+              "PUBLICO (concesionado)"
+            ]
+          },
+          {
+            "name": "ZPP_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "CHL",
+            "categories": [
+              "BRA",
+              "ARG",
+              "CHL",
+              "PRY",
+              "VEN",
+              "URY",
+              "BOL",
+              "PER",
+              "COL",
+              "GUY",
+              "ECU",
+              "SUR"
+            ]
+          },
+          {
+            "name": "ZUS_LBL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Público",
+            "categories": [
+              "Público",
+              "Privado",
+              "Mixto",
+              "Información no disponible",
+              "Information not available"
+            ]
+          },
+          {
+            "name": "OBS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Oficial - Validada",
+            "categories": [
+              "Oficial - Validada",
+              "No Oficial - Validada"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_prrd.Vulnerabilidad_socioeconomica_Corque",
+  "title": "Mapa de Vulnerabilidad de Socioeconomica - Municipio Corque",
+  "description": "Cartografía de vulnerabilidad en el ámbito agropecuario - PROSUCO",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_prrd.Vulnerabilidad_socioeconomica_Corque/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 140622,
+      "hash": "sha256:da7d2483056b56a49e9862e65bd2e24422773fdb17e60ea02adac7e03b64c0ce",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Vulnerabilidad_socioeconomica_Corque.13"
+          },
+          {
+            "name": "VULN_SOCIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Alto",
+            "categories": [
+              "Alto",
+              "Medio",
+              "Muy Alta"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdpdd.Precipitacion_mm",
+  "title": "Precipitacion en mm",
+  "description": "Unidad de Administracion Territorial - Mapa Fisiografico del año 2002",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdpdd.Precipitacion_mm/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 165303,
+      "hash": "sha256:4fd9edc311db0edda16e92838121e57b435de8eb69bb2bfad5f26a4d1039042f",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Precipitacion_mm.16"
+          },
+          {
+            "name": "PRECCLS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "1",
+            "categories": [
+              "?",
+              "1",
+              "4",
+              "2",
+              "3",
+              "5",
+              "",
+              "6"
+            ]
+          },
+          {
+            "name": "RANGOS",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "0 - 199",
+            "categories": [
+              "",
+              "0 - 199",
+              "1500 - 1999",
+              "200 - 669",
+              "2000 - 3999",
+              "700 - 1499",
+              "mayor a 4000"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
