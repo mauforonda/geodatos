@@ -1,0 +1,77 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_GobMunicipal.metropoli_limite_municipal_lpz",
+  "title": "Municipios que conforman la Región Metropolitana de La Paz, Bolivia 2017",
+  "description": "Identifican los 8 municipios que conforman la Región Metropolitana del Departamento de La Paz: Laja, Pucarani, Viacha, Palca, Mecapaca, Achocalla, El Alto y La Paz.  Elaborado por la Secretaria Municipal de Planificación para el Desarrollo del Gobierno Autónomo Municipal de La Paz y el Instituto de Investigaciones Geográficas, Carrera de Ingeniería Geográfica - UMSA y presentado en el mes de agosto del 2017. Los límites de la región son de carácter netamente referencial y no son válidos para otros fines.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_GobMunicipal.metropoli_limite_municipal_lpz/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 73696,
+      "hash": "sha256:fd11ba8622b91d9cd730c482763522277d541f2ea1427c812f26793e736ffdae",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "metropoli_limite_municipal_lpz.28"
+          },
+          {
+            "name": "OBJECTID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 48
+            }
+          },
+          {
+            "name": "L_nom_muni",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Laja",
+            "categories": [
+              "La Paz",
+              "El Alto",
+              "Achocalla",
+              "Pucarani",
+              "Laja",
+              "Mecapaca",
+              "Viacha",
+              "Palca"
+            ]
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 10.537701801324376,
+              "maximum": 170514.02071109274
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
