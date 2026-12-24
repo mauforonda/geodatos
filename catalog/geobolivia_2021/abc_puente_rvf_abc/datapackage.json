@@ -1,0 +1,83 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_abc.Puente_RVF_ABC",
+  "title": "Puentes de la Red Vial Fundamental de Bolivia, 2020",
+  "description": "Se muestra los puentes que forman parte de la red vial fundamental del país, aproximadamente son 776 puentes, la longitud y ancho esta en metros, se menciona el nombre del puente. Información administrada por la Administradora Boliviana de Carreteras (ABC), elaborada por la Gerencia Nacional Técnica, actualizado hasta diciembre del 2020.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_abc.Puente_RVF_ABC/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 51026,
+      "hash": "sha256:f2397c32bc7ce1ef5b3a550ffb876e84b7415536edde71b8e059bc4021ed7b53",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Puente_RVF_ABC.256"
+          },
+          {
+            "name": "ID_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 776
+            }
+          },
+          {
+            "name": "NOMBRE",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Puente (Rio Colorado)"
+          },
+          {
+            "name": "LONGITUD",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 1400.0
+            }
+          },
+          {
+            "name": "X",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "66° 50' 54,006\" W"
+          },
+          {
+            "name": "Y",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "66° 50' 54,006\" W"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

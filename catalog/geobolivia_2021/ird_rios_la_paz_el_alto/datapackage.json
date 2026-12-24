@@ -1,0 +1,70 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_ird.Rios_La_Paz_El_Alto",
+  "title": "Rios La Paz -El Alto",
+  "description": "Ríos principales de las ciudades de La Paz y El Alto",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_ird.Rios_La_Paz_El_Alto/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 71879,
+      "hash": "sha256:cf2f22f6b17ffb6773f7d09e90e441a8e74fb7c4c59bb9c69ec9e55575a69a28",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Rios_La_Paz_El_Alto.131"
+          },
+          {
+            "name": "TEXTSTRING",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "R�o Pallina"
+          },
+          {
+            "name": "Otros",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "Principales",
+              ""
+            ]
+          },
+          {
+            "name": "Id_1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 142
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
