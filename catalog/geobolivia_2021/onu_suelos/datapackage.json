@@ -1,0 +1,102 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_onu.suelos",
+  "title": "Suelos FAO -2003",
+  "description": "Mapa de suelos - FAO 2003",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_onu.suelos/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 263366,
+      "hash": "sha256:cff20433c83115fa33f94944451318d396f44ed9011b5020b25eee091ca6b0ac",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "suelos.165"
+          },
+          {
+            "name": "gml_id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "suelos.165"
+          },
+          {
+            "name": "FAOSOIL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "I-Tv-c"
+          },
+          {
+            "name": "DOMSOI",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "I"
+          },
+          {
+            "name": "S_Clase",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Lithosols",
+            "categories": [
+              "Lithosols",
+              "Acrisols",
+              "Water bodes (WA)",
+              "Glaciers (GL)",
+              "Andosols",
+              "Luvisols",
+              "Xerosols",
+              "Salt flats (ST)",
+              "Cambisols",
+              "Gleysols",
+              "Fluvisols",
+              "Planosols",
+              "Ferrosols",
+              "Kastanozems",
+              "Solonetz",
+              "Yermosols",
+              "Regosols",
+              "Sin información",
+              "Arenosols"
+            ]
+          },
+          {
+            "name": "S_Descripc",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Suelo de piedra, recibe esa denominación ya que tiene un espesor menor de 10 cm situandolo muy acerc"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 3."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
