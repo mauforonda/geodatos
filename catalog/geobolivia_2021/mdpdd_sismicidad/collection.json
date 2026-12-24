@@ -1,0 +1,156 @@
+{
+  "type": "Collection",
+  "id": "mdpdd.Sismicidad",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Ares segun grado de sismicidad",
+  "description": "Unidad de Ordenamiento Territorial - Mapa de Riesgo y Vulnerabilidad 2002",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -67.136198,
+          -22.90803,
+          -62.721013,
+          -16.339284
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/mdpdd.Sismicidad"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 125,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "LITOL",
+      "type": "string"
+    },
+    {
+      "name": "WLITOL",
+      "type": "int32"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "MultiPolygon"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/mdpdd.Sismicidad/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 319770,
+      "file:checksum": "1220705c8cf1129ee8095a1e007ec483a45aa9cb8a4637a5b399bc1c5e0b39e088a6"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/mdpdd.Sismicidad/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 134347,
+      "file:checksum": "1220c5f7dfa50a85266fd1b25d1656fe48b38b0ac4472943bef983f9303999496e4e"
+    }
+  },
+  "pmtiles:min_zoom": 7,
+  "pmtiles:max_zoom": 9,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -64.9286055,
+    -19.623657,
+    8
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "LITOL",
+      "tipo": "string",
+      "categorias": [
+        "U2",
+        "Sc",
+        "U1",
+        "S",
+        "M"
+      ]
+    },
+    {
+      "nombre": "WLITOL",
+      "tipo": "number",
+      "minimo": 1.0,
+      "maximo": 4.0
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/mdpdd.Sismicidad/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdpdd.Sismicidad",
+  "title": "Ares segun grado de sismicidad",
+  "description": "Unidad de Ordenamiento Territorial - Mapa de Riesgo y Vulnerabilidad 2002",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdpdd.Sismicidad/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 319770,
+      "hash": "sha256:705c8cf1129ee8095a1e007ec483a45aa9cb8a4637a5b399bc1c5e0b39e088a6",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Sismicidad.112"
+          },
+          {
+            "name": "LITOL",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "U1",
+            "categories": [
+              "U2",
+              "Sc",
+              "U1",
+              "S",
+              "M"
+            ]
+          },
+          {
+            "name": "WLITOL",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 2."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

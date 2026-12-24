@@ -1,0 +1,103 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "igm.IndiceHojasTopograficas50000",
+  "title": "Indice hojas topográficas 1:50.000",
+  "description": "Mosaico de cartas topográficas 1:50.000 del IGM",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/igm.IndiceHojasTopograficas50000/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 131651,
+      "hash": "sha256:3f4da4299dc31e4a5632630127e6c6b30f4aa38b551554c81d0efbccbcb51bd9",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "IndiceHojasTopograficas50000.2139"
+          },
+          {
+            "name": "AREA",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 461378800.0,
+              "maximum": 509411400.0
+            }
+          },
+          {
+            "name": "PERIMETER",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 87203.0,
+              "maximum": 92073.9
+            }
+          },
+          {
+            "name": "O8101E50_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 2,
+              "maximum": 2381
+            }
+          },
+          {
+            "name": "O8101E50_I",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 53281,
+              "maximum": 81394
+            }
+          },
+          {
+            "name": "GCOD",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "5832-I"
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 87202.6903018,
+              "maximum": 92073.5742453
+            }
+          },
+          {
+            "name": "Shape_Area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 461375576.181,
+              "maximum": 509407825.497
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
