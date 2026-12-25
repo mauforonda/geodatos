@@ -1,0 +1,139 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "abt.DEFOREST2015",
+  "title": "Deforestación deL 2011 al 2015 en Bolivia - ABT, 2016",
+  "description": "Identifica la superficie deforestada Legal e Ilegal de los periodos 2011-2015, a nivel municipal y nivel predial de los departamentos con mayor cobertura boscosa.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/abt.DEFOREST2015/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 40780368,
+      "hash": "sha256:45e309170c594c4d938e9bc17ba45d0fb327a894c201d3afafc9190b8b518f49",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "DEFOREST2015.411"
+          },
+          {
+            "name": "GES",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2011,
+              "maximum": 2015
+            }
+          },
+          {
+            "name": "EST_LEG",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "SIN_DATO",
+            "categories": [
+              "SIN_DATO",
+              "ILEGAL",
+              "LEGAL"
+            ]
+          },
+          {
+            "name": "SUP_HEC",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.0,
+              "maximum": 1473782.995
+            }
+          },
+          {
+            "name": "NOM_DEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "TARIJA",
+            "categories": [
+              "SANTA CRUZ",
+              "COCHABAMBA",
+              "BENI",
+              "CHUQUISACA",
+              "LA PAZ",
+              "PANDO",
+              "TARIJA",
+              "POTOSÍ"
+            ]
+          },
+          {
+            "name": "COD_DEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "06",
+            "categories": [
+              "07",
+              "03",
+              "08",
+              "01",
+              "02",
+              "09",
+              "06",
+              "05"
+            ]
+          },
+          {
+            "name": "NOM_PROV",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "ARCE"
+          },
+          {
+            "name": "COD_PROV",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "0602"
+          },
+          {
+            "name": "NOM_MUN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "PADCAYA"
+          },
+          {
+            "name": "COD_MUN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "060201"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 779."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

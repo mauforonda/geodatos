@@ -1,0 +1,172 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "otros.Focos_2020-01-01_2020-10-05",
+  "title": "Focos de Calor en Bolivia de Enero a Octubre 2020 por el INPE",
+  "description": "muestra la identificación y monitoreo de focos de calor en territorio nacional, información proporcionada por varios satélites y procesada por el División de Procesamiento de Imágenes del INPE de fecha 01 de enero al 05 de octubre del 2020. Los satélites son: AQUA, TERRA, NOAA, GOES, METOP, NPP-375, los datos registrados durante este tiempo llevan a 542.042 focos de calor.\nInformación obtenida de la pagina web del Instituto Nacional de Investigaciones Espaciales del Brasil (INPE).",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/otros.Focos_2020-01-01_2020-10-05/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 15286937,
+      "hash": "sha256:7fd76e41a15243cdc85dc07720eb4276caded0f8ed054250ddd7d6eb55cf97bc",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Focos_2020-01-01_2020-10-05.311242"
+          },
+          {
+            "name": "datahora",
+            "type": "datetime",
+            "constraints": {
+              "required": true,
+              "minimum": "2020-01-01T01:48:06",
+              "maximum": "2020-10-05T23:54:04"
+            }
+          },
+          {
+            "name": "satelite",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "NPP-375",
+            "categories": [
+              "NPP-375",
+              "GOES-16",
+              "NOAA-20",
+              "AQUA_M-T",
+              "NOAA-19",
+              "METOP-B",
+              "TERRA_M-T",
+              "NOAA-18D",
+              "TERRA_M-M",
+              "METOP-C",
+              "AQUA_M-M",
+              "NOAA-19D",
+              "NOAA-18",
+              "MSG-03"
+            ]
+          },
+          {
+            "name": "pais",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Bolivia",
+            "categories": [
+              "Bolivia"
+            ]
+          },
+          {
+            "name": "estado",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Potosi",
+            "categories": [
+              "Santa Cruz",
+              "El Beni",
+              "La Paz",
+              "Chuquisaca",
+              "Pando",
+              "Cochabamba",
+              "Tarija",
+              "Potosi",
+              "Oruro"
+            ]
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Daniel Campos"
+          },
+          {
+            "name": "bioma",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              ""
+            ]
+          },
+          {
+            "name": "diasemchuv",
+            "type": "number",
+            "constraints": {
+              "minimum": 0.0,
+              "maximum": 120.0
+            }
+          },
+          {
+            "name": "precipitac",
+            "type": "number",
+            "constraints": {
+              "minimum": 0.0,
+              "maximum": 134.6
+            }
+          },
+          {
+            "name": "riscofogo",
+            "type": "number",
+            "constraints": {
+              "minimum": -999.0,
+              "maximum": 1.0
+            }
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -22.86,
+              "maximum": -9.669
+            }
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": -69.631,
+              "maximum": -57.456
+            }
+          },
+          {
+            "name": "frp",
+            "type": "number",
+            "constraints": {
+              "minimum": 0.0,
+              "maximum": 5847.1
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
