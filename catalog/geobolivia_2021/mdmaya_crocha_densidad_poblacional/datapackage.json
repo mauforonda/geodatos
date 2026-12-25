@@ -1,0 +1,92 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdmaya.CRocha_Densidad_Poblacional",
+  "title": "Población por Microcuencas - Cuenca Río Rocha",
+  "description": "Muestra la población por microcuencas de la Cuenca del Río Rocha del Departamento de Cochabamba, con datos del Instituto Nacional de Estadística (INE) censo 2012, con categorías: Muy Baja, Baja, Media, Alta y Muy Alta, información del Viceministerio de Recursos Hídricos y Riego, ha mayo del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdmaya.CRocha_Densidad_Poblacional/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 363014,
+      "hash": "sha256:d544e8ad52ce364bfdcdb25160355e4c32e8f08240b3871b8d27d726a62a19ec",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CRocha_Densidad_Poblacional.5"
+          },
+          {
+            "name": "UHG",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "4669874"
+          },
+          {
+            "name": "dens_pob",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 105335
+            }
+          },
+          {
+            "name": "POB_2012",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 632013
+            }
+          },
+          {
+            "name": "SUP_KM2",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.435609936247,
+              "maximum": 169.338697747
+            }
+          },
+          {
+            "name": "densidad",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "baja",
+            "categories": [
+              "muy baja",
+              "baja",
+              "media",
+              "alta",
+              "muy alta"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 1."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
