@@ -1,0 +1,126 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_abt.QUEMAS2015",
+  "title": "Quemas del 2013 al 2015 Bolivia, 2016",
+  "description": "Identificar la zonas quemadas en el territorio nacional, durante las gestiones 2013 al 2015.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_abt.QUEMAS2015/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 124419520,
+      "hash": "sha256:e8a2ea44b3bedfec9641207c1b13ed973d1297b45d86643534f09828708eb07e",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "QUEMAS2015.238072"
+          },
+          {
+            "name": "GES",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2013,
+              "maximum": 2015
+            }
+          },
+          {
+            "name": "SUP_HEC",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 1.61685e-06,
+              "maximum": 42001.4074178
+            }
+          },
+          {
+            "name": "NOM_DEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "POTOSÍ",
+            "categories": [
+              "BENI",
+              "SANTA CRUZ",
+              "COCHABAMBA",
+              "LA PAZ",
+              "PANDO",
+              "TARIJA",
+              "CHUQUISACA",
+              "POTOSÍ"
+            ]
+          },
+          {
+            "name": "COD_DEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "05",
+            "categories": [
+              "08",
+              "07",
+              "03",
+              "02",
+              "09",
+              "06",
+              "01",
+              "05"
+            ]
+          },
+          {
+            "name": "NOM_PROV",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "MODESTO OMISTE"
+          },
+          {
+            "name": "COD_PROV",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "0515"
+          },
+          {
+            "name": "NOM_MUN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "VILLAZÓN"
+          },
+          {
+            "name": "COD_MUN",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "051501"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 36520."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
