@@ -1,0 +1,117 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdmaya.deforest_2015_2016_periodoseco",
+  "title": "Identificación de Áreas Deforestadas Período Seco 2015 - 2016, Bolivia 2017",
+  "description": "Identifica las áreas deforestadas durante el período seco que comprende: Septiembre 2015 a agosto 2016, en el territorio nacional,  se utilizaron imágenes de satélite Landsat 8 y realizando procesos de clasificación de vegetación, se ha obtenido la cobertura de deforestación.  Elaborado en el marco del Proyecto de “Monitoreo de la Deforestación en la Región Amazónica, 2da Fase” por la Sala de Observación Bolivia - SoB - OTCA, en coordinación con la Dirección General de Gestión y Desarrollo Forestal (DGGDF) del Ministerio de Medio Ambiente y Agua (MMAyA) y Autoridad de Fiscalización y Control de Bosques y Tierra (ABT).",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdmaya.deforest_2015_2016_periodoseco/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6530426,
+      "hash": "sha256:30d9348e5a8727da2ac8a882f2e57ca575cae9cf9324f25f21cef6fdebdc4fba",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "deforest_2015_2016_periodoseco.136"
+          },
+          {
+            "name": "objectid",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 601,
+              "maximum": 889774
+            }
+          },
+          {
+            "name": "gridcode",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 6,
+              "maximum": 6
+            }
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "gestion",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2014,
+              "maximum": 2017
+            }
+          },
+          {
+            "name": "supha",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0.05478986489,
+              "maximum": 2382.01249941
+            }
+          },
+          {
+            "name": "tipo_def",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "F15",
+            "categories": [
+              "I16",
+              "F15"
+            ]
+          },
+          {
+            "name": "shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.00093568751,
+              "maximum": 0.65799508892
+            }
+          },
+          {
+            "name": "shape_Area",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 4.682e-08,
+              "maximum": 0.00203588946
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 85."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
