@@ -1,0 +1,235 @@
+{
+  "type": "Collection",
+  "id": "otros.NOAA_INPE_2020_ENE_OCT",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Focos de Calor en Bolivia Satélite NOAA, INPE 2020",
+  "description": "muestra la identificación y monitoreo de focos de calor en territorio nacional, información proporcionada por el satélite NOAA y procesada por el División de Procesamiento de Imágenes del INPE de fecha 01 de enero al 05 de octubre del 2020.",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -69.63103,
+          -22.849199,
+          -57.45692,
+          -9.676305
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/otros.NOAA_INPE_2020_ENE_OCT"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 168239,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "datahora",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "satelite",
+      "type": "string"
+    },
+    {
+      "name": "pais",
+      "type": "string"
+    },
+    {
+      "name": "estado",
+      "type": "string"
+    },
+    {
+      "name": "municipio",
+      "type": "string"
+    },
+    {
+      "name": "bioma",
+      "type": "string"
+    },
+    {
+      "name": "diasemchuv",
+      "type": "double"
+    },
+    {
+      "name": "precipitac",
+      "type": "double"
+    },
+    {
+      "name": "riscofogo",
+      "type": "double"
+    },
+    {
+      "name": "latitude",
+      "type": "double"
+    },
+    {
+      "name": "longitude",
+      "type": "double"
+    },
+    {
+      "name": "frp",
+      "type": "int32"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "Point"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/otros.NOAA_INPE_2020_ENE_OCT/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 5671480,
+      "file:checksum": "1220d53c5ac83c7396a1cd21565b23ecc08645d5fa72508385533bb4f4af932815ee"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/otros.NOAA_INPE_2020_ENE_OCT/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 3925285,
+      "file:checksum": "122050aa4a8b966ac2fda4cb83beb5ec5caefd3b162d9fdcff3ce249f918f9fdbde3"
+    }
+  },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 9,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.543975,
+    -16.262752,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "satelite",
+      "tipo": "string",
+      "categorias": [
+        "NOAA-20",
+        "NOAA-19",
+        "NOAA-18D",
+        "NOAA-19D",
+        "NOAA-18"
+      ]
+    },
+    {
+      "nombre": "estado",
+      "tipo": "string",
+      "categorias": [
+        "Santa Cruz",
+        "El Beni",
+        "La Paz",
+        "Chuquisaca",
+        "Cochabamba",
+        "Pando",
+        "Tarija",
+        "Potosi",
+        "Oruro"
+      ]
+    },
+    {
+      "nombre": "riscofogo",
+      "tipo": "number",
+      "minimo": -999.0,
+      "maximo": 1.0
+    },
+    {
+      "nombre": "diasemchuv",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 120.0
+    },
+    {
+      "nombre": "precipitac",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 134.6
+    },
+    {
+      "nombre": "latitude",
+      "tipo": "number",
+      "minimo": -22.84,
+      "maximo": -9.676
+    },
+    {
+      "nombre": "longitude",
+      "tipo": "number",
+      "minimo": -69.631,
+      "maximo": -57.456
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/otros.NOAA_INPE_2020_ENE_OCT/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}
