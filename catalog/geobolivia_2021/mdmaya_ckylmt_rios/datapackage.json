@@ -1,0 +1,97 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdmaya.CKyLMT_rios",
+  "title": "Cuenca Katari y Lago Menor del Titicaca - Ríos Bolivia",
+  "description": "Muestra los ríos que conforman la Cuenca, a escala 1:50.000, información actualizada en base a imágenes satelitales Bing Maps 2016, dato proporcionado por el Viceministerio de Recursos Hídricos y Riego a fecha noviembre 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdmaya.CKyLMT_rios/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3139338,
+      "hash": "sha256:edae2f2aa90229c2a109fbdf9c3d9b3ff411c4b05499075679477c0aab33ab37",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CKyLMT_rios.4641"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 8779
+            }
+          },
+          {
+            "name": "nombre",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": ""
+          },
+          {
+            "name": "tipo",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Qda.",
+            "categories": [
+              "Qda.",
+              "Rio"
+            ]
+          },
+          {
+            "name": "Long_km",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "minimum": 0.192891187204,
+              "maximum": 84860.1494117
+            }
+          },
+          {
+            "name": "Observacio",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "",
+              "No se nota",
+              "Zona nubosa",
+              "Nombre repetido",
+              "Pasa por terrenos",
+              "Nombre repetido, Zona nubosa",
+              "Solo en tiempo de lluvia",
+              "Conecta dos lagunas"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
