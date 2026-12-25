@@ -1,0 +1,224 @@
+{
+  "type": "Collection",
+  "id": "otros.GOES_INPE_2020_ENE_OCT",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/table/v1.2.0/schema.json",
+    "https://stac-extensions.github.io/vector/v0.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/web-map-links/v1.3.0/schema.json"
+  ],
+  "title": "Focos de Calor Bolivia Satélite GOES, INPE 2020",
+  "description": "muestra la identificación y monitoreo de focos de calor en territorio nacional, información proporcionada por el satélite GOES y procesada por el División de Procesamiento de Imágenes del INPE de fecha 01 de enero al 05 de octubre del 2020.",
+  "license": "other",
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -69.56,
+          -22.81,
+          -57.47,
+          -9.83
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          null,
+          null
+        ]
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "GeoBolivia (archivo 2021)",
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "name": "Internet Archive",
+      "roles": [
+        "host"
+      ],
+      "url": "https://archive.org/details/otros.GOES_INPE_2020_ENE_OCT"
+    }
+  ],
+  "table:primary_geometry": "geometry",
+  "table:row_count": 143011,
+  "table:columns": [
+    {
+      "name": "id",
+      "type": "string"
+    },
+    {
+      "name": "datahora",
+      "type": "timestamp[us]"
+    },
+    {
+      "name": "satelite",
+      "type": "string"
+    },
+    {
+      "name": "pais",
+      "type": "string"
+    },
+    {
+      "name": "estado",
+      "type": "string"
+    },
+    {
+      "name": "municipio",
+      "type": "string"
+    },
+    {
+      "name": "bioma",
+      "type": "string"
+    },
+    {
+      "name": "diasemchuv",
+      "type": "double"
+    },
+    {
+      "name": "precipitac",
+      "type": "double"
+    },
+    {
+      "name": "riscofogo",
+      "type": "double"
+    },
+    {
+      "name": "latitude",
+      "type": "double"
+    },
+    {
+      "name": "longitude",
+      "type": "double"
+    },
+    {
+      "name": "frp",
+      "type": "int32"
+    },
+    {
+      "name": "geometry",
+      "type": "binary",
+      "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: Point."
+    }
+  ],
+  "summaries": {
+    "vector:geometry_types": [
+      "Point"
+    ]
+  },
+  "assets": {
+    "data": {
+      "href": "https://archive.org/download/otros.GOES_INPE_2020_ENE_OCT/dataset.geoparquet",
+      "type": "application/vnd.apache.parquet",
+      "title": "GeoParquet",
+      "roles": [
+        "data"
+      ],
+      "proj:code": "EPSG:4326",
+      "file:size": 1378821,
+      "file:checksum": "1220890d480db4098aa872a03b5d2fafdc9b9174969c8ca548f4b0cc394d9d70af34"
+    },
+    "datapackage": {
+      "href": "./datapackage.json",
+      "type": "application/json",
+      "title": "Data Package: columnas, tipos y categorías",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "pmtiles": {
+      "href": "https://archive.org/download/otros.GOES_INPE_2020_ENE_OCT/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "title": "Teselas vectoriales (PMTiles)",
+      "roles": [
+        "visual"
+      ],
+      "file:size": 1191186,
+      "file:checksum": "12203eb6a56430a8231a1575c365e6f26e6c3a739210fe4efbac91d0732e9749ce79"
+    }
+  },
+  "pmtiles:min_zoom": 6,
+  "pmtiles:max_zoom": 9,
+  "pmtiles:tile_type": "mvt",
+  "pmtiles:center": [
+    -63.515,
+    -16.32,
+    7
+  ],
+  "pmtiles:properties": [
+    {
+      "nombre": "estado",
+      "tipo": "string",
+      "categorias": [
+        "Santa Cruz",
+        "El Beni",
+        "La Paz",
+        "Pando",
+        "Tarija",
+        "Cochabamba",
+        "Chuquisaca",
+        "Potosi",
+        "Oruro"
+      ]
+    },
+    {
+      "nombre": "riscofogo",
+      "tipo": "number",
+      "minimo": -999.0,
+      "maximo": 1.0
+    },
+    {
+      "nombre": "diasemchuv",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 120.0
+    },
+    {
+      "nombre": "precipitac",
+      "tipo": "number",
+      "minimo": 0.0,
+      "maximo": 76.0
+    },
+    {
+      "nombre": "longitude",
+      "tipo": "number",
+      "minimo": -69.56,
+      "maximo": -57.47
+    },
+    {
+      "nombre": "latitude",
+      "tipo": "number",
+      "minimo": -22.81,
+      "maximo": -9.83
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json",
+      "title": "Datos geográficos de Bolivia"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "GeoBolivia (archivo 2021)"
+    },
+    {
+      "rel": "pmtiles",
+      "href": "https://archive.org/download/otros.GOES_INPE_2020_ENE_OCT/dataset.pmtiles",
+      "type": "application/vnd.pmtiles",
+      "pmtiles:layers": [
+        "dataset"
+      ]
+    }
+  ]
+}

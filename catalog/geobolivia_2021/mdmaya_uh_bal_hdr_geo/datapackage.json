@@ -1,0 +1,118 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mdmaya.UH_BAL_HDR_GEO",
+  "title": "Mapa de Balance Hidrico Promedio Anual Bolivia, 2016",
+  "description": "Este mapa muestra los valores de Precipitación, Evapotranspiración real y Escorrentía media anual por Unidad Hidrográfica, los valores obtenidos para cada una de las Unidades Hidrográficas de las tres grandes regiones hidrográficas están agrupados por niveles de clasificación según la metodología Pfafstetter. Comprende los periodos 1998/99 y 2010/11.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mdmaya.UH_BAL_HDR_GEO/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 11003247,
+      "hash": "sha256:a563e4049dfef8edf8449c6c9158f270e085733724758cbc779ce8e8448a829b",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "UH_BAL_HDR_GEO.87"
+          },
+          {
+            "name": "U_H",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "E011"
+          },
+          {
+            "name": "Superf_km2",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 30.1704277774,
+              "maximum": 119559.534271
+            }
+          },
+          {
+            "name": "tipo",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "",
+            "categories": [
+              "p",
+              ""
+            ]
+          },
+          {
+            "name": "transf",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "t",
+            "categories": [
+              "t",
+              ""
+            ]
+          },
+          {
+            "name": "UH",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "E011"
+          },
+          {
+            "name": "P",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 235,
+              "maximum": 3200
+            }
+          },
+          {
+            "name": "ETR",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 3,
+              "maximum": 1405
+            }
+          },
+          {
+            "name": "ESC",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 17,
+              "maximum": 2006
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
