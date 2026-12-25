@@ -1,0 +1,69 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "mdmaya.CRocha_Curvas20m",
+  "title": "Curvas Nivel 20 Metros - Cuenca Río Rocha, Bolivia 2017",
+  "description": "Muestra las curvas de nivel cada 20 metros de la Cuenca del Río Rocha del departamento de Cochabamba a escala 1:20.000, información obtenida del Viceministerio de Recursos Hídricos y Riego, ha marzo del 2017.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/mdmaya.CRocha_Curvas20m/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 28612339,
+      "hash": "sha256:920b43e699045dd0e6c8dec71c9aab8ad1d5935d0bcc9781c72cddab1e21edea",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CRocha_Curvas20m.13944"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 16157
+            }
+          },
+          {
+            "name": "CONTOUR",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 2460,
+              "maximum": 5020
+            }
+          },
+          {
+            "name": "Shape_Leng",
+            "type": "number",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 3.30553508443,
+              "maximum": 651434.546299
+            }
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

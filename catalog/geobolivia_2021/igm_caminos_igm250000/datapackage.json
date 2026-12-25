@@ -1,0 +1,124 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "igm.caminos_igm250000",
+  "title": "Caminos según carta topográfica 1:250.000",
+  "description": "Mapa de caminos según cartas topográficas 1:250.000 (IGM)",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/igm.caminos_igm250000/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 52305028,
+      "hash": "sha256:683fbc2848459ec37526327645e3fa01322824f86663e3f53532c0920b2c72f4",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "caminos_igm250000.16024"
+          },
+          {
+            "name": "CODIGO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "AP030",
+            "categories": [
+              "AP030",
+              "AP0305",
+              "AP0304",
+              "AP0303",
+              "?AP030",
+              "AP0302",
+              "",
+              "PA030"
+            ]
+          },
+          {
+            "name": "DESCRIPCIO",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "HERRADURA O BRECHA",
+            "categories": [
+              "VEREDA",
+              "HERRADURA O BRECHA",
+              "CARRETERA SIN PAVIMENTO UNA VIA",
+              "CARRETERA SIN PAVIMENTO 2 O MAS VIAS",
+              "CARRETERA NO DEFINIDA",
+              "CARRETERA PAVIMENTADA 2 O MAS VIAS"
+            ]
+          },
+          {
+            "name": "CATEGORIA",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "CULTURA",
+            "categories": [
+              "CULTURA",
+              "?CULTURA",
+              ""
+            ]
+          },
+          {
+            "name": "SUBCATEGOR",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "TRANSPORTE",
+            "categories": [
+              "TRANSPORTE",
+              "",
+              "TRANSP?RTE",
+              "HIDROGRAFIA",
+              "CULTURA",
+              "VEREDA"
+            ]
+          },
+          {
+            "name": "CODIGO_OBJ",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "AP0304",
+            "categories": [
+              "AP0305",
+              "AP0304",
+              "AP0303",
+              "AP0302",
+              "AP0301",
+              "APO304",
+              "",
+              "?AP0305",
+              "APO301",
+              "AP030",
+              "AP0307"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiLineString. Geometrías inválidas, conservadas sin reparar: 3."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
