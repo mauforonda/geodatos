@@ -1,0 +1,79 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "geobolivia_mddpyep.Potencial_Productivo_Pando2013",
+  "title": "Potencialidades Productivas Departamento Pando, Bolivia",
+  "description": "El mapa muestra las potencialidades productivas del departamento de Pando, que son: Cultivos Agrícolas, Ganadería, Pastoreo, Forestal Maderable y No Maderable, Piscícola, Protección y Vida Silvestre, Turismo, Zona Urbana. Elaborado por el Ministerio de Desarrollo Productivo y Economía Plural, a través de la Unidad de Análisis Productivo (UDAPRO) y el Sistema de Información Territorial de Apoyo a la Producción (SITAP) a escala 1:100000 en el año 2013.",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/geobolivia_mddpyep.Potencial_Productivo_Pando2013/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 15173685,
+      "hash": "sha256:b442e3900eaf9949d2d0a417571538307efefb19bd7e25bfba6a079560aa8628",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "Potencial_Productivo_Pando2013.1"
+          },
+          {
+            "name": "OBJECTID",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 0,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "COD_DEP",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 9,
+              "maximum": 9
+            }
+          },
+          {
+            "name": "NOM_DEP",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "PANDO",
+            "categories": [
+              "PANDO"
+            ]
+          },
+          {
+            "name": "LEYENDA",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "TURISTICO ESCENICO"
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 6."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}

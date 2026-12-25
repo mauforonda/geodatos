@@ -1,0 +1,92 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "abt.CoberturaUso2001",
+  "title": "Cobertura y Uso Actual de la Tierra - 2001",
+  "description": "Mapa de Cobertura y Uso Actual de la Tierra 2001 - Publicado por la Supertintendencia Agraria",
+  "resources": [
+    {
+      "name": "dataset",
+      "type": "table",
+      "path": "https://archive.org/download/abt.CoberturaUso2001/dataset.geoparquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 94545346,
+      "hash": "sha256:bf9db22e876a9fd65bb892ebbba2ff55e49143042d21312856acb086fb721740",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "constraints": {
+              "required": true,
+              "unique": true
+            },
+            "example": "CoberturaUso2001.392162"
+          },
+          {
+            "name": "CLASS_NAME",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Dispersa de arbustos en sustrato salino matas y cojines"
+          },
+          {
+            "name": "COUNT_",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 67348
+            }
+          },
+          {
+            "name": "CODIGO1",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 52
+            }
+          },
+          {
+            "name": "GrupoUso",
+            "type": "string",
+            "constraints": {
+              "required": true
+            },
+            "example": "Ganadero",
+            "categories": [
+              "Ganadero",
+              "Agricola",
+              "Protección de uso restringido",
+              "Silvopastoril",
+              "Forestal",
+              "Forestal Inundable",
+              "Forestal ralo",
+              "",
+              "Cuerpo de Agua",
+              "ap",
+              "Proteccion de Uso Restringido",
+              "Reserva de inmovilizacion",
+              "Campos de nieve permanente",
+              "Nieve temporal",
+              "Campos de nieve temporal",
+              "Area Urbana"
+            ]
+          },
+          {
+            "name": "geometry",
+            "type": "any",
+            "description": "Geometría en WKB, EPSG:4326 (longitud, latitud). Tipos: MultiPolygon. Geometrías inválidas, conservadas sin reparar: 3476."
+          },
+          {
+            "name": "bbox",
+            "type": "object",
+            "description": "Extensión de la geometría (xmin, ymin, xmax, ymax). Filtrar por esta columna permite leer solo los grupos de filas que intersectan el área de interés."
+          }
+        ]
+      }
+    }
+  ]
+}
